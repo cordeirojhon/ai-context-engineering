@@ -1,5 +1,8 @@
 node_modules
 
+# feedbacks das correções (material privado do curso)
+.feedbacks/
+
 # envs
 .env
 .env.*

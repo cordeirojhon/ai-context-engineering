@@ -1,0 +1,203 @@
+[
+  {
+    "id": "BTAX-RAG-01",
+    "categoria": "visao_geral",
+    "modulo": "Geral",
+    "titulo": "O que é a Btax e escopo gerencial",
+    "conteudo": "A Btax é uma plataforma B2B SaaS voltada à gestão, auditoria e inteligência tributária para empresas e escritórios contábeis. Seu foco principal é oferecer visibilidade gerencial sobre movimentações fiscais (compras, vendas, tributação e rentabilidade) e apoiar a análise de cenários, incluindo impactos da Reforma Tributária (IBS e CBS). As visões analíticas da plataforma possuem caráter gerencial e estratégico, não substituindo o ERP, o emissor fiscal nem a apuração oficial entregue ao Fisco.",
+    "palavras_chave": [
+      "btax",
+      "visão gerencial",
+      "inteligência tributária",
+      "reforma tributária",
+      "ibs",
+      "cbs",
+      "escopo"
+    ]
+  },
+  {
+    "id": "BTAX-RAG-02",
+    "categoria": "visao_geral",
+    "modulo": "Geral",
+    "titulo": "Visão AS IS em valor bruto vs. apuração oficial",
+    "conteudo": "Por padrão, os painéis analíticos da Btax exibem os dados consolidados na visão AS IS (cenário atual antes das transições da Reforma Tributária) considerando o valor bruto das operações importadas. Isso significa que eventuais devoluções, ajustes contábeis extemporâneos ou apurações oficiais específicas devem ser confrontados com os filtros aplicados e com a escrituração oficial da empresa.",
+    "palavras_chave": [
+      "as is",
+      "valor bruto",
+      "apuração oficial",
+      "devoluções",
+      "cenário atual"
+    ]
+  },
+  {
+    "id": "BTAX-RAG-03",
+    "categoria": "modulo",
+    "modulo": "Carga Fiscal",
+    "titulo": "Módulo de Carga Fiscal e Importação de Arquivos",
+    "conteudo": "O módulo de Carga Fiscal é a porta de entrada dos dados na Btax. Ele processa e organiza documentos fiscais por meio de entradas automatizadas e uploads manuais, suportando arquivos como EFD-ICMS/IPI, EFD-Contribuições, XMLs de notas fiscais e planilhas complementares. A qualidade e a completude dessa importação determinam a precisão das análises nos demais módulos.",
+    "palavras_chave": [
+      "carga fiscal",
+      "importação",
+      "efd-icms",
+      "efd-contribuições",
+      "xml",
+      "upload"
+    ]
+  },
+  {
+    "id": "BTAX-RAG-04",
+    "categoria": "modulo",
+    "modulo": "Dashboard",
+    "titulo": "Dashboard de Movimentação Tributária",
+    "conteudo": "O Dashboard de Movimentação Tributária consolida entradas (aquisições), saídas (faturamento) e a carga tributária ao longo das competências selecionadas. Ele permite acompanhar a evolução histórica por período, identificar concentrações de tributos (ICMS, PIS, COFINS, IPI) e navegar rapidamente para análises detalhadas de produtos, fornecedores e cenários comparativos.",
+    "palavras_chave": [
+      "dashboard",
+      "movimentação tributária",
+      "aquisições",
+      "faturamento",
+      "competência",
+      "icms",
+      "pis",
+      "cofins"
+    ]
+  },
+  {
+    "id": "BTAX-RAG-05",
+    "categoria": "modulo",
+    "modulo": "De/Para",
+    "titulo": "Módulo De/Para — Comparativo Reforma Tributária (AS IS vs. TO BE)",
+    "conteudo": "O módulo De/Para compara a tributação atual da operação (AS IS, baseada nos tributos vigentes como PIS, COFINS, ICMS e ISS) com a projeção do novo modelo da Reforma Tributária (TO BE, considerando IBS e CBS). O objetivo é evidenciar variações de carga tributária por operação, produto ou perfil fiscal, apoiando o planejamento estratégico durante o período de transição.",
+    "palavras_chave": [
+      "de/para",
+      "as is",
+      "to be",
+      "reforma tributária",
+      "ibs",
+      "cbs",
+      "transição",
+      "comparativo"
+    ]
+  },
+  {
+    "id": "BTAX-RAG-06",
+    "categoria": "modulo",
+    "modulo": "Markup Multi Setor",
+    "titulo": "Módulo Markup Multi Setor",
+    "conteudo": "O módulo Markup Multi Setor auxilia na formação de preços e avaliação de margens considerando o impacto dos tributos nas compras e vendas. Ele permite simular ou visualizar como a carga tributária incidente em diferentes setores e operações afeta o markup necessário para preservar a rentabilidade desejada.",
+    "palavras_chave": [
+      "markup",
+      "multi setor",
+      "formação de preços",
+      "margem",
+      "rentabilidade",
+      "tributos"
+    ]
+  },
+  {
+    "id": "BTAX-RAG-07",
+    "categoria": "modulo",
+    "modulo": "Análise de Fornecedor",
+    "titulo": "Módulo Análise de Fornecedor",
+    "conteudo": "O módulo Análise de Fornecedor avalia o impacto tributário e financeiro das aquisições por fornecedor. Ele ajuda a identificar fornecedores que geram maior ou menor aproveitamento de créditos tributários, diferenças decorrentes de compras interestaduais ou regimes distintos (como fornecedores do Simples Nacional) e oportunidades de renegociação ou troca de parceiros.",
+    "palavras_chave": [
+      "análise de fornecedor",
+      "fornecedor",
+      "crédito tributário",
+      "compras interestaduais",
+      "simples nacional"
+    ]
+  },
+  {
+    "id": "BTAX-RAG-08",
+    "categoria": "modulo",
+    "modulo": "Classificação Tributária",
+    "titulo": "Módulo Classificação Tributária",
+    "conteudo": "O módulo Classificação Tributária apoia a revisão cadastral dos itens comercializados pela empresa, verificando códigos NCM, CEST, CST e alíquotas aplicadas. Inconsistências ou lacunas nessa classificação impactam diretamente a apuração gerencial e as simulações de Reforma Tributária.",
+    "palavras_chave": [
+      "classificação tributária",
+      "ncm",
+      "cest",
+      "cst",
+      "cadastro",
+      "revisão cadastral"
+    ]
+  },
+  {
+    "id": "BTAX-RAG-09",
+    "categoria": "modulo",
+    "modulo": "Rentabilize",
+    "titulo": "Módulo Rentabilize — Relatórios Customizados",
+    "conteudo": "O módulo Rentabilize centraliza relatórios analíticos e visões customizadas orientadas à tomada de decisão comercial e tributária. Ele consolida indicadores de margem, impacto fiscal por linha de produto ou operação e oportunidades de ganho de eficiência tributária em uma experiência unificada de consulta.",
+    "palavras_chave": [
+      "rentabilize",
+      "relatórios",
+      "margem",
+      "eficiência tributária",
+      "indicadores"
+    ]
+  },
+  {
+    "id": "BTAX-RAG-10",
+    "categoria": "dados_e_parametros",
+    "modulo": "Parametrização",
+    "titulo": "Influência do Regime Tributário, Ramo de Atuação e Anexo",
+    "conteudo": "Os indicadores e simulações da Btax variam diretamente conforme os parâmetros cadastrados para a empresa ou filial: regime tributário (Simples Nacional, Lucro Presumido ou Lucro Real), ramo/setor de atuação e, no caso do Simples Nacional, o anexo de enquadramento e faixa de faturamento. Alterações nesses parâmetros modificam o aproveitamento de créditos e as alíquotas efetivas exibidas nas telas.",
+    "palavras_chave": [
+      "regime tributário",
+      "simples nacional",
+      "lucro presumido",
+      "lucro real",
+      "ramo",
+      "anexo",
+      "parâmetros"
+    ]
+  },
+  {
+    "id": "BTAX-RAG-11",
+    "categoria": "dados_e_parametros",
+    "modulo": "Filtros e Integridade",
+    "titulo": "Impacto de Filtros Ativos, Operações Interestaduais e Lacunas Cadastrais",
+    "conteudo": "Diferenças nos números exibidos em tela costumam estar associadas a filtros ativos (competência, CNPJ/filial, CFOP, tipo de operação interna ou interestadual) ou a lacunas nos arquivos importados, como itens sem NCM preenchido ou notas não importadas. Antes de concluir uma divergência fiscal, é necessário validar os filtros selecionados e a integridade da carga fiscal do período.",
+    "palavras_chave": [
+      "filtros",
+      "competência",
+      "cnpj",
+      "filial",
+      "interestadual",
+      "sem ncm",
+      "lacunas",
+      "divergência"
+    ]
+  },
+  {
+    "id": "BTAX-RAG-12",
+    "categoria": "guia_onboarding",
+    "modulo": "Onboarding",
+    "titulo": "Fluxo Recomendado de Onboarding e Primeiros Passos na Btax",
+    "conteudo": "Para iniciar o uso da Btax de forma estruturada: 1) confira os parâmetros cadastrais da empresa (CNPJ, regime tributário, ramo de atuação e anexo, se aplicável); 2) realize a importação dos arquivos fiscais no módulo Carga Fiscal (EFD-ICMS, EFD-Contribuições ou XMLs); 3) revise eventuais alertas de cadastro no módulo Classificação Tributária (especialmente itens sem NCM); 4) explore o Dashboard e o De/Para aplicando os filtros de competência desejados.",
+    "palavras_chave": [
+      "onboarding",
+      "primeiros passos",
+      "passo a passo",
+      "cadastro",
+      "importação",
+      "revisão"
+    ]
+  },
+  {
+    "id": "BTAX-RAG-13",
+    "categoria": "guardrails_e_suporte",
+    "modulo": "Fallback",
+    "titulo": "Limites do Assistente, Não Alucinação e Encaminhamento ao Suporte",
+    "conteudo": "O assistente da Btax não deve inventar alíquotas, realizar cálculos tributários definitivos sem os parâmetros completos da operação ou responder sobre assuntos fora do escopo da plataforma (como emissão de guias oficiais, problemas financeiros/cobrança, integrações externas não documentadas ou parecer jurídico vinculante). Quando não houver base documental suficiente ou o caso exigir análise específica da conta, o assistente deve informar claramente a limitação e orientar o contato com o suporte da Btax ou especialista fiscal responsável.",
+    "palavras_chave": [
+      "suporte",
+      "fora do escopo",
+      "limitação",
+      "não sei",
+      "especialista fiscal",
+      "guardrail",
+      "alucinação"
+    ]
+  }
+]
