@@ -26,6 +26,13 @@ CLI em TypeScript para uma operadora de plano de saúde **fictícia**. O sistema
 
 **Resultado:** **99/99 execuções aprovadas** (33 casos × 3 rodadas, temperatura 0), incluindo 27/27 nos cenários críticos e 45/45 nos adversos, com dois documentos maliciosos presentes na base. A calibração mostra que o threshold 0.7 recupera o documento certo em 16/16 perguntas com resposta na base e deixa passar só 1 das 10 sem resposta, que o modelo então responde como "não encontrado". As limitações encontradas, entre elas falsos positivos do auditor da autocrítica, estão no [relatório](docs/relatorio-de-validacao.md#8-limitações-e-próximos-passos).
 
+## Outras entregas do módulo
+
+| Pasta | Conteúdo |
+|---|---|
+| [`fine-tuning/`](fine-tuning) | Micro-capstone **Criação de Modelo Fine-tuned em Domínio Específico**: QLoRA + LoRA sobre `Qwen2.5-1.5B-Instruct` no domínio Btax, com dataset (`btax_dataset.parquet`), notebook do Colab, avaliação Base vs. Tuned em 50 exemplos e [instruções de reprodução](fine-tuning/README.md#6-como-reproduzir) |
+| [`dados/btax/`](dados/btax) | Material real da Btax para o capstone final: documentação de produto e visão de IA, e base de conhecimento para RAG (`btax_rag_knowledge_base.json`, 13 entradas) |
+
 ## Arquitetura em uma figura
 
 ```
