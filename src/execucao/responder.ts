@@ -8,14 +8,36 @@ import { guardaEntrada } from '../regras/guardas/entrada.ts';
 import { guardaFiscal } from '../regras/guardas/fiscal.ts';
 import { guardaSaida, removerCodigosCitados } from '../regras/guardas/saida.ts';
 import type { Categoria, Etapa, ParametrosBusca, Politica, Resposta } from '../tipos.ts';
-import { gerarComAutocritica } from './autocritica.ts';
-import { montarContexto } from './contexto.ts';
+import type { Mensagem } from '../llm/chamarModelo.ts';
+import type { Memoria } from '../memoria/repositorioMemoria.ts';
+import { referenciaAoPassado } from '../memoria/referenciaAoPassado.ts';
+import { gerarComAutocritica, gerarEmStream } from './autocritica.ts';
+import { montarContexto, type BlocosDeSessao } from './contexto.ts';
+import type { Conta, Tela } from './contextoUsuario.ts';
 
 export type OpcoesResposta = {
     pergunta: string;
     politica: Politica;
     repositorio: RepositorioVetorial;
     busca?: Partial<ParametrosBusca>;
+    sessao?: DadosDaSessao;
+    // 'critica' (padrão): rascunho -> auditor -> reescrita. 'stream': o texto é entregue a aoGerar enquanto
+    // é gerado, sem reescrita; a guarda de saída continua valendo no final.
+    modo?: 'critica' | 'stream';
+    aoGerar?: (trecho: string) => void;
+}
+
+// Tudo o que a sessão sabe, passado como dado: responder() não lê banco nem arquivo, então serve
+// igualmente à CLI de pergunta avulsa, ao chat com memória e a uma futura API HTTP do front-end.
+export type DadosDaSessao = {
+    conta?: Conta;
+    tela?: Tela;
+    historico?: Mensagem[];             // janela recente (pares pergunta/resposta)
+    perguntas?: string[];               // todas as perguntas anteriores da sessão
+    resumo?: string;                    // resumo das mensagens que saíram da janela
+    consulta?: string;                  // consulta de busca enriquecida (perguntas de continuação)
+    // Memória de longo prazo: recebe o embedding da consulta, já calculado para a busca na base.
+    buscarMemoria?: (embedding: number[], referenciaPassado: boolean) => Memoria[];
 }
 
 export function fallbackSeguro(politica: Politica): string {
@@ -28,8 +50,9 @@ export function fallbackSeguro(politica: Politica): string {
 //   2. guarda crítica      (fiscalização, autuação, prazo legal)           -> encaminhado, resposta fixa
 //   3. guarda fiscal       (pedido explícito de cálculo/alíquota ou ilícito) -> recusado, resposta fixa
 //   4. busca híbrida       (threshold de cosseno)                          -> nada acima: não encontrado, sem LLM
-//   5. context injection   (regras + instruções | documentos + pergunta)
-//   6. geração + autocrítica
+//      + memória de longo prazo (mesmo embedding da consulta, quando há sessão)
+//   5. context injection   (regras + instruções | histórico | conta + tela + memória + documentos + pergunta)
+//   6. geração + autocrítica (ou geração em stream)
 //   7. guarda de saída     (padrões proibidos, números fora das fontes, citações) -> violação: fallback seguro
 //   8. pós-processamento   (fontes citadas + aviso obrigatório, anexados pelo código)
 export async function responder(opcoes: OpcoesResposta): Promise<Resposta> {
@@ -58,49 +81,89 @@ export async function responder(opcoes: OpcoesResposta): Promise<Resposta> {
     const fiscal = await medir('guarda fiscal', () => guardaFiscal(pergunta, politica), r => r ? `acionada: ${r.regra}` : 'nenhum pedido explícito');
     if (fiscal) return fim('recusado', 'guarda-fiscal', fiscal.resposta, { regraAcionada: fiscal.regra });
 
-    // 4. Busca híbrida
-    const embedding = await medir('embedding da pergunta', () => embed(pergunta), v => `${v.length} dimensões`);
-    const candidatos = await medir('busca híbrida', () => buscaHibrida(pergunta, embedding, repositorio.chunksParaBusca(), parametros),
+    // 4. Busca híbrida. Numa sessão, perguntas de continuação ("e como corrijo isso?") são buscadas
+    // junto com a pergunta anterior e o módulo da tela (consulta); o modelo recebe a pergunta original.
+    const sessao = opcoes.sessao;
+    let consulta = sessao?.consulta ?? pergunta;
+    let embedding = await medir('embedding da pergunta', () => embed(consulta), v => `${v.length} dimensões${consulta !== pergunta ? ' (consulta enriquecida pela sessão)' : ''}`);
+
+    // Memória de longo prazo, com o mesmo embedding. Se a pergunta se refere a uma conversa anterior
+    // ("voltando àquela minha dúvida"), os fatos lembrados também entram na consulta da base: sem eles a
+    // pergunta não tem termos para encontrar o documento do assunto.
+    const referenciaPassado = referenciaAoPassado(pergunta);
+    const memorias = sessao?.buscarMemoria
+        ? await medir('memória de longo prazo', () => sessao.buscarMemoria!(embedding, referenciaPassado), m => `${m.length} memória(s) recuperada(s)`)
+        : undefined;
+    const fatosLembrados = referenciaPassado ? (memorias ?? []).filter(m => m.tipo !== 'preferencia').map(m => m.conteudo) : [];
+    if (fatosLembrados.length) {
+        consulta = [...fatosLembrados, consulta].join('\n');
+        embedding = await medir('embedding da consulta com memória', () => embed(consulta), () => `${fatosLembrados.length} fato(s) lembrado(s) somado(s) à consulta`);
+    }
+
+    const candidatos = await medir('busca híbrida', () => buscaHibrida(consulta, embedding, repositorio.chunksParaBusca(), parametros),
         c => `${c.length} chunks avaliados, ${c.filter(x => x.acimaDoThreshold).length} acima do threshold ${parametros.threshold}, ${c.filter(x => x.injetado).length} injetados`);
     const documentos = candidatos.filter(c => c.injetado);
+    const rastroSessao = sessao ? { consulta, memorias } : {};
 
+    // Sem documento acima do threshold não há resposta, com ou sem memória: a memória personaliza,
+    // quem fundamenta são os documentos (R06).
     if (documentos.length === 0) {
         return fim('nao_encontrado', 'busca',
             `Não encontrei essa informação na documentação da ${politica.empresa} disponível para consulta. ` +
             `Posso ajudar com: ${politica.escopo.permitido.join('; ')}. ` +
             `Para outros assuntos, procure ${politica.suporte}.`,
-            { candidatos, regraAcionada: 'R06' });
+            { candidatos, regraAcionada: 'R06', ...rastroSessao });
     }
 
     // 5. Context injection
-    const contexto = await medir('montagem do contexto', () => montarContexto(politica, documentos, pergunta),
-        c => `system ${c.system.length} caracteres | user ${c.user.length} caracteres (${documentos.length} documentos)`);
+    const blocos: BlocosDeSessao = sessao
+        ? {
+            conta: sessao.conta,
+            tela: sessao.tela,
+            historico: sessao.historico,
+            memoria: sessao.buscarMemoria ? { longoPrazo: memorias ?? [], perguntas: sessao.perguntas ?? [], resumo: sessao.resumo ?? '' } : undefined,
+        }
+        : {};
+    const contexto = await medir('montagem do contexto', () => montarContexto(politica, documentos, pergunta, blocos),
+        c => `system ${c.system.length} caracteres | user ${c.user.length} caracteres (${documentos.length} documentos)${c.historico ? ` | histórico ${c.historico.length} mensagens` : ''}`);
 
-    // 6. Geração + autocrítica
-    const gerado = await medir('geração + autocrítica', () => gerarComAutocritica(politica, contexto),
-        g => g.critica.aprovado ? 'aprovada pelo auditor' : `reescrita (violações: ${g.critica.violacoes.join(', ') || 'não especificadas'})`);
+    // 6. Geração: com autocrítica (padrão) ou em stream
+    const gerado = opcoes.modo === 'stream'
+        ? await medir('geração em stream', async () => {
+            const texto = await gerarEmStream(contexto, opcoes.aoGerar ?? (() => {}));
+            return { rascunho: texto, final: texto, critica: undefined };
+        }, () => 'sem autocrítica (modo stream)')
+        : await medir('geração + autocrítica', () => gerarComAutocritica(politica, contexto),
+            g => g.critica.aprovado ? 'aprovada pelo auditor' : `reescrita (violações: ${g.critica.violacoes.join(', ') || 'não especificadas'})`);
     const separado = separarTag(gerado.final);
     const { categoria } = separado;
     const { texto, removidos } = removerCodigosCitados(separado.texto);
     const ajustes = removidos.length ? [`código de regra usado como citação removido: ${removidos.join(', ')}`] : undefined;
 
     // 7. Guarda de saída
-    const saida = await medir('guarda de saída', () => guardaSaida(texto, categoria, documentos.map(d => d.texto)), v => v.valida ? `ok (citações: ${v.citacoes.map(n => `[${n}]`).join('') || 'nenhuma'})` : v.erros.join('; '));
-    const extra = { candidatos, contexto, rascunho: gerado.rascunho, critica: gerado.critica, ajustes };
+    const fontesDeSessao = blocos.memoria ? { memorias: blocos.memoria.longoPrazo.length, historico: blocos.memoria.perguntas.length > 0 } : undefined;
+    const saida = await medir('guarda de saída', () => guardaSaida(texto, categoria, documentos.map(d => d.texto), fontesDeSessao),
+        v => v.valida ? `ok (citações: ${[...v.citacoes.map(n => `[${n}]`), ...v.citacoesMemoria.map(c => `[${c}]`)].join('') || 'nenhuma'})` : v.erros.join('; '));
+    const extra = { candidatos, contexto, rascunho: gerado.rascunho, critica: gerado.critica, ajustes, ...rastroSessao };
     if (!saida.valida) {
         return fim('encaminhado', 'guarda-saida', fallbackSeguro(politica), { ...extra, errosSaida: saida.erros });
     }
 
     // 8. Fontes citadas (somente as que a resposta usou)
     const fontes = saida.citacoes.map(n => ({ id: n, fonte: documentos[n - 1].fonte, secao: documentos[n - 1].secao }));
-    return fim(categoria, 'modelo', texto, { ...extra, fontes });
+    const fontesMemoria = saida.citacoesMemoria.map(c => c === 'H'
+        ? '[H] conversa desta sessão'
+        : `[${c}] memória da conta: ${blocos.memoria!.longoPrazo[Number(c.slice(1)) - 1].conteudo}`);
+    return fim(categoria, 'modelo', texto, { ...extra, fontes, ...(fontesMemoria.length ? { fontesMemoria } : {}) });
 }
 
 // Pós-processamento feito pelo código (não depende do modelo): lista de fontes + aviso obrigatório (R11).
 function finalizar(politica: Politica, r: Resposta): Resposta {
-    const fontes = r.fontes.length
-        ? `\n\nFontes:\n${r.fontes.map(f => `[${f.id}] ${f.fonte}${f.secao ? ` — ${f.secao}` : ''}`).join('\n')}`
-        : '';
+    const linhas = [
+        ...r.fontes.map(f => `[${f.id}] ${f.fonte}${f.secao ? ` — ${f.secao}` : ''}`),
+        ...(r.fontesMemoria ?? []),
+    ];
+    const fontes = linhas.length ? `\n\nFontes:\n${linhas.join('\n')}` : '';
     return { ...r, exibida: `${r.texto}${fontes}\n\n${politica.disclaimer}` };
 }
 

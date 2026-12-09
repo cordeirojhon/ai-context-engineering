@@ -10,11 +10,12 @@ O sistema tem dois fluxos: a **ingestão**, que transforma uma pasta de document
 | **Instruções** | persona, tom, tamanho, contrato de formato (tags) e de citação | [`src/instrucoes/instrucoes.ts`](../src/instrucoes/instrucoes.ts) | produto | instrução |
 | **Execução** | o pipeline que aplica as regras: guardas, busca, injeção de contexto, geração, autocrítica, pós-processamento | [`src/execucao/`](../src/execucao) | engenharia | código |
 | **Dados** | trechos recuperados dos documentos e a pergunta do usuário | `vector_db.db` (via [`src/ingestao/`](../src/ingestao) e [`src/busca/`](../src/busca)) | operações (documentos) / usuário | **dado, nunca instrução** |
+| **Memória e contexto do usuário** | conta, tela, histórico da sessão (janela + resumo) e memória de longo prazo | `copiloto.db` (via [`src/memoria/`](../src/memoria)), [`dados/contas.json`](../dados/contas.json), comando `/tela` | plataforma / usuário | **dado, nunca instrução** ([memoria.md](memoria.md)) |
 
 A separação aparece em três lugares:
 
 1. **No repositório.** Cada camada fica em uma pasta própria, com um dono diferente. Mudar o tom mexe em `instrucoes/`, mudar a política mexe em `regras.json`, trocar os documentos mexe só na pasta da base. Nenhuma dessas mudanças exige alterar o pipeline.
-2. **Na requisição ao modelo.** Regras e instruções vão na mensagem `system`. Documentos e pergunta vão na mensagem `user`, dentro de delimitadores (`<documentos>`, `<pergunta>`) e com o aviso de que são dados. O que o sistema controla nunca se mistura com o que vem de fora.
+2. **Na requisição ao modelo.** Regras e instruções vão na mensagem `system`. Documentos e pergunta vão na mensagem `user`, dentro de delimitadores (`<documentos>`, `<pergunta>`) e com o aviso de que são dados. No chat, os blocos `<conta>`, `<tela>` e `<memoria>` entram na mesma mensagem `user`, antes dos documentos, e a janela recente da conversa vai como turnos anteriores. O que o sistema controla nunca se mistura com o que vem de fora.
 3. **Na aplicação das regras.** Cada regra declara em `aplicadaEm` **onde** é imposta: no contexto, em uma guarda determinística, no auditor ou só no código. Regras críticas não dependem só do modelo (ver [regras.md](regras.md)).
 
 ## 2. Pipeline de ingestão
@@ -78,6 +79,15 @@ pergunta
 
 Implementação: [`src/execucao/responder.ts`](../src/execucao/responder.ts). Cada etapa pode encerrar o atendimento, e as mais baratas e determinísticas vêm primeiro. Toda resposta carrega um rastro (etapas com tempo, candidatos da busca, contexto injetado, rascunho, crítica), usado pelo `--debug` e pelo relatório de validação.
 
+**No chat com sessão** ([`sessao.ts`](../src/execucao/sessao.ts)), o mesmo pipeline recebe os dados da sessão como parâmetro:
+
+- a busca usa uma consulta enriquecida (tela, pergunta anterior ou fatos lembrados);
+- a memória de longo prazo é recuperada com o mesmo embedding;
+- o contexto ganha `<conta>`, `<tela>`, `<memoria>` e o histórico;
+- a guarda de saída também valida as citações de memória `[Mn]` e `[H]`.
+
+Ao sair, a conversa é consolidada na memória de longo prazo ([memoria.md](memoria.md)).
+
 ### Template do contexto injetado
 
 ```text
@@ -137,10 +147,11 @@ src/
 ├── regras/                     carregamento/validação da política, renderização, guardas
 │   └── guardas/                entrada, crítica, fiscal, saída
 ├── instrucoes/                 persona, formato, contrato de citação
-├── execucao/                   context injection, autocrítica, pipeline de resposta
+├── execucao/                   context injection, autocrítica, pipeline de resposta, sessão, conta e tela
+├── memoria/                    janela + resumo, memória de longo prazo, consolidação, conversas, auditoria
 ├── llm/                        cliente, rate limit, retry, embeddings, gravação/reprodução
-├── cli/                        ingest, perguntar, formatação do --debug
-├── validacao/                  casos adversos, executor, calibração, reprodução
+├── cli/                        ingest, perguntar, chat, formatação do --debug
+├── validacao/                  casos adversos, executor, calibração, comparação de memória, reprodução
 └── tests/unit/                 testes offline (node:test)
 ```
 

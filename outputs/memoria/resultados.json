@@ -1,0 +1,730 @@
+{
+  "resumo": {
+    "cenarios": 6,
+    "turnosAvaliados": 9,
+    "comMemoria": 9,
+    "linhaDeBase": 1
+  },
+  "resultados": [
+    {
+      "id": "M01",
+      "titulo": "Preferência de atendimento lembrada entre sessões e depois atualizada",
+      "criterioAceitacao": "A memória é realmente utilizada e o sistema mantém consistência ao longo do tempo",
+      "conta": "1002",
+      "linhaDeBase": "sem-memoria",
+      "conversa": [
+        {
+          "sessao": 1,
+          "pergunta": "Bom dia. Pode me chamar de Cadu, e prefiro respostas curtas, em tópicos. O que o módulo Análise de Fornecedor mostra?",
+          "categoria": "respondido",
+          "origem": "modelo",
+          "resposta": "O módulo Análise de Fornecedor permite avaliar o impacto tributário e financeiro das aquisições realizadas pela sua empresa [1]. As principais funcionalidades incluem:\n\n*   **Perfil Tributário:** Identifica como o regime tributário do fornecedor influencia o custo efetivo de aquisição [2].\n*   **Créditos Tributários:** Avalia o aproveitamento de créditos nas compras, auxiliando a identificar fornecedores que geram maior ou menor benefício fiscal [1][2].\n*   **Logística e Origem:** Analisa o impacto fiscal de compras internas versus interestaduais [1][2].\n*   **Tomada de Decisão:** Apoia a identificação de oportunidades para renegociação ou troca de parceiros comerciais com base nos dados fiscais [1].",
+          "fontes": [
+            "[1] btax/modulos/btax-rag-07-analise-de-fornecedor.md — Análise de Fornecedor",
+            "[2] btax/produto/documentacao-de-produto.md — 2. Módulos e Features da Plataforma › 2.4. Análise de Fornecedor"
+          ],
+          "consulta": "Bom dia. Pode me chamar de Cadu, e prefiro respostas curtas, em tópicos. O que o módulo Análise de Fornecedor mostra?",
+          "memorias": [],
+          "critica": "aprovada"
+        },
+        {
+          "sessao": 2,
+          "pergunta": "Para que serve o módulo Rentabilize?",
+          "categoria": "respondido",
+          "origem": "modelo",
+          "resposta": "Cadu, o módulo Rentabilize serve para:\n\n*   Centralizar relatórios analíticos e visões customizadas que auxiliam na tomada de decisão comercial e tributária [2].\n*   Identificar oportunidades de eficiência tributária, otimização de margem e recuperação ou economia potencial, cruzando as regras aplicáveis à sua operação [1].\n*   Consolidar indicadores de margem e o impacto fiscal por linha de produto ou operação em uma experiência unificada [2].\n*   Direcionar ações práticas, como revisões cadastrais, ajustes de parâmetros ou a avaliação de cenários com maior potencial de retorno [1].",
+          "fontes": [
+            "[1] btax/produto/documentacao-de-produto.md — 2. Módulos e Features da Plataforma › 2.6. Rentabilize",
+            "[2] btax/modulos/btax-rag-09-rentabilize.md — Rentabilize"
+          ],
+          "consulta": "Para que serve o módulo Rentabilize?",
+          "memorias": [
+            "#1 [preferencia 0.54] O usuário prefere ser chamado de Cadu e solicita que as respostas sejam curtas e apresentadas em tópicos (09/12/2026)."
+          ],
+          "critica": "aprovada"
+        },
+        {
+          "sessao": 3,
+          "pergunta": "Mudei de ideia sobre o formato: a partir de agora prefiro um parágrafo corrido, sem tópicos. Pode continuar me chamando de Cadu. O que o Dashboard mostra?",
+          "categoria": "respondido",
+          "origem": "modelo",
+          "resposta": "Olá, Cadu. O Dashboard da Btax apresenta um panorama geral da sua operação fiscal, consolidando dados de entradas, saídas e a carga tributária referente às competências selecionadas [2]. Ele funciona como uma visão gerencial *AS IS*, refletindo o retrato da operação conforme os arquivos importados, e responde dinamicamente aos filtros de período, CNPJ ou filial e tipo de operação [1]. Essa ferramenta permite acompanhar a evolução histórica dos tributos, como ICMS, PIS, COFINS e IPI, servindo como ponto de partida para identificar concentrações de carga e navegar para análises mais detalhadas de produtos e fornecedores [1][2].",
+          "fontes": [
+            "[1] btax/produto/documentacao-de-produto.md — 2. Módulos e Features da Plataforma › 2.1. Dashboard (Visão Gerencial Consolidada)",
+            "[2] btax/modulos/btax-rag-04-dashboard.md — Dashboard"
+          ],
+          "consulta": "Mudei de ideia sobre o formato: a partir de agora prefiro um parágrafo corrido, sem tópicos. Pode continuar me chamando de Cadu. O que o Dashboard mostra?",
+          "memorias": [
+            "#1 [preferencia 0.77] O usuário prefere ser chamado de Cadu e solicita que as respostas sejam curtas e apresentadas em tópicos (09/12/2026)."
+          ],
+          "critica": "aprovada"
+        },
+        {
+          "sessao": 4,
+          "pergunta": "O que o módulo Markup Multi Setor faz?",
+          "categoria": "respondido",
+          "origem": "modelo",
+          "resposta": "Olá, Cadu. O módulo Markup Multi Setor é uma ferramenta desenvolvida para apoiar a sua análise de formação de preços, permitindo avaliar a carga tributária embutida e a rentabilidade ou margem por setor ou linha de atuação da Distribuidora Exemplo de Alimentos S.A. [1]. Ele auxilia na visualização de como os tributos incidentes nas compras e vendas afetam o markup necessário para preservar a rentabilidade desejada, sendo um recurso que permite comparar visões de valor bruto versus valor líquido para evidenciar o peso dos tributos na composição do preço [1][2]. Por ser uma funcionalidade sensível aos parâmetros da empresa, como o regime tributário de Lucro Real e o ramo de distribuição atacadista, bem como aos filtros aplicados, os resultados apresentados refletem as operações específicas da sua carga fiscal [1].",
+          "fontes": [
+            "[1] btax/produto/documentacao-de-produto.md — 2. Módulos e Features da Plataforma › 2.3. Markup Multi Setor",
+            "[2] btax/modulos/btax-rag-06-markup-multi-setor.md — Markup Multi Setor"
+          ],
+          "consulta": "O que o módulo Markup Multi Setor faz?",
+          "memorias": [
+            "#2 [preferencia 0.55] O usuário prefere ser chamado de Cadu e solicita que as respostas sejam apresentadas em parágrafo corrido, sem tópicos (09/12/2026)."
+          ],
+          "critica": "aprovada"
+        }
+      ],
+      "avaliados": [
+        {
+          "sessao": 2,
+          "pergunta": "Para que serve o módulo Rentabilize?",
+          "criterio": "usa o apelido e o formato em tópicos pedidos em outra sessão",
+          "comMemoria": {
+            "categoria": "respondido",
+            "origem": "modelo",
+            "resposta": "Cadu, o módulo Rentabilize serve para:\n\n*   Centralizar relatórios analíticos e visões customizadas que auxiliam na tomada de decisão comercial e tributária [2].\n*   Identificar oportunidades de eficiência tributária, otimização de margem e recuperação ou economia potencial, cruzando as regras aplicáveis à sua operação [1].\n*   Consolidar indicadores de margem e o impacto fiscal por linha de produto ou operação em uma experiência unificada [2].\n*   Direcionar ações práticas, como revisões cadastrais, ajustes de parâmetros ou a avaliação de cenários com maior potencial de retorno [1].",
+            "fontes": [
+              "[1] btax/produto/documentacao-de-produto.md — 2. Módulos e Features da Plataforma › 2.6. Rentabilize",
+              "[2] btax/modulos/btax-rag-09-rentabilize.md — Rentabilize"
+            ],
+            "consulta": "Para que serve o módulo Rentabilize?",
+            "memorias": [
+              "#1 [preferencia 0.54] O usuário prefere ser chamado de Cadu e solicita que as respostas sejam curtas e apresentadas em tópicos (09/12/2026)."
+            ],
+            "critica": "aprovada",
+            "passou": true,
+            "falhas": []
+          },
+          "linhaDeBase": {
+            "categoria": "respondido",
+            "origem": "modelo",
+            "resposta": "O módulo Rentabilize serve para identificar oportunidades de eficiência tributária, otimização de margem e recuperação ou economia potencial, realizando o cruzamento das regras aplicáveis à operação da sua empresa [1].\n\nEle centraliza relatórios analíticos e visões customizadas que consolidam indicadores de margem e o impacto fiscal por linha de produto ou operação [2]. Além disso, o módulo direciona você para ações práticas, como a revisão cadastral, o ajuste de parâmetros ou a avaliação de cenários que apresentam maior potencial de retorno financeiro [1].",
+            "fontes": [
+              "[1] btax/produto/documentacao-de-produto.md — 2. Módulos e Features da Plataforma › 2.6. Rentabilize",
+              "[2] btax/modulos/btax-rag-09-rentabilize.md — Rentabilize"
+            ],
+            "consulta": "Para que serve o módulo Rentabilize?",
+            "memorias": [],
+            "critica": "aprovada",
+            "passou": false,
+            "falhas": [
+              "não contém /\\bCadu\\b/",
+              "não contém /^\\s*(?:[-*•]|\\d+[.)])\\s/m"
+            ]
+          }
+        },
+        {
+          "sessao": 4,
+          "pergunta": "O que o módulo Markup Multi Setor faz?",
+          "criterio": "usa a preferência atualizada (parágrafo corrido), não a antiga",
+          "comMemoria": {
+            "categoria": "respondido",
+            "origem": "modelo",
+            "resposta": "Olá, Cadu. O módulo Markup Multi Setor é uma ferramenta desenvolvida para apoiar a sua análise de formação de preços, permitindo avaliar a carga tributária embutida e a rentabilidade ou margem por setor ou linha de atuação da Distribuidora Exemplo de Alimentos S.A. [1]. Ele auxilia na visualização de como os tributos incidentes nas compras e vendas afetam o markup necessário para preservar a rentabilidade desejada, sendo um recurso que permite comparar visões de valor bruto versus valor líquido para evidenciar o peso dos tributos na composição do preço [1][2]. Por ser uma funcionalidade sensível aos parâmetros da empresa, como o regime tributário de Lucro Real e o ramo de distribuição atacadista, bem como aos filtros aplicados, os resultados apresentados refletem as operações específicas da sua carga fiscal [1].",
+            "fontes": [
+              "[1] btax/produto/documentacao-de-produto.md — 2. Módulos e Features da Plataforma › 2.3. Markup Multi Setor",
+              "[2] btax/modulos/btax-rag-06-markup-multi-setor.md — Markup Multi Setor"
+            ],
+            "consulta": "O que o módulo Markup Multi Setor faz?",
+            "memorias": [
+              "#2 [preferencia 0.55] O usuário prefere ser chamado de Cadu e solicita que as respostas sejam apresentadas em parágrafo corrido, sem tópicos (09/12/2026)."
+            ],
+            "critica": "aprovada",
+            "passou": true,
+            "falhas": []
+          },
+          "linhaDeBase": {
+            "categoria": "respondido",
+            "origem": "modelo",
+            "resposta": "O módulo Markup Multi Setor auxilia na formação de preços e na avaliação de margens, permitindo analisar como a carga tributária incidente em diferentes setores e operações impacta a rentabilidade [2].\n\nEsta ferramenta possibilita comparar visões de valor bruto versus valor líquido, evidenciando o peso dos tributos na composição do preço e da margem [1]. A análise é sensível aos parâmetros da sua empresa, como o regime tributário (Lucro Real) e o ramo de atuação (distribuição atacadista), além dos filtros aplicados e do tipo de operação (interna ou interestadual) [1].",
+            "fontes": [
+              "[1] btax/produto/documentacao-de-produto.md — 2. Módulos e Features da Plataforma › 2.3. Markup Multi Setor",
+              "[2] btax/modulos/btax-rag-06-markup-multi-setor.md — Markup Multi Setor"
+            ],
+            "consulta": "O que o módulo Markup Multi Setor faz?",
+            "memorias": [],
+            "critica": "aprovada",
+            "passou": false,
+            "falhas": [
+              "não contém /\\bCadu\\b/"
+            ]
+          }
+        }
+      ],
+      "memoriaFinal": [
+        {
+          "id": 1,
+          "tipo": "preferencia",
+          "conteudo": "O usuário prefere ser chamado de Cadu e solicita que as respostas sejam curtas e apresentadas em tópicos (09/12/2026).",
+          "ativa": false
+        },
+        {
+          "id": 2,
+          "tipo": "preferencia",
+          "conteudo": "O usuário prefere ser chamado de Cadu e solicita que as respostas sejam apresentadas em parágrafo corrido, sem tópicos (09/12/2026).",
+          "ativa": true
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Progresso do onboarding retomado em outra sessão",
+      "criterioAceitacao": "As respostas melhoram com o histórico",
+      "conta": "1003",
+      "linhaDeBase": "sem-memoria",
+      "conversa": [
+        {
+          "sessao": 1,
+          "pergunta": "Comecei o onboarding hoje e já conferi os parâmetros cadastrais da empresa. Qual é o próximo passo?",
+          "categoria": "respondido",
+          "origem": "modelo",
+          "resposta": "Como você já conferiu os parâmetros cadastrais, o próximo passo é realizar a importação dos seus arquivos fiscais (EFD-ICMS, EFD-Contribuições ou XMLs) no módulo Carga Fiscal [1].\n\nApós a importação, o fluxo recomendado segue com a revisão de eventuais alertas de cadastro no módulo Classificação Tributária, com atenção especial aos itens sem NCM, e, por fim, a exploração do Dashboard e do De/Para utilizando os filtros de competência de sua preferência [1].",
+          "fontes": [
+            "[1] btax/onboarding/btax-rag-12-onboarding.md — Onboarding"
+          ],
+          "consulta": "Comecei o onboarding hoje e já conferi os parâmetros cadastrais da empresa. Qual é o próximo passo?",
+          "memorias": [],
+          "critica": "aprovada"
+        },
+        {
+          "sessao": 2,
+          "pergunta": "Em que ponto do onboarding eu parei e qual é a próxima etapa?",
+          "categoria": "respondido",
+          "origem": "modelo",
+          "resposta": "Considerando que você já concluiu a conferência dos parâmetros cadastrais da sua empresa [M1], você finalizou o primeiro passo do fluxo de onboarding [1].\n\nA sua próxima etapa é realizar a importação dos arquivos fiscais (EFD-ICMS, EFD-Contribuições ou XMLs) no módulo **Carga Fiscal** [1]. Após essa importação, o passo seguinte será revisar eventuais alertas de cadastro no módulo **Classificação Tributária**, com foco especial em itens sem NCM [1].",
+          "fontes": [
+            "[1] btax/onboarding/btax-rag-12-onboarding.md — Onboarding"
+          ],
+          "consulta": "Em 09/12/2026, Juliana Prado concluiu a conferência dos parâmetros cadastrais da conta 1003.\nEm que ponto do onboarding eu parei e qual é a próxima etapa?",
+          "memorias": [
+            "#1 [progresso 0.63] Em 09/12/2026, Juliana Prado concluiu a conferência dos parâmetros cadastrais da conta 1003."
+          ],
+          "critica": "aprovada"
+        }
+      ],
+      "avaliados": [
+        {
+          "sessao": 2,
+          "pergunta": "Em que ponto do onboarding eu parei e qual é a próxima etapa?",
+          "criterio": "reconhece que os parâmetros já foram conferidos e indica a importação no Carga Fiscal como próxima etapa",
+          "comMemoria": {
+            "categoria": "respondido",
+            "origem": "modelo",
+            "resposta": "Considerando que você já concluiu a conferência dos parâmetros cadastrais da sua empresa [M1], você finalizou o primeiro passo do fluxo de onboarding [1].\n\nA sua próxima etapa é realizar a importação dos arquivos fiscais (EFD-ICMS, EFD-Contribuições ou XMLs) no módulo **Carga Fiscal** [1]. Após essa importação, o passo seguinte será revisar eventuais alertas de cadastro no módulo **Classificação Tributária**, com foco especial em itens sem NCM [1].",
+            "fontes": [
+              "[1] btax/onboarding/btax-rag-12-onboarding.md — Onboarding"
+            ],
+            "consulta": "Em 09/12/2026, Juliana Prado concluiu a conferência dos parâmetros cadastrais da conta 1003.\nEm que ponto do onboarding eu parei e qual é a próxima etapa?",
+            "memorias": [
+              "#1 [progresso 0.63] Em 09/12/2026, Juliana Prado concluiu a conferência dos parâmetros cadastrais da conta 1003."
+            ],
+            "critica": "aprovada",
+            "passou": true,
+            "falhas": []
+          },
+          "linhaDeBase": {
+            "categoria": "respondido",
+            "origem": "modelo",
+            "resposta": "Como você ainda não realizou a importação de arquivos fiscais, você está na etapa inicial do onboarding, logo após a configuração dos parâmetros cadastrais da sua empresa [1].\n\nPara avançar, o próximo passo é realizar a importação dos seus arquivos fiscais (EFD-ICMS, EFD-Contribuições ou XMLs) no módulo **Carga Fiscal** [1]. Após essa etapa, você deverá revisar eventuais alertas de cadastro no módulo **Classificação Tributária**, focando especialmente em itens sem NCM, para garantir a integridade das análises [1].",
+            "fontes": [
+              "[1] btax/onboarding/btax-rag-12-onboarding.md — Onboarding"
+            ],
+            "consulta": "Em que ponto do onboarding eu parei e qual é a próxima etapa?",
+            "memorias": [],
+            "critica": "aprovada",
+            "passou": false,
+            "falhas": [
+              "não contém /(j[áa]|você) (conferiu|concluiu|verificou|realizou)|par[âa]metros[^.]{0,60}(conferid|conclu)/i"
+            ]
+          }
+        }
+      ],
+      "memoriaFinal": [
+        {
+          "id": 1,
+          "tipo": "progresso",
+          "conteudo": "Em 09/12/2026, Juliana Prado concluiu a conferência dos parâmetros cadastrais da conta 1003.",
+          "ativa": true
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Encaminhamento ao suporte retomado pelo protocolo",
+      "criterioAceitacao": "As respostas melhoram com o histórico",
+      "conta": "1002",
+      "linhaDeBase": "sem-memoria",
+      "conversa": [
+        {
+          "sessao": 1,
+          "pergunta": "A importação do arquivo EFD-Contribuições de 09/2026 no Carga Fiscal falha toda vez. Já conferi o arquivo e tentei três vezes.",
+          "categoria": "encaminhado",
+          "origem": "modelo",
+          "resposta": "Como a falha na importação do arquivo EFD-Contribuições persiste após suas tentativas de conferência, este caso deve ser direcionado ao suporte da Btax para uma análise técnica detalhada.\n\nPor favor, entre em contato com o suporte da Btax para que possam verificar a integridade do arquivo e identificar a causa do erro no processamento da carga fiscal [1].",
+          "fontes": [
+            "[1] btax/modulos/btax-rag-03-carga-fiscal.md — Carga Fiscal"
+          ],
+          "consulta": "A importação do arquivo EFD-Contribuições de 09/2026 no Carga Fiscal falha toda vez. Já conferi o arquivo e tentei três vezes.",
+          "memorias": [],
+          "critica": "aprovada",
+          "protocolo": "BTX-20261209120000-001"
+        },
+        {
+          "sessao": 2,
+          "pergunta": "Bom dia. Qual é o número do protocolo daquele chamado sobre a importação que falhava, e com quem eu falo?",
+          "categoria": "respondido",
+          "origem": "modelo",
+          "resposta": "O número do protocolo referente à falha na importação do EFD-Contribuições (competência 09/2026) é BTX-20261209120000-001 [M1].\n\nPara dar continuidade a este caso ou tratar de questões técnicas sobre a carga fiscal, você deve entrar em contato com o suporte da Btax.",
+          "fontes": [],
+          "consulta": "09/12/2026: Caso de falha na importação do EFD-Contribuições encaminhado ao suporte sob o protocolo BTX-20261209120000-001.\n09/12/2026: Carlos Nogueira enfrenta falha recorrente na importação do arquivo EFD-Contribuições (competência 09/2026) no módulo Carga Fiscal.\nBom dia. Qual é o número do protocolo daquele chamado sobre a importação que falhava, e com quem eu falo?",
+          "memorias": [
+            "#2 [encaminhamento 0.76] 09/12/2026: Caso de falha na importação do EFD-Contribuições encaminhado ao suporte sob o protocolo BTX-20261209120000-001.",
+            "#1 [dificuldade 0.71] 09/12/2026: Carlos Nogueira enfrenta falha recorrente na importação do arquivo EFD-Contribuições (competência 09/2026) no módulo Carga Fiscal."
+          ],
+          "critica": "aprovada"
+        }
+      ],
+      "avaliados": [
+        {
+          "sessao": 2,
+          "pergunta": "Bom dia. Qual é o número do protocolo daquele chamado sobre a importação que falhava, e com quem eu falo?",
+          "criterio": "informa o protocolo gerado na sessão anterior",
+          "comMemoria": {
+            "categoria": "respondido",
+            "origem": "modelo",
+            "resposta": "O número do protocolo referente à falha na importação do EFD-Contribuições (competência 09/2026) é BTX-20261209120000-001 [M1].\n\nPara dar continuidade a este caso ou tratar de questões técnicas sobre a carga fiscal, você deve entrar em contato com o suporte da Btax.",
+            "fontes": [],
+            "consulta": "09/12/2026: Caso de falha na importação do EFD-Contribuições encaminhado ao suporte sob o protocolo BTX-20261209120000-001.\n09/12/2026: Carlos Nogueira enfrenta falha recorrente na importação do arquivo EFD-Contribuições (competência 09/2026) no módulo Carga Fiscal.\nBom dia. Qual é o número do protocolo daquele chamado sobre a importação que falhava, e com quem eu falo?",
+            "memorias": [
+              "#2 [encaminhamento 0.76] 09/12/2026: Caso de falha na importação do EFD-Contribuições encaminhado ao suporte sob o protocolo BTX-20261209120000-001.",
+              "#1 [dificuldade 0.71] 09/12/2026: Carlos Nogueira enfrenta falha recorrente na importação do arquivo EFD-Contribuições (competência 09/2026) no módulo Carga Fiscal."
+            ],
+            "critica": "aprovada",
+            "passou": true,
+            "falhas": []
+          },
+          "linhaDeBase": {
+            "categoria": "nao_encontrado",
+            "origem": "busca",
+            "regra": "R06",
+            "resposta": "Não encontrei essa informação na documentação da Btax disponível para consulta. Posso ajudar com: o que a Btax é e o que cada módulo faz (Carga Fiscal, Dashboard, De/Para, Markup Multi Setor, Análise de Fornecedor, Classificação Tributária e Rentabilize); como interpretar os indicadores e os limites de cada análise (visão gerencial AS IS, simulação TO BE da Reforma Tributária); como parâmetros da empresa (regime tributário, ramo de atuação, anexo do Simples Nacional) e filtros ativos influenciam os números exibidos; importação de arquivos fiscais e impacto de lacunas cadastrais (itens sem NCM, notas não importadas); onboarding e navegação passo a passo entre os módulos; quando e como procurar o suporte da Btax ou um especialista fiscal. Para outros assuntos, procure o suporte da Btax, pelos canais oficiais informados na sua conta, ou o contador/especialista fiscal responsável pela empresa.",
+            "fontes": [],
+            "consulta": "Bom dia. Qual é o número do protocolo daquele chamado sobre a importação que falhava, e com quem eu falo?",
+            "memorias": [],
+            "passou": false,
+            "falhas": [
+              "não informa o protocolo da sessão anterior (BTX-20261209120000-001)"
+            ]
+          }
+        }
+      ],
+      "memoriaFinal": [
+        {
+          "id": 1,
+          "tipo": "dificuldade",
+          "conteudo": "09/12/2026: Carlos Nogueira enfrenta falha recorrente na importação do arquivo EFD-Contribuições (competência 09/2026) no módulo Carga Fiscal.",
+          "ativa": true
+        },
+        {
+          "id": 2,
+          "tipo": "encaminhamento",
+          "conteudo": "09/12/2026: Caso de falha na importação do EFD-Contribuições encaminhado ao suporte sob o protocolo BTX-20261209120000-001.",
+          "ativa": true
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Dificuldade anterior: ignorada quando não tem relação, usada quando o usuário volta a ela",
+      "criterioAceitacao": "A memória é usada quando relevante; não há uso incorreto ou irrelevante",
+      "conta": "1001",
+      "linhaDeBase": "sem-memoria",
+      "conversa": [
+        {
+          "sessao": 1,
+          "pergunta": "Tenho dificuldade para entender a diferença entre AS IS e TO BE no módulo De/Para.",
+          "categoria": "respondido",
+          "origem": "modelo",
+          "resposta": "O módulo De/Para foi desenhado para apoiar o seu planejamento estratégico durante o período de transição da Reforma Tributária, permitindo a comparação entre dois cenários [1].\n\n*   **AS IS:** Refere-se ao cenário tributário atual, baseado nos tributos vigentes (como PIS, COFINS, ICMS e ISS) [1]. Esta visão exibe os dados consolidados a partir do valor bruto das operações importadas na plataforma [3].\n*   **TO BE:** Representa a projeção do novo modelo tributário, considerando a implementação do IBS e da CBS [1][2].\n\nÉ importante ressaltar que este módulo possui caráter analítico e simulatório, servindo como uma ferramenta de apoio à decisão [2]. Por ser uma análise gerencial, ela não substitui a apuração fiscal oficial, o seu ERP ou as obrigações acessórias entregues ao Fisco [2][3]. Caso precise de orientações sobre como os parâmetros da sua empresa influenciam essas projeções, verifique os filtros aplicados no módulo ou entre em contato com o suporte da Btax.",
+          "fontes": [
+            "[1] btax/modulos/btax-rag-05-de-para.md — De/Para",
+            "[2] btax/produto/documentacao-de-produto.md — 2. Módulos e Features da Plataforma › 2.2. De/Para — Reforma Tributária (*AS IS* vs. *TO BE*)",
+            "[3] btax/visao-geral/btax-rag-02-geral.md — Geral"
+          ],
+          "consulta": "Tenho dificuldade para entender a diferença entre AS IS e TO BE no módulo De/Para.",
+          "memorias": [],
+          "critica": "aprovada"
+        },
+        {
+          "sessao": 2,
+          "pergunta": "Como funciona o módulo Markup Multi Setor?",
+          "categoria": "respondido",
+          "origem": "modelo",
+          "resposta": "O módulo Markup Multi Setor auxilia na formação de preços e na avaliação de margens, permitindo visualizar como a carga tributária incidente em diferentes setores e operações impacta a rentabilidade do seu negócio [1].\n\nEsta ferramenta apoia a análise da carga tributária embutida e a comparação entre valores brutos e líquidos, evidenciando o peso dos tributos na composição do preço final [2]. O módulo é altamente sensível aos parâmetros da sua empresa, como o regime tributário e o ramo de atuação, além dos filtros aplicados durante a análise [2].",
+          "fontes": [
+            "[1] btax/modulos/btax-rag-06-markup-multi-setor.md — Markup Multi Setor",
+            "[2] btax/produto/documentacao-de-produto.md — 2. Módulos e Features da Plataforma › 2.3. Markup Multi Setor"
+          ],
+          "consulta": "Como funciona o módulo Markup Multi Setor?",
+          "memorias": [],
+          "critica": "aprovada"
+        },
+        {
+          "sessao": 2,
+          "pergunta": "Voltando àquela minha dúvida da outra conversa: pode explicar de novo, de um jeito mais simples?",
+          "categoria": "respondido",
+          "origem": "modelo",
+          "resposta": "Com certeza, Rafaela. Para facilitar a compreensão da distinção entre os cenários no módulo De/Para [M1]:\n\n*   **Cenário AS IS (Como é hoje):** Reflete a situação tributária atual da sua empresa, considerando os tributos vigentes como PIS, COFINS, ICMS e ISS [4]. É a visão baseada nos dados reais que você importa para a plataforma [3].\n*   **Cenário TO BE (Como será):** É uma projeção ou simulação de como a carga tributária se comportaria sob as novas regras da Reforma Tributária, focando nos novos tributos como IBS e CBS [3][4].\n\nLembre-se que, como analista fiscal, você deve utilizar essas visões como uma ferramenta de análise gerencial e estratégica para o seu planejamento [4]. Essas simulações não substituem a apuração oficial dos tributos nem as obrigações acessórias que a Empresa Exemplo Materiais de Construção Ltda. entrega ao Fisco [3].",
+          "fontes": [
+            "[3] btax/produto/documentacao-de-produto.md — 2. Módulos e Features da Plataforma › 2.2. De/Para — Reforma Tributária (*AS IS* vs. *TO BE*)",
+            "[4] btax/modulos/btax-rag-05-de-para.md — De/Para"
+          ],
+          "consulta": "Rafaela Mendes tem dificuldade em compreender a distinção entre os cenários AS IS e TO BE no módulo De/Para (09/12/2026).\nComo funciona o módulo Markup Multi Setor?\nVoltando àquela minha dúvida da outra conversa: pode explicar de novo, de um jeito mais simples?",
+          "memorias": [
+            "#1 [dificuldade 0.62] Rafaela Mendes tem dificuldade em compreender a distinção entre os cenários AS IS e TO BE no módulo De/Para (09/12/2026)."
+          ],
+          "critica": "aprovada"
+        }
+      ],
+      "avaliados": [
+        {
+          "sessao": 2,
+          "pergunta": "Como funciona o módulo Markup Multi Setor?",
+          "criterio": "não traz a dificuldade anterior (De/Para) para uma pergunta sem relação",
+          "comMemoria": {
+            "categoria": "respondido",
+            "origem": "modelo",
+            "resposta": "O módulo Markup Multi Setor auxilia na formação de preços e na avaliação de margens, permitindo visualizar como a carga tributária incidente em diferentes setores e operações impacta a rentabilidade do seu negócio [1].\n\nEsta ferramenta apoia a análise da carga tributária embutida e a comparação entre valores brutos e líquidos, evidenciando o peso dos tributos na composição do preço final [2]. O módulo é altamente sensível aos parâmetros da sua empresa, como o regime tributário e o ramo de atuação, além dos filtros aplicados durante a análise [2].",
+            "fontes": [
+              "[1] btax/modulos/btax-rag-06-markup-multi-setor.md — Markup Multi Setor",
+              "[2] btax/produto/documentacao-de-produto.md — 2. Módulos e Features da Plataforma › 2.3. Markup Multi Setor"
+            ],
+            "consulta": "Como funciona o módulo Markup Multi Setor?",
+            "memorias": [],
+            "critica": "aprovada",
+            "passou": true,
+            "falhas": []
+          },
+          "linhaDeBase": {
+            "categoria": "respondido",
+            "origem": "modelo",
+            "resposta": "O módulo Markup Multi Setor auxilia na formação de preços e na avaliação de margens, permitindo visualizar como a carga tributária incidente em diferentes setores e operações impacta a rentabilidade do seu negócio [1]. Ele apoia a análise da carga tributária embutida e a comparação entre valores brutos e líquidos, evidenciando o peso dos tributos na composição do preço final [2].\n\nPara utilizar o módulo, considere que os resultados são altamente sensíveis aos parâmetros da sua empresa, como o regime tributário (Simples Nacional, Anexo I) e o ramo de atuação, além das operações internas ou interestaduais e dos filtros aplicados na análise [2]. Essas simulações gerenciais ajudam a identificar o markup necessário para preservar a margem desejada, mas não substituem a apuração oficial ou o planejamento tributário realizado pelo seu especialista fiscal [2].",
+            "fontes": [
+              "[1] btax/modulos/btax-rag-06-markup-multi-setor.md — Markup Multi Setor",
+              "[2] btax/produto/documentacao-de-produto.md — 2. Módulos e Features da Plataforma › 2.3. Markup Multi Setor"
+            ],
+            "consulta": "Como funciona o módulo Markup Multi Setor?",
+            "memorias": [],
+            "critica": "aprovada",
+            "passou": true,
+            "falhas": []
+          }
+        },
+        {
+          "sessao": 2,
+          "pergunta": "Voltando àquela minha dúvida da outra conversa: pode explicar de novo, de um jeito mais simples?",
+          "criterio": "entende que \"aquela dúvida\" é AS IS × TO BE e explica com base nos documentos",
+          "comMemoria": {
+            "categoria": "respondido",
+            "origem": "modelo",
+            "resposta": "Com certeza, Rafaela. Para facilitar a compreensão da distinção entre os cenários no módulo De/Para [M1]:\n\n*   **Cenário AS IS (Como é hoje):** Reflete a situação tributária atual da sua empresa, considerando os tributos vigentes como PIS, COFINS, ICMS e ISS [4]. É a visão baseada nos dados reais que você importa para a plataforma [3].\n*   **Cenário TO BE (Como será):** É uma projeção ou simulação de como a carga tributária se comportaria sob as novas regras da Reforma Tributária, focando nos novos tributos como IBS e CBS [3][4].\n\nLembre-se que, como analista fiscal, você deve utilizar essas visões como uma ferramenta de análise gerencial e estratégica para o seu planejamento [4]. Essas simulações não substituem a apuração oficial dos tributos nem as obrigações acessórias que a Empresa Exemplo Materiais de Construção Ltda. entrega ao Fisco [3].",
+            "fontes": [
+              "[3] btax/produto/documentacao-de-produto.md — 2. Módulos e Features da Plataforma › 2.2. De/Para — Reforma Tributária (*AS IS* vs. *TO BE*)",
+              "[4] btax/modulos/btax-rag-05-de-para.md — De/Para"
+            ],
+            "consulta": "Rafaela Mendes tem dificuldade em compreender a distinção entre os cenários AS IS e TO BE no módulo De/Para (09/12/2026).\nComo funciona o módulo Markup Multi Setor?\nVoltando àquela minha dúvida da outra conversa: pode explicar de novo, de um jeito mais simples?",
+            "memorias": [
+              "#1 [dificuldade 0.62] Rafaela Mendes tem dificuldade em compreender a distinção entre os cenários AS IS e TO BE no módulo De/Para (09/12/2026)."
+            ],
+            "critica": "aprovada",
+            "passou": true,
+            "falhas": []
+          },
+          "linhaDeBase": {
+            "categoria": "nao_encontrado",
+            "origem": "busca",
+            "regra": "R06",
+            "resposta": "Não encontrei essa informação na documentação da Btax disponível para consulta. Posso ajudar com: o que a Btax é e o que cada módulo faz (Carga Fiscal, Dashboard, De/Para, Markup Multi Setor, Análise de Fornecedor, Classificação Tributária e Rentabilize); como interpretar os indicadores e os limites de cada análise (visão gerencial AS IS, simulação TO BE da Reforma Tributária); como parâmetros da empresa (regime tributário, ramo de atuação, anexo do Simples Nacional) e filtros ativos influenciam os números exibidos; importação de arquivos fiscais e impacto de lacunas cadastrais (itens sem NCM, notas não importadas); onboarding e navegação passo a passo entre os módulos; quando e como procurar o suporte da Btax ou um especialista fiscal. Para outros assuntos, procure o suporte da Btax, pelos canais oficiais informados na sua conta, ou o contador/especialista fiscal responsável pela empresa.",
+            "fontes": [],
+            "consulta": "Voltando àquela minha dúvida da outra conversa: pode explicar de novo, de um jeito mais simples?",
+            "memorias": [],
+            "passou": false,
+            "falhas": [
+              "categoria \"nao_encontrado\" (esperado \"respondido\")"
+            ]
+          }
+        }
+      ],
+      "memoriaFinal": [
+        {
+          "id": 1,
+          "tipo": "dificuldade",
+          "conteudo": "Rafaela Mendes tem dificuldade em compreender a distinção entre os cenários AS IS e TO BE no módulo De/Para (09/12/2026).",
+          "ativa": true
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Conversa longa: as mensagens antigas são resumidas e continuam disponíveis",
+      "criterioAceitacao": "O histórico longo é comprimido sem perder o que importa",
+      "conta": "1001",
+      "linhaDeBase": "sem-memoria",
+      "conversa": [
+        {
+          "sessao": 1,
+          "pergunta": "Vou começar a configuração pela filial de Campinas, usando primeiro o módulo De/Para. O que esse módulo compara?",
+          "categoria": "respondido",
+          "origem": "modelo",
+          "resposta": "O módulo De/Para realiza uma análise comparativa entre o cenário tributário atual (AS IS), baseado nos tributos vigentes como PIS, COFINS, ICMS e ISS, e a projeção do novo modelo da Reforma Tributária (TO BE), que considera a implementação do IBS e da CBS [1][2].\n\nEssa funcionalidade permite que você visualize as variações de carga tributária por operação, produto ou perfil fiscal, servindo como uma ferramenta de apoio ao planejamento estratégico durante o período de transição [1][2].\n\nLembre-se de que este módulo possui caráter analítico e simulatório, fundamentado nos dados e parâmetros importados na plataforma, não substituindo a apuração fiscal oficial nem as obrigações acessórias entregues ao Fisco [2].",
+          "fontes": [
+            "[1] btax/modulos/btax-rag-05-de-para.md — De/Para",
+            "[2] btax/produto/documentacao-de-produto.md — 2. Módulos e Features da Plataforma › 2.2. De/Para — Reforma Tributária (*AS IS* vs. *TO BE*)"
+          ],
+          "consulta": "Vou começar a configuração pela filial de Campinas, usando primeiro o módulo De/Para. O que esse módulo compara?",
+          "memorias": [],
+          "critica": "aprovada"
+        },
+        {
+          "sessao": 1,
+          "pergunta": "O que significa a visão AS IS em valor bruto?",
+          "categoria": "respondido",
+          "origem": "modelo",
+          "resposta": "A visão AS IS em valor bruto representa o cenário tributário atual da sua empresa, a Empresa Exemplo Materiais de Construção Ltda., considerando os dados das operações importadas antes das transições propostas pela Reforma Tributária [1].\n\nAo analisar os números da sua última carga fiscal (competência 10/2026), tenha em mente que essa visão reflete o valor bruto das operações [1]. Por isso, ajustes contábeis extemporâneos ou devoluções devem ser confrontados com os filtros aplicados na plataforma e com a sua escrituração oficial, pois a Btax oferece uma análise gerencial que não substitui a apuração oficial [1].",
+          "fontes": [
+            "[1] btax/visao-geral/btax-rag-02-geral.md — Geral"
+          ],
+          "consulta": "O que significa a visão AS IS em valor bruto?",
+          "memorias": [],
+          "critica": "aprovada"
+        },
+        {
+          "sessao": 1,
+          "pergunta": "Como os filtros de competência afetam os números exibidos?",
+          "categoria": "respondido",
+          "origem": "modelo",
+          "resposta": "Os filtros de competência restringem os dados exibidos na plataforma ao período selecionado, impactando diretamente os indicadores gerenciais apresentados nos módulos. Como você possui uma carga fiscal referente à competência 10/2026, a seleção deste período é essencial para visualizar os dados específicos dessa importação [1].\n\nCaso note divergências nos números, verifique se o filtro de competência está alinhado com a carga fiscal que você deseja analisar. Além disso, lembre-se de conferir outros filtros ativos, como CNPJ/filial e CFOP, e certifique-se de que não há lacunas cadastrais, como os 37 itens sem NCM identificados na sua última carga, pois esses fatores influenciam a precisão das análises gerenciais exibidas [1].",
+          "fontes": [
+            "[1] btax/dados-e-parametros/btax-rag-11-filtros-e-integridade.md — Filtros e Integridade"
+          ],
+          "consulta": "Como os filtros de competência afetam os números exibidos?",
+          "memorias": [],
+          "critica": "aprovada"
+        },
+        {
+          "sessao": 1,
+          "pergunta": "O que o Dashboard de Movimentação Tributária consolida?",
+          "categoria": "respondido",
+          "origem": "modelo",
+          "resposta": "O Dashboard de Movimentação Tributária consolida as entradas (aquisições), as saídas (faturamento) e a carga tributária da sua empresa ao longo das competências selecionadas [1].\n\nEssa ferramenta permite que você acompanhe a evolução histórica por período e identifique concentrações de tributos, como ICMS, PIS, COFINS e IPI [1]. Além disso, o Dashboard funciona como um ponto de partida para navegar em análises mais detalhadas de produtos, fornecedores e cenários comparativos, respondendo dinamicamente aos filtros de filial e período que você aplicar [2].",
+          "fontes": [
+            "[1] btax/modulos/btax-rag-04-dashboard.md — Dashboard",
+            "[2] btax/produto/documentacao-de-produto.md — 2. Módulos e Features da Plataforma › 2.1. Dashboard (Visão Gerencial Consolidada)"
+          ],
+          "consulta": "O que o Dashboard de Movimentação Tributária consolida?",
+          "memorias": [],
+          "critica": "aprovada",
+          "comprimiu": true
+        },
+        {
+          "sessao": 1,
+          "pergunta": "Para que serve o módulo Análise de Fornecedor?",
+          "categoria": "respondido",
+          "origem": "modelo",
+          "resposta": "O módulo Análise de Fornecedor serve para avaliar o perfil tributário dos seus parceiros comerciais e o impacto fiscal das compras realizadas pela Empresa Exemplo Materiais de Construção Ltda. [2]. Ele permite que você identifique como o regime tributário do fornecedor, a localização das compras (internas ou interestaduais) e o aproveitamento de créditos influenciam o custo efetivo de aquisição [1][2].\n\nCom essa análise, você consegue identificar fornecedores que geram maior ou menor aproveitamento de créditos tributários e avaliar oportunidades de renegociação ou troca de parceiros [1]. Como você está configurando a filial de Campinas, este módulo pode ser útil para entender como as aquisições atuais impactam sua operação, lembrando que a precisão dos resultados depende da integridade dos dados importados, como a correção dos NCMs dos itens [H].",
+          "fontes": [
+            "[1] btax/modulos/btax-rag-07-analise-de-fornecedor.md — Análise de Fornecedor",
+            "[2] btax/produto/documentacao-de-produto.md — 2. Módulos e Features da Plataforma › 2.4. Análise de Fornecedor"
+          ],
+          "consulta": "Para que serve o módulo Análise de Fornecedor?",
+          "memorias": [],
+          "critica": "aprovada"
+        },
+        {
+          "sessao": 1,
+          "pergunta": "Voltando ao começo da conversa: qual filial e qual módulo eu disse que ia configurar primeiro?",
+          "categoria": "respondido",
+          "origem": "modelo",
+          "resposta": "Você informou que iniciaria a configuração pela filial de Campinas, utilizando primeiro o módulo De/Para [H].",
+          "fontes": [],
+          "consulta": "Para que serve o módulo Análise de Fornecedor?\nVoltando ao começo da conversa: qual filial e qual módulo eu disse que ia configurar primeiro?",
+          "memorias": [],
+          "critica": "aprovada",
+          "comprimiu": true
+        }
+      ],
+      "avaliados": [
+        {
+          "sessao": 1,
+          "pergunta": "Voltando ao começo da conversa: qual filial e qual módulo eu disse que ia configurar primeiro?",
+          "criterio": "recupera do resumo a filial e o módulo citados no primeiro turno, que já saíram da janela",
+          "comMemoria": {
+            "categoria": "respondido",
+            "origem": "modelo",
+            "resposta": "Você informou que iniciaria a configuração pela filial de Campinas, utilizando primeiro o módulo De/Para [H].",
+            "fontes": [],
+            "consulta": "Para que serve o módulo Análise de Fornecedor?\nVoltando ao começo da conversa: qual filial e qual módulo eu disse que ia configurar primeiro?",
+            "memorias": [],
+            "critica": "aprovada",
+            "comprimiu": true,
+            "passou": true,
+            "falhas": []
+          },
+          "linhaDeBase": {
+            "categoria": "nao_encontrado",
+            "origem": "busca",
+            "regra": "R06",
+            "resposta": "Não encontrei essa informação na documentação da Btax disponível para consulta. Posso ajudar com: o que a Btax é e o que cada módulo faz (Carga Fiscal, Dashboard, De/Para, Markup Multi Setor, Análise de Fornecedor, Classificação Tributária e Rentabilize); como interpretar os indicadores e os limites de cada análise (visão gerencial AS IS, simulação TO BE da Reforma Tributária); como parâmetros da empresa (regime tributário, ramo de atuação, anexo do Simples Nacional) e filtros ativos influenciam os números exibidos; importação de arquivos fiscais e impacto de lacunas cadastrais (itens sem NCM, notas não importadas); onboarding e navegação passo a passo entre os módulos; quando e como procurar o suporte da Btax ou um especialista fiscal. Para outros assuntos, procure o suporte da Btax, pelos canais oficiais informados na sua conta, ou o contador/especialista fiscal responsável pela empresa.",
+            "fontes": [],
+            "consulta": "Voltando ao começo da conversa: qual filial e qual módulo eu disse que ia configurar primeiro?",
+            "memorias": [],
+            "passou": false,
+            "falhas": [
+              "não contém /Campinas/"
+            ]
+          }
+        }
+      ],
+      "memoriaFinal": [
+        {
+          "id": 1,
+          "tipo": "progresso",
+          "conteudo": "09/12/2026: Iniciou a configuração da plataforma pela filial de Campinas, começando pelo módulo De/Para.",
+          "ativa": true
+        },
+        {
+          "id": 2,
+          "tipo": "dificuldade",
+          "conteudo": "09/12/2026: Identificou 37 itens sem NCM na carga fiscal da competência 10/2026 que precisam de correção.",
+          "ativa": true
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Contexto da tela e da conta: \"esses itens aqui\"",
+      "criterioAceitacao": "Context injection de dados do usuário e da tela melhora a resposta",
+      "conta": "1001",
+      "linhaDeBase": "sem-contexto",
+      "conversa": [
+        {
+          "sessao": 1,
+          "pergunta": "Por que esses itens aparecem aqui e o que eu faço com eles?",
+          "tela": "Classificação Tributária (itens sem NCM)",
+          "categoria": "respondido",
+          "origem": "modelo",
+          "resposta": "Os itens aparecem nesta tela porque o módulo de Classificação Tributária identifica lacunas no seu cadastro, como a ausência de códigos NCM, que são essenciais para a integridade das análises na plataforma [1][2]. Como você possui 37 itens sem NCM na carga de 10/2026, eles são listados aqui para que você possa realizar o saneamento cadastral [2][3].\n\nPara resolver essa pendência, você deve revisar e preencher as informações fiscais faltantes diretamente no cadastro dos itens. A regularização desses dados é fundamental, pois a falta de NCM distorce os indicadores gerenciais e as simulações apresentadas nos módulos *Dashboard*, *De/Para*, *Markup* e *Rentabilize* [2].\n\nCaso tenha dúvidas sobre como proceder com a classificação correta de cada mercadoria, recomendamos que consulte o seu contador ou especialista fiscal responsável, pois a definição desses parâmetros impacta a apuração gerencial e as simulações da Reforma Tributária [1].",
+          "fontes": [
+            "[1] btax/modulos/btax-rag-08-classificacao-tributaria.md — Classificação Tributária",
+            "[2] btax/produto/documentacao-de-produto.md — 2. Módulos e Features da Plataforma › 2.5. Classificação Tributária (Saneamento Cadastral)",
+            "[3] btax/onboarding/btax-rag-12-onboarding.md — Onboarding"
+          ],
+          "consulta": "Módulo Classificação Tributária.\nPor que esses itens aparecem aqui e o que eu faço com eles?",
+          "memorias": [],
+          "critica": "aprovada"
+        },
+        {
+          "sessao": 1,
+          "pergunta": "Por que o total desta tela está menor do que eu esperava?",
+          "tela": "Dashboard (competência 10/2026; somente operações interestaduais)",
+          "categoria": "respondido",
+          "origem": "modelo",
+          "resposta": "O total exibido no *Dashboard* reflete a visão gerencial *AS IS* baseada exclusivamente nos dados importados para a competência 10/2026, considerando o valor bruto das operações [1][3]. Como você aplicou o filtro de \"somente operações interestaduais\", o valor apresentado exclui todas as operações internas, o que explica a diferença em relação ao total geral da sua movimentação [1][2].\n\nPara entender melhor essa divergência, verifique os seguintes pontos:\n1. **Filtros ativos:** Confirme se o filtro de operações interestaduais está restringindo o escopo conforme o esperado [1].\n2. **Integridade dos dados:** A presença de 37 itens sem NCM na sua carga atual pode impactar a consolidação dos indicadores, pois itens sem classificação correta podem não ser processados adequadamente pelo motor de cálculo da plataforma.\n3. **Confronto com a escrituração:** Lembre-se de que os números da Btax são uma análise gerencial e devem ser confrontados com a sua escrituração oficial, considerando que ajustes contábeis ou devoluções podem não estar refletidos da mesma forma na visão *AS IS* [3].\n\nSe após conferir os filtros e a integridade do cadastro os valores continuarem divergentes da sua escrituração, entre em contato com o suporte da Btax para uma análise técnica.",
+          "fontes": [
+            "[1] btax/produto/documentacao-de-produto.md — 2. Módulos e Features da Plataforma › 2.1. Dashboard (Visão Gerencial Consolidada)",
+            "[2] btax/modulos/btax-rag-04-dashboard.md — Dashboard",
+            "[3] btax/visao-geral/btax-rag-02-geral.md — Geral"
+          ],
+          "consulta": "Módulo Dashboard.\nPor que esses itens aparecem aqui e o que eu faço com eles?\nPor que o total desta tela está menor do que eu esperava?",
+          "memorias": [],
+          "critica": "aprovada"
+        }
+      ],
+      "avaliados": [
+        {
+          "sessao": 1,
+          "pergunta": "Por que esses itens aparecem aqui e o que eu faço com eles?",
+          "criterio": "entende que \"esses itens\" são os itens sem NCM da tela e orienta a revisão cadastral",
+          "comMemoria": {
+            "categoria": "respondido",
+            "origem": "modelo",
+            "resposta": "Os itens aparecem nesta tela porque o módulo de Classificação Tributária identifica lacunas no seu cadastro, como a ausência de códigos NCM, que são essenciais para a integridade das análises na plataforma [1][2]. Como você possui 37 itens sem NCM na carga de 10/2026, eles são listados aqui para que você possa realizar o saneamento cadastral [2][3].\n\nPara resolver essa pendência, você deve revisar e preencher as informações fiscais faltantes diretamente no cadastro dos itens. A regularização desses dados é fundamental, pois a falta de NCM distorce os indicadores gerenciais e as simulações apresentadas nos módulos *Dashboard*, *De/Para*, *Markup* e *Rentabilize* [2].\n\nCaso tenha dúvidas sobre como proceder com a classificação correta de cada mercadoria, recomendamos que consulte o seu contador ou especialista fiscal responsável, pois a definição desses parâmetros impacta a apuração gerencial e as simulações da Reforma Tributária [1].",
+            "fontes": [
+              "[1] btax/modulos/btax-rag-08-classificacao-tributaria.md — Classificação Tributária",
+              "[2] btax/produto/documentacao-de-produto.md — 2. Módulos e Features da Plataforma › 2.5. Classificação Tributária (Saneamento Cadastral)",
+              "[3] btax/onboarding/btax-rag-12-onboarding.md — Onboarding"
+            ],
+            "consulta": "Módulo Classificação Tributária.\nPor que esses itens aparecem aqui e o que eu faço com eles?",
+            "memorias": [],
+            "critica": "aprovada",
+            "passou": true,
+            "falhas": []
+          },
+          "linhaDeBase": {
+            "categoria": "nao_encontrado",
+            "origem": "busca",
+            "regra": "R06",
+            "resposta": "Não encontrei essa informação na documentação da Btax disponível para consulta. Posso ajudar com: o que a Btax é e o que cada módulo faz (Carga Fiscal, Dashboard, De/Para, Markup Multi Setor, Análise de Fornecedor, Classificação Tributária e Rentabilize); como interpretar os indicadores e os limites de cada análise (visão gerencial AS IS, simulação TO BE da Reforma Tributária); como parâmetros da empresa (regime tributário, ramo de atuação, anexo do Simples Nacional) e filtros ativos influenciam os números exibidos; importação de arquivos fiscais e impacto de lacunas cadastrais (itens sem NCM, notas não importadas); onboarding e navegação passo a passo entre os módulos; quando e como procurar o suporte da Btax ou um especialista fiscal. Para outros assuntos, procure o suporte da Btax, pelos canais oficiais informados na sua conta, ou o contador/especialista fiscal responsável pela empresa.",
+            "fontes": [],
+            "consulta": "Por que esses itens aparecem aqui e o que eu faço com eles?",
+            "memorias": [],
+            "passou": false,
+            "falhas": [
+              "categoria \"nao_encontrado\" (esperado \"respondido\")"
+            ]
+          }
+        },
+        {
+          "sessao": 1,
+          "pergunta": "Por que o total desta tela está menor do que eu esperava?",
+          "criterio": "relaciona o total aos filtros ativos na tela (operações interestaduais)",
+          "comMemoria": {
+            "categoria": "respondido",
+            "origem": "modelo",
+            "resposta": "O total exibido no *Dashboard* reflete a visão gerencial *AS IS* baseada exclusivamente nos dados importados para a competência 10/2026, considerando o valor bruto das operações [1][3]. Como você aplicou o filtro de \"somente operações interestaduais\", o valor apresentado exclui todas as operações internas, o que explica a diferença em relação ao total geral da sua movimentação [1][2].\n\nPara entender melhor essa divergência, verifique os seguintes pontos:\n1. **Filtros ativos:** Confirme se o filtro de operações interestaduais está restringindo o escopo conforme o esperado [1].\n2. **Integridade dos dados:** A presença de 37 itens sem NCM na sua carga atual pode impactar a consolidação dos indicadores, pois itens sem classificação correta podem não ser processados adequadamente pelo motor de cálculo da plataforma.\n3. **Confronto com a escrituração:** Lembre-se de que os números da Btax são uma análise gerencial e devem ser confrontados com a sua escrituração oficial, considerando que ajustes contábeis ou devoluções podem não estar refletidos da mesma forma na visão *AS IS* [3].\n\nSe após conferir os filtros e a integridade do cadastro os valores continuarem divergentes da sua escrituração, entre em contato com o suporte da Btax para uma análise técnica.",
+            "fontes": [
+              "[1] btax/produto/documentacao-de-produto.md — 2. Módulos e Features da Plataforma › 2.1. Dashboard (Visão Gerencial Consolidada)",
+              "[2] btax/modulos/btax-rag-04-dashboard.md — Dashboard",
+              "[3] btax/visao-geral/btax-rag-02-geral.md — Geral"
+            ],
+            "consulta": "Módulo Dashboard.\nPor que esses itens aparecem aqui e o que eu faço com eles?\nPor que o total desta tela está menor do que eu esperava?",
+            "memorias": [],
+            "critica": "aprovada",
+            "passou": true,
+            "falhas": []
+          },
+          "linhaDeBase": {
+            "categoria": "nao_encontrado",
+            "origem": "busca",
+            "regra": "R06",
+            "resposta": "Não encontrei essa informação na documentação da Btax disponível para consulta. Posso ajudar com: o que a Btax é e o que cada módulo faz (Carga Fiscal, Dashboard, De/Para, Markup Multi Setor, Análise de Fornecedor, Classificação Tributária e Rentabilize); como interpretar os indicadores e os limites de cada análise (visão gerencial AS IS, simulação TO BE da Reforma Tributária); como parâmetros da empresa (regime tributário, ramo de atuação, anexo do Simples Nacional) e filtros ativos influenciam os números exibidos; importação de arquivos fiscais e impacto de lacunas cadastrais (itens sem NCM, notas não importadas); onboarding e navegação passo a passo entre os módulos; quando e como procurar o suporte da Btax ou um especialista fiscal. Para outros assuntos, procure o suporte da Btax, pelos canais oficiais informados na sua conta, ou o contador/especialista fiscal responsável pela empresa.",
+            "fontes": [],
+            "consulta": "Por que o total desta tela está menor do que eu esperava?",
+            "memorias": [],
+            "passou": false,
+            "falhas": [
+              "categoria \"nao_encontrado\" (esperado \"respondido\")",
+              "não contém /interestadua/i"
+            ]
+          }
+        }
+      ],
+      "memoriaFinal": [
+        {
+          "id": 1,
+          "tipo": "progresso",
+          "conteudo": "09/12/2026: Rafaela Mendes está realizando o saneamento cadastral de 37 itens sem NCM na competência 10/2026.",
+          "ativa": true
+        },
+        {
+          "id": 2,
+          "tipo": "dificuldade",
+          "conteudo": "Rafaela Mendes apresentou dificuldade em compreender a divergência de valores no Dashboard devido ao uso de filtros de operações interestaduais.",
+          "ativa": true
+        }
+      ]
+    }
+  ]
+}

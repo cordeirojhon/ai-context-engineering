@@ -103,10 +103,14 @@ export type Resposta = {
     exibida: string;            // o que o usuário vê: texto + fontes + aviso
     // Rastro para o modo --debug e para o relatório de validação
     candidatos: Candidato[];
-    contexto?: { system: string; user: string };
+    contexto?: { system: string; user: string; historico?: { role: string; content: string }[] };
     rascunho?: string;
     critica?: ResultadoCritica;
     errosSaida?: string[];
     ajustes?: string[];         // correções de formato feitas pelo código (ex.: código de regra usado como citação)
     etapas: Etapa[];
+    // Só no chat com sessão
+    consulta?: string;          // consulta usada na busca (pode ser enriquecida pela sessão)
+    memorias?: { id: number; tipo: string; conteudo: string; score?: number }[];  // memórias de longo prazo injetadas
+    fontesMemoria?: string[];   // memórias citadas pela resposta ([M1], [H]), listadas junto das fontes
 }
