@@ -17,7 +17,7 @@ function rodar(modo: string, fixtures: string, corpo: string) {
 }
 
 test('gravação e reprodução devolvem a mesma resposta, sem chamar a API no replay', () => {
-    const fixtures = join(mkdtempSync(join(tmpdir(), 'aurora-fx-')), 'llm.json');
+    const fixtures = join(mkdtempSync(join(tmpdir(), 'btax-fx-')), 'llm.json');
     const gravado = rodar('record', fixtures, `
         const t = await comCacheTexto({ p: 'pergunta' }, async () => 'resposta gravada');
         const e = await comCacheEmbedding({ p: 'texto' }, async () => [0.1, 0.2, 0.3]);
@@ -33,7 +33,7 @@ test('gravação e reprodução devolvem a mesma resposta, sem chamar a API no r
 });
 
 test('cada rodada (variante) é gravada e reproduzida separadamente', () => {
-    const fixtures = join(mkdtempSync(join(tmpdir(), 'aurora-fx-')), 'llm.json');
+    const fixtures = join(mkdtempSync(join(tmpdir(), 'btax-fx-')), 'llm.json');
     rodar('record', fixtures, `
         definirVariante('rodada 1'); await comCacheTexto({ p: 'x' }, async () => 'A');
         definirVariante('rodada 2'); await comCacheTexto({ p: 'x' }, async () => 'B');`);
@@ -47,7 +47,7 @@ test('cada rodada (variante) é gravada e reproduzida separadamente', () => {
 });
 
 test('replay falha explicitamente quando a requisição mudou', () => {
-    const fixtures = join(mkdtempSync(join(tmpdir(), 'aurora-fx-')), 'llm.json');
+    const fixtures = join(mkdtempSync(join(tmpdir(), 'btax-fx-')), 'llm.json');
     rodar('record', fixtures, `await comCacheTexto({ p: 'v1' }, async () => 'ok');`);
     const r = rodar('replay', fixtures, `await comCacheTexto({ p: 'v2' }, async () => 'nunca');`);
     assert.notEqual(r.status, 0);

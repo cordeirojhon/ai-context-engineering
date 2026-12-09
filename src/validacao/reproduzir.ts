@@ -16,7 +16,7 @@ const FIXTURES = 'tests/fixtures/llm.json';
 const EVIDENCIA = 'outputs/validacao';
 const RODADAS = '3';
 const gravar = args.gravar;
-const tmp = mkdtempSync(join(tmpdir(), 'aurora-reproducao-'));
+const tmp = mkdtempSync(join(tmpdir(), 'btax-reproducao-'));
 const saida = gravar ? EVIDENCIA : tmp;
 
 const env = {
@@ -40,6 +40,12 @@ etapa('Calibração do threshold', 'src/validacao/calibrar.ts', ['--saida', said
 etapa('Validação (casos adversos)', 'src/validacao/validar.ts', ['--saida', saida, '--rodadas', RODADAS]);
 
 if (gravar) {
+    // Evidência parcial (ex.: 503 ou cota esgotada no meio) não pode ser versionada como oficial.
+    const { resumo } = lerJson(`${EVIDENCIA}/resultados.json`);
+    if (resumo.interrompida) {
+        rmSync(tmp, { recursive: true, force: true });
+        falhar(`a gravação foi interrompida (${resumo.interrompida}). A evidência em ${EVIDENCIA}/ está INCOMPLETA: grave novamente.`);
+    }
     console.log(`\nFixtures gravadas em ${FIXTURES} e evidência em ${EVIDENCIA}/. Versione os dois juntos.`);
     rmSync(tmp, { recursive: true, force: true });
     process.exit(0);

@@ -1,7 +1,8 @@
 import OpenAi from 'openai';
 
-// Backoff exponencial para 429, 5xx e falhas de conexão.
-export async function withRetry<T>(fn: () => Promise<T>, tentativas = 4, atrasoSegundos = 2): Promise<T> {
+// Backoff exponencial para 429, 5xx e falhas de conexão: 4s, 8s, 16s, 32s e 60s (teto), ~2 min no total.
+// Picos de demanda do provedor (503 "high demand") passam de 30s com frequência.
+export async function withRetry<T>(fn: () => Promise<T>, tentativas = 6, atrasoSegundos = 2): Promise<T> {
     for (let tentativa = 1; tentativa <= tentativas; tentativa++) {
         try {
             return await fn();
@@ -17,7 +18,7 @@ export async function withRetry<T>(fn: () => Promise<T>, tentativas = 4, atrasoS
 
             if (!repetivel || cotaDiaria || tentativa === tentativas) throw error;
 
-            const atraso = Math.pow(2, tentativa) * atrasoSegundos * 1000;
+            const atraso = Math.min(Math.pow(2, tentativa) * atrasoSegundos, 60) * 1000;
             console.warn(`\n[retry] Tentativa ${tentativa} falhou (${(error as Error).message}). Nova tentativa em ${atraso}ms...`);
             await new Promise((resolve) => setTimeout(resolve, atraso));
         }

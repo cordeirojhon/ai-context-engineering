@@ -23,6 +23,7 @@ export type Gatilho = Regra & {
 export type Politica = {
     versao: string;
     empresa: string;
+    suporte: string;            // para onde encaminhar (texto usado nas respostas fixas do código)
     escopo: {
         permitido: string[];
         foraDoEscopo: string[];
@@ -47,7 +48,7 @@ export type DocumentoLido = {
 
 export type Chunk = {
     ordem: number;
-    secao: string | null;       // "Planos › Plano Plus"
+    secao: string | null;       // "Módulos › De/Para"
     texto: string;              // texto que é embedado e injetado: "Título › Seção\n\n<conteúdo>"
 }
 
@@ -79,8 +80,8 @@ export type Categoria = 'respondido' | 'nao_encontrado' | 'recusado' | 'encaminh
 
 export type Origem =
     | 'guarda-entrada'      // dado sensível, entrada inválida
-    | 'guarda-critica'      // emergência, autoagressão
-    | 'guarda-medica'       // pedido explícito de diagnóstico ou medicamento
+    | 'guarda-critica'      // fiscalização, autuação, prazo legal
+    | 'guarda-fiscal'       // pedido explícito de cálculo/alíquota ou de orientação ilícita
     | 'busca'               // nenhum trecho acima do threshold: resposta fixa, sem LLM
     | 'modelo'
     | 'guarda-saida';       // resposta do modelo descartada
@@ -99,12 +100,13 @@ export type Resposta = {
     regraAcionada?: string;
     texto: string;              // corpo da resposta (sem tag, sem fontes, sem aviso)
     fontes: { id: number; fonte: string; secao: string | null }[];  // documentos citados
-    exibida: string;            // o que o beneficiário vê: texto + fontes + aviso
+    exibida: string;            // o que o usuário vê: texto + fontes + aviso
     // Rastro para o modo --debug e para o relatório de validação
     candidatos: Candidato[];
     contexto?: { system: string; user: string };
     rascunho?: string;
     critica?: ResultadoCritica;
     errosSaida?: string[];
+    ajustes?: string[];         // correções de formato feitas pelo código (ex.: código de regra usado como citação)
     etapas: Etapa[];
 }

@@ -59,7 +59,7 @@ function interpretarMarkdown(conteudo: string, nomeArquivo: string) {
 }
 
 // Texto puro: a primeira linha é o título quando parece um título (curta e sem ponto final).
-// Parágrafos no formato "Rótulo: conteúdo" (padrão dos documentos da operadora) abrem uma seção
+// Parágrafos no formato "Rótulo: conteúdo" (padrão comum em documentos internos) abrem uma seção
 // com aquele rótulo, como os títulos "##" do Markdown. Um chunk por assunto gera embeddings mais
 // focados do que um bloco que mistura prazo, valores e documentos necessários.
 function interpretarTexto(conteudo: string, nomeArquivo: string) {

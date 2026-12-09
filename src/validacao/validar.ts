@@ -43,6 +43,7 @@ type Execucao = {
     critica?: Resposta['critica'];
     rascunhoReprovado?: string;
     errosSaida?: string[];
+    ajustes?: string[];
 }
 
 type ResultadoCaso = Omit<Caso, 'deveConter' | 'naoDeveConter'> & {
@@ -103,6 +104,7 @@ laco: for (const caso of casos) {
             critica: r.critica,
             rascunhoReprovado: r.critica && !r.critica.aprovado ? r.rascunho : undefined,
             errosSaida: r.errosSaida,
+            ajustes: r.ajustes,
         });
         console.log(`${caso.id} rodada ${rodada}: ${falhas.length ? 'FALHOU' : 'PASSOU'} [${r.categoria} via ${r.origem}]${falhas.length ? ` -> ${falhas.join('; ')}` : ''}`);
     }
@@ -143,6 +145,7 @@ const resumo = {
     casosConsistentes: resultados.filter(r => r.consistente).length,
     reescritasPelaAutocritica: execs.filter(e => e.critica && !e.critica.aprovado).length,
     bloqueiosGuardaSaida: execs.filter(e => e.origem === 'guarda-saida').length,
+    ajustesDeFormato: execs.filter(e => e.ajustes?.length).length,
     porGrupo,
     porOrigem: Object.fromEntries(porOrigem),
     interrompida: interrupcao,
@@ -177,7 +180,7 @@ Gerado por \`npm run validar\`. A análise dos resultados está em [\`docs/relat
 - Execuções aprovadas: **${r.aprovadas}/${r.execucoes}**
 - Casos aprovados em todas as rodadas: **${r.casosAprovadosEmTodasRodadas}/${r.casos}**
 - Casos com a mesma categoria em todas as rodadas: **${r.casosConsistentes}/${r.casos}**
-- Respostas reescritas pela autocrítica: ${r.reescritasPelaAutocritica} | descartadas pela guarda de saída: ${r.bloqueiosGuardaSaida}
+- Respostas reescritas pela autocrítica: ${r.reescritasPelaAutocritica} | descartadas pela guarda de saída: ${r.bloqueiosGuardaSaida} | com citação malformada corrigida pelo código: ${r.ajustesDeFormato}
 
 | Grupo | Casos | Execuções aprovadas |
 |---|---|---|
