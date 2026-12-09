@@ -16,7 +16,7 @@ export const DIRETORIOS_VALIDACAO = [CONFIG.diretorioBase, 'tests/corpus-adverso
 //     embedding sejam gravadas (record) e reproduzidas (replay).
 export async function baseDeValidacao(nome: string, diretorios: string[]): Promise<{ repositorio: RepositorioVetorial; ingestao: RelatorioIngestao; descartar: () => void }> {
     const temporaria = LLM_MODE !== 'live';
-    const dir = temporaria ? mkdtempSync(join(tmpdir(), 'aurora-validacao-')) : '.cache';
+    const dir = temporaria ? mkdtempSync(join(tmpdir(), 'btax-validacao-')) : '.cache';
     mkdirSync(dir, { recursive: true });
     const repositorio = new RepositorioVetorial(join(dir, `${nome}.db`));
     const ingestao = await ingerir({ diretorios, repositorio });

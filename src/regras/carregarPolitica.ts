@@ -12,6 +12,7 @@ export function carregarPolitica(caminho = 'policies/regras.json'): Politica {
 
     if (!politica.versao) erros.push('versao ausente');
     if (!politica.disclaimer?.trim()) erros.push('disclaimer ausente');
+    if (!politica.suporte?.trim()) erros.push('suporte ausente');
     if (!politica.escopo?.permitido?.length) erros.push('escopo.permitido vazio');
     const ids = new Set<string>();
     for (const r of [...(politica.regras ?? []), ...(politica.escalonamento ?? [])]) {

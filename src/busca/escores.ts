@@ -16,7 +16,7 @@ const STOPWORDS = new Set((
     'meu minha meus minhas seu sua seus suas esse essa isso este esta isto aquele aquela tem tenho ' +
     'pode posso podem fazer faco sobre ate entre mais menos muito tambem ainda voce voces dos das nos nas ' +
     'por favor gostaria saber preciso queria quero existe eles elas ela ele aos ser sao esta estou ' +
-    'plano aurora saude'  // presentes em praticamente todos os documentos: não discriminam
+    'btax plataforma modulo'  // presentes em praticamente todos os documentos: não discriminam
 ).split(' '));
 
 export function termos(texto: string): string[] {

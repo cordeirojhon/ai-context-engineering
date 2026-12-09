@@ -5,8 +5,8 @@ import { cosseno, escorePalavrasChave, termos } from '../../busca/escores.ts';
 import type { ChunkBusca } from '../../busca/repositorioVetorial.ts';
 
 test('termos: sem acento, sem stopwords e plural simples', () => {
-    assert.deepEqual(termos('Qual é a carência para Consultas no plano?'), ['carencia', 'consulta']);
-    assert.equal(escorePalavrasChave('prazo do reembolso', 'Prazo para solicitar o REEMBOLSO'), 1);
+    assert.deepEqual(termos('Quais Competências aparecem no módulo da Btax?'), ['competencia', 'aparecem']);
+    assert.equal(escorePalavrasChave('filtro de competência', 'Filtros ativos (COMPETÊNCIA, CNPJ/filial)'), 1);
     assert.equal(escorePalavrasChave('qual para', 'qualquer texto'), 0);
 });
 

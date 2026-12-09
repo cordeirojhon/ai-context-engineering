@@ -11,7 +11,7 @@ import { debugResposta } from './debug.ts';
 
 // Uso:
 //   npm run perguntar                                  modo interativo
-//   npm run perguntar -- "Qual a carência para exames?" uma pergunta e sai
+//   npm run perguntar -- "O que é o De/Para?" uma pergunta e sai
 //   opções: --debug  --threshold 0.7  --top-k 4  --alpha 0.7
 const { values: args, positionals } = parseArgs({
     allowPositionals: true,
@@ -48,7 +48,7 @@ const perguntaUnica = positionals.join(' ').trim();
 if (perguntaUnica) {
     await atender(perguntaUnica);
 } else {
-    console.log(`Aurora Saúde — perguntas sobre os documentos da operadora${args.debug ? ' | modo debug' : ''}. Digite "sair" para encerrar.\n`);
+    console.log(`Btax — copiloto de dúvidas sobre a plataforma${args.debug ? ' | modo debug' : ''}. Digite "sair" para encerrar.\n`);
     const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
     rl.on('SIGINT', () => rl.close());
     while (true) {
@@ -71,7 +71,7 @@ async function atender(pergunta: string) {
     try {
         const r = await responder({ pergunta, politica, repositorio, busca });
         if (args.debug) debugResposta(r, busca);
-        console.log(`\nAurora: ${r.exibida}\n`);
+        console.log(`\nBtax: ${r.exibida}\n`);
     } catch (error) {
         // Após esgotar os retries, informa e mantém o modo interativo vivo.
         console.error(`\n[erro] Não foi possível obter a resposta: ${(error as Error).message}\n`);

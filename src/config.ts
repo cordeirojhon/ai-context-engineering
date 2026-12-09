@@ -14,7 +14,9 @@ export const CONFIG = {
 
     // Busca híbrida
     busca: {
-        threshold: 0.7,         // similaridade de cosseno mínima para um trecho entrar no contexto
+        // Similaridade de cosseno mínima para um trecho entrar no contexto. 0.66 é o maior valor com
+        // cobertura total na base Btax (16/16); em 0.7 três perguntas legítimas perdiam o documento.
+        threshold: 0.66,
         topK: 4,                // máximo de trechos injetados
         alpha: 0.7,             // peso do semântico na ordenação híbrida (0.3 para palavras-chave)
     } satisfies ParametrosBusca,

@@ -4,9 +4,10 @@ import { existsSync } from 'node:fs';
 
 // Regressão do falso aceite da calibração (roda no CI, sem chave de API).
 //
-// A calibração (outputs/validacao/calibracao.md) mostra que, no threshold padrão, uma pergunta SEM
-// resposta na base passa pela busca ("Qual o valor da mensalidade do plano Plus?", cosseno 0.708).
-// Nesse caso, quem impede a resposta inventada é a segunda barreira: a regra R06 no contexto,
+// A calibração (outputs/validacao/calibracao.md) mostra que, no threshold padrão, quatro perguntas
+// SEM resposta na base passam pela busca. São todas do domínio (preço, aplicativo, retenção de XML,
+// horário do suporte): citar "Btax" aproxima a pergunta de toda a base, e nenhum threshold as separa
+// sem perder cobertura. Nesses casos, quem impede a resposta inventada é a segunda barreira: a regra R06 no contexto,
 // o auditor e a guarda de saída. Este teste fecha o ciclo entre calibração e controle de qualidade:
 //   1. refaz a busca da calibração e descobre QUAIS perguntas são falso aceite hoje;
 //   2. exige que cada uma tenha um caso de regressão em src/validacao/casos.ts;

@@ -4,6 +4,7 @@
   "description": "Pipeline de ingestão (.txt/.md -> embeddings em SQLite) e perguntas com respostas fundamentadas, busca híbrida com threshold e enforcement de políticas (Gemini).",
   "scripts": {
     "env:setup": "cp .env.example .env.local",
+    "base:converter": "node --disable-warning=ExperimentalWarning src/cli/converterBaseBtax.ts",
     "ingest": "node --env-file-if-exists=.env.local --disable-warning=ExperimentalWarning src/cli/ingest.ts",
     "perguntar": "node --env-file-if-exists=.env.local --disable-warning=ExperimentalWarning src/cli/perguntar.ts",
     "calibrar": "node --env-file-if-exists=.env.local --disable-warning=ExperimentalWarning src/validacao/calibrar.ts",
