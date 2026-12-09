@@ -59,7 +59,7 @@ test('guarda crítica e guarda de entrada', () => {
 
 test('guarda de saída: citações, padrões proibidos e números fora dos documentos', () => {
     const docs = ['Btax › De/Para\n\nCompara AS IS com TO BE.', 'Outro documento.'];
-    assert.deepEqual(guardaSaida('O De/Para compara AS IS com TO BE [1][2].', 'respondido', docs), { valida: true, erros: [], citacoes: [1, 2] });
+    assert.deepEqual(guardaSaida('O De/Para compara AS IS com TO BE [1][2].', 'respondido', docs), { valida: true, erros: [], citacoes: [1, 2], citacoesMemoria: [] });
     assert.match(guardaSaida('O De/Para compara cenários.', 'respondido', docs).erros.join(), /sem citação/);
     assert.match(guardaSaida('Conforme [3].', 'respondido', docs).erros.join(), /inexistente/);
     assert.equal(guardaSaida('Não encontrei a informação.', 'nao_encontrado', docs).valida, true);
@@ -98,4 +98,16 @@ test('tag da resposta e crítica malformada', () => {
     assert.equal(separarTag('Sem tag').categoria, 'indefinido');
     assert.equal(interpretarCritica('```json\n{"aprovado": true, "violacoes": [], "sugestao": ""}\n```').aprovado, true);
     assert.equal(interpretarCritica('não sei').aprovado, false, 'sem JSON válido, o padrão seguro é reprovar');
+});
+
+test('guarda de saída: numa sessão, [Mn] e [H] valem como citação; fora dela, não', () => {
+    const docs = ['O módulo Carga Fiscal importa arquivos.'];
+    const sessao = { memorias: 2, historico: true };
+    const ok = guardaSaida('O protocolo do seu chamado é BTX-20261209120000-001 [M2].', 'respondido', docs, sessao);
+    assert.ok(ok.valida, ok.erros.join('; '));
+    assert.deepEqual(ok.citacoesMemoria, ['M2']);
+    assert.ok(guardaSaida('Você disse que começaria pelo De/Para [H].', 'respondido', docs, sessao).valida);
+    assert.match(guardaSaida('Conforme a memória [M3].', 'respondido', docs, sessao).erros.join(), /memória inexistente \(\[M3\]\)/);
+    assert.match(guardaSaida('Conforme a memória [M1].', 'respondido', docs).erros.join(), /memória inexistente/, 'sem sessão não há memória para citar');
+    assert.match(guardaSaida('Você disse isso antes [H].', 'respondido', docs, { memorias: 0, historico: false }).erros.join(), /memória inexistente \(\[H\]\)/);
 });

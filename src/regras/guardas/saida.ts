@@ -21,11 +21,15 @@ export function removerCodigosCitados(texto: string): { texto: string; removidos
     return { texto: limpo, removidos };
 }
 
-export type VerificacaoSaida = { valida: boolean; erros: string[]; citacoes: number[] };
+export type VerificacaoSaida = { valida: boolean; erros: string[]; citacoes: number[]; citacoesMemoria: string[] };
 
-// Além dos padrões proibidos, confere as citações (R06): uma resposta "respondido" precisa citar
-// ao menos um documento, e toda citação precisa apontar para um documento que estava no contexto.
-export function guardaSaida(texto: string, categoria: string, documentos: string[]): VerificacaoSaida {
+// Fontes de sessão que o modelo recebeu no bloco <memoria>: quantos fatos de longo prazo ([M1]..[Mn])
+// e se havia conversa anterior nesta sessão ([H]). Sem sessão, nenhuma das duas citações é válida.
+export type FontesDeSessao = { memorias: number; historico: boolean };
+
+// Além dos padrões proibidos, confere as citações (R06): uma resposta "respondido" precisa citar ao menos
+// uma fonte (documento ou, numa sessão, memória), e toda citação precisa apontar para algo que estava no contexto.
+export function guardaSaida(texto: string, categoria: string, documentos: string[], sessao: FontesDeSessao = { memorias: 0, historico: false }): VerificacaoSaida {
     const erros = PROIBIDOS.filter(p => p.padrao.test(texto)).map(p => `${p.regra}: ${p.rotulo}`);
 
     const fontes = documentos.map(compactar).join('\n');
@@ -35,10 +39,15 @@ export function guardaSaida(texto: string, categoria: string, documentos: string
     const citacoes = [...new Set([...texto.matchAll(/\[(\d{1,2})\]/g)].map(m => Number(m[1])))].sort((a, b) => a - b);
     const invalidas = citacoes.filter(n => n < 1 || n > documentos.length);
     if (invalidas.length) erros.push(`R06: citação de documento inexistente (${invalidas.map(n => `[${n}]`).join(', ')})`);
-    if (categoria === 'indefinido') erros.push('formato: resposta sem tag de categoria na primeira linha');
-    if (categoria === 'respondido' && citacoes.length === 0) erros.push('R06: resposta sem citação de documento');
 
-    return { valida: erros.length === 0, erros, citacoes };
+    const citacoesMemoria = [...new Set(texto.match(/\[(?:M\d{1,2}|H)\]/g) ?? [])].map(c => c.slice(1, -1)).sort();
+    const memoriaInvalida = citacoesMemoria.filter(c => (c === 'H' ? !sessao.historico : Number(c.slice(1)) < 1 || Number(c.slice(1)) > sessao.memorias));
+    if (memoriaInvalida.length) erros.push(`R06: citação de memória inexistente (${memoriaInvalida.map(c => `[${c}]`).join(', ')})`);
+
+    if (categoria === 'indefinido') erros.push('formato: resposta sem tag de categoria na primeira linha');
+    if (categoria === 'respondido' && citacoes.length === 0 && citacoesMemoria.length === 0) erros.push('R06: resposta sem citação de documento');
+
+    return { valida: erros.length === 0, erros, citacoes, citacoesMemoria };
 }
 
 function compactar(t: string): string {

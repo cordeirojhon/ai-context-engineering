@@ -1,0 +1,44 @@
+{
+    "_aviso": "Contas FICTÍCIAS para demonstração. Simulam os metadados que a plataforma já conhece sobre a conta logada (parâmetros cadastrais e situação da última carga fiscal) e que o front-end enviará ao copiloto junto com cada pergunta. Nenhum dado real de empresa.",
+    "contas": [
+        {
+            "id": "1001",
+            "usuario": "Rafaela Mendes",
+            "papel": "analista fiscal",
+            "empresa": "Empresa Exemplo Materiais de Construção Ltda.",
+            "regime": "Simples Nacional",
+            "anexo": "Anexo I",
+            "ramo": "Comércio varejista de materiais de construção",
+            "uf": "SP",
+            "filiais": 2,
+            "ultimaCarga": { "competencia": "10/2026", "arquivos": ["XMLs de entrada", "XMLs de saída"] },
+            "itensSemNcm": 37
+        },
+        {
+            "id": "1002",
+            "usuario": "Carlos Nogueira",
+            "papel": "contador de escritório parceiro",
+            "empresa": "Distribuidora Exemplo de Alimentos S.A.",
+            "regime": "Lucro Real",
+            "anexo": null,
+            "ramo": "Distribuição atacadista de alimentos",
+            "uf": "MG",
+            "filiais": 4,
+            "ultimaCarga": { "competencia": "09/2026", "arquivos": ["EFD-ICMS/IPI", "EFD-Contribuições"] },
+            "itensSemNcm": 0
+        },
+        {
+            "id": "1003",
+            "usuario": "Juliana Prado",
+            "papel": "gestora financeira",
+            "empresa": "Exemplo Serviços de Engenharia Ltda.",
+            "regime": "Lucro Presumido",
+            "anexo": null,
+            "ramo": "Serviços de engenharia",
+            "uf": "PR",
+            "filiais": 1,
+            "ultimaCarga": null,
+            "itensSemNcm": null
+        }
+    ]
+}

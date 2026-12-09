@@ -1,6 +1,6 @@
 name: Reprodução
 
-# Não usa chave de API: a reprodução roda a partir das respostas gravadas em tests/fixtures/llm.json.
+# Não usa chave de API: a reprodução roda a partir das respostas gravadas em tests/fixtures/ (llm.json e memoria.json).
 on:
   push:
     branches: [main]
@@ -32,3 +32,7 @@ jobs:
       - name: Reprodução da calibração e da validação (fixtures, sem API)
         if: hashFiles('tests/fixtures/llm.json') != ''
         run: npm run validar:reproduzir
+
+      - name: Reprodução da comparação com × sem memória (fixtures, sem API)
+        if: hashFiles('tests/fixtures/memoria.json') != ''
+        run: npm run memoria:reproduzir

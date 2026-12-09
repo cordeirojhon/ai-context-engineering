@@ -30,9 +30,17 @@ export function debugResposta(r: Resposta, p: ParametrosBusca) {
         if (r.candidatos.length > 8) linha(`    ... mais ${r.candidatos.length - 8} chunks abaixo`);
     }
 
+    if (r.consulta !== undefined) {
+        linha();
+        linha(`consulta de busca: ${r.consulta.replace(/\n/g, ' ⏎ ')}`);
+        linha(`memória de longo prazo: ${r.memorias?.length ? r.memorias.map(m => `#${m.id} [${m.tipo}${m.score !== undefined ? ` ${m.score.toFixed(2)}` : ''}]`).join(', ') : 'nenhuma recuperada'}`);
+    }
+    if (r.contexto?.historico?.length) {
+        linha(`histórico enviado ao modelo: ${r.contexto.historico.length} mensagens (janela recente)`);
+    }
     if (r.contexto) {
         linha();
-        linha('─── contexto injetado (mensagem user: documentos + pergunta) ───');
+        linha(`─── contexto injetado (mensagem user: ${r.contexto.user.startsWith('<documentos>') ? 'documentos + pergunta' : 'conta/tela/memória + documentos + pergunta'}) ───`);
         r.contexto.user.split('\n').forEach(l => linha(`  ${l}`));
     }
     if (r.critica) {

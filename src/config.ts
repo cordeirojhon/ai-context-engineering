@@ -11,6 +11,8 @@ export const CONFIG = {
 
     // Base vetorial (SQLite)
     db: process.env.VECTOR_DB ?? 'vector_db.db',
+    // Conversas, memória de longo prazo, auditoria e encaminhamentos do chat (SQLite, separado da base vetorial)
+    dbCopiloto: process.env.COPILOTO_DB ?? 'copiloto.db',
 
     // Busca híbrida
     busca: {
