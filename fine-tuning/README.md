@@ -165,7 +165,8 @@ O capstone final usa o modelo ajustado como provedor alternativo do copiloto, se
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh          # instala o Ollama (Linux/WSL)
 cp ~/Downloads/btax-qwen-ft-q8_0.gguf fine-tuning/ollama/   # o .gguf não é versionado
-sha256sum fine-tuning/ollama/btax-qwen-ft-q8_0.gguf     # confira com o valor impresso na célula [6]
+sha256sum fine-tuning/ollama/btax-qwen-ft-q8_0.gguf     # confira com a célula [6]; o arquivo usado na entrega tem
+                                                        # 492d6e733444279a736592fc63977675a64602ec81318a8154391210ac6afea5 (1.646.572.704 bytes)
 cd fine-tuning/ollama && ollama create btax-qwen-ft -f Modelfile
 ollama run btax-qwen-ft "[Categoria: informativo | Contexto: Dashboard]
 Para que serve a tela de Dashboard e o que os números dela representam?"
@@ -173,10 +174,27 @@ Para que serve a tela de Dashboard e o que os números dela representam?"
 
 O [`Modelfile`](ollama/Modelfile) reproduz as condições da avaliação:
 
-* template ChatML, o mesmo chat template do Qwen2.5 usado no treino;
+* template ChatML, o mesmo chat template do Qwen2.5 usado no treino (o Ollama 0.40 usa o template embutido no GGUF, que é idêntico);
 * o system prompt do treino como padrão;
 * geração determinística (`temperature 0`, `repeat_penalty 1.0`);
 * parada nos tokens `<|im_end|>` e `<|endoftext|>`.
 
 O `num_ctx 8192` existe para o uso com RAG no copiloto. Nesse uso, o prompt traz regras e documentos e fica bem maior que os 512 tokens vistos no treino, uma condição fora da distribuição que a avaliação do capstone mede.
 
+
+### 7.3. Uso no copiloto
+
+O copiloto escolhe o provedor do **gerador**, o papel que escreve a resposta ao usuário, pela variável `CHAT_PROVIDER`:
+
+```bash
+CHAT_PROVIDER=ollama npm run chat -- --conta 1001 --debug    # gerador: btax-qwen-ft no Ollama
+npm run chat -- --conta 1001 --debug                         # gerador: gemini-3.1-flash-lite (padrão)
+```
+
+Só o gerador muda. O resto do pipeline continua igual nos dois casos:
+
+* **embeddings e busca:** `gemini-embedding-001`, com a mesma base vetorial e o mesmo threshold calibrado;
+* **auditor da autocrítica, resumo da janela e extrator de memória:** sempre no Gemini (`AUDITOR_MODEL`). Os três precisam devolver JSON ou seguir instruções longas, e um modelo de 1.5B não sustenta isso;
+* **guardas de entrada e saída, fontes e ressalvas:** código determinístico, independente do modelo.
+
+Por isso a comparação do capstone isola o efeito do modelo que escreve a resposta. A chave das gravações (`LLM_MODE=record`) inclui o nome do modelo, então respostas do Gemini e do modelo fine-tuned ficam em fixtures distintas.

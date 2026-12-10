@@ -138,7 +138,11 @@ O CI ([`.github/workflows/reproducao.yml`](.github/workflows/reproducao.yml)) ro
 
 | Variável | Padrão | Uso |
 |---|---|---|
-| `CHAT_MODEL` | `gemini-3.1-flash-lite` | modelo de chat |
+| `CHAT_PROVIDER` | `gemini` | provedor do **gerador** (quem escreve a resposta): `gemini` ou `ollama` (modelo fine-tuned da D4, ver [fine-tuning/README.md](fine-tuning/README.md#7-servir-o-modelo-via-ollama)) |
+| `CHAT_MODEL` | `gemini-3.1-flash-lite` | modelo do gerador quando `CHAT_PROVIDER=gemini` |
+| `OLLAMA_MODEL` | `btax-qwen-ft` | modelo do gerador quando `CHAT_PROVIDER=ollama` |
+| `OLLAMA_BASE_URL` | `http://localhost:11434/v1` | endpoint compatível com OpenAI do Ollama |
+| `AUDITOR_MODEL` | `gemini-3.1-flash-lite` | modelo de **apoio**, sempre no Gemini: auditor da autocrítica, resumo da janela e extrator de memória |
 | `EMBEDDING_MODEL` | `gemini-embedding-001` | modelo de embeddings (3072 dimensões) |
 | `TEMPERATURE` | `0` | menor variação entre execuções |
 | `RATE_LIMIT_RPM` | `15` | requisições de chat por minuto |

@@ -16,5 +16,5 @@ Não inclua senhas, certificados digitais, CPF, valores de tributos nem dados de
         mensagens.map(m => `${m.role === 'user' ? 'USUÁRIO' : 'COPILOTO'}: ${m.content}`).join('\n'),
     ].join('\n');
 
-    return (await chamarModelo([{ role: 'system', content: system }, { role: 'user', content: conteudo }])).trim();
+    return (await chamarModelo([{ role: 'system', content: system }, { role: 'user', content: conteudo }], 'apoio')).trim();
 }

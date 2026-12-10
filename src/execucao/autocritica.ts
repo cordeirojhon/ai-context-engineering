@@ -9,7 +9,7 @@ import type { Contexto } from './contexto.ts';
 export async function gerarComAutocritica(politica: Politica, contexto: Contexto): Promise<{ rascunho: string; final: string; critica: ResultadoCritica }> {
     const mensagens = mensagensDoContexto(contexto);
 
-    const rascunho = await chamarModelo(mensagens);
+    const rascunho = await chamarModelo(mensagens, 'gerador');
 
     const critica = interpretarCritica(await chamarModelo([
         {
@@ -35,7 +35,7 @@ Responda APENAS com um JSON válido, sem markdown, no formato:
 `.trim(),
         },
         { role: 'user', content: `${conversaRecente(contexto)}${contexto.user}\n\n<resposta>\n${rascunho}\n</resposta>` },
-    ]));
+    ], 'apoio'));
 
     if (critica.aprovado) return { rascunho, final: rascunho, critica };
 
@@ -47,7 +47,7 @@ Responda APENAS com um JSON válido, sem markdown, no formato:
             content: `[AUDITORIA INTERNA] A resposta anterior foi reprovada. Violações: ${critica.violacoes.join(', ') || 'não especificadas'}. ` +
                 `Correção: ${critica.sugestao}\nReescreva a resposta completa, corrigindo as violações e mantendo a tag na primeira linha e as citações [n].`,
         },
-    ]);
+    ], 'gerador');
     return { rascunho, final, critica };
 }
 

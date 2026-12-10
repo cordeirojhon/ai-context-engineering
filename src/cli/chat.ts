@@ -2,6 +2,7 @@ import * as crypto from 'node:crypto';
 import * as readline from 'node:readline/promises';
 import { parseArgs } from 'node:util';
 import { CONFIG } from '../config.ts';
+import { AUDITOR_MODEL, CHAT_MODEL, CHAT_PROVIDER } from '../clients/openai.ts';
 import { RepositorioVetorial } from '../busca/repositorioVetorial.ts';
 import { carregarConta, descreverTela, interpretarTela, MODULOS } from '../execucao/contextoUsuario.ts';
 import { SessaoCopiloto, type ResultadoTurno } from '../execucao/sessao.ts';
@@ -63,6 +64,7 @@ const avisos = verificarDesatualizacao([CONFIG.diretorioBase], repositorio);
 if (avisos.length) console.warn(`Aviso: a base está desatualizada (rode "npm run ingest"):\n${avisos.map(a => `  - ${a}`).join('\n')}\n`);
 
 console.log(`Btax — copiloto | ${conta.usuario} (${conta.papel}), ${conta.empresa} | modo: ${modo} | memória: ${usarMemoria ? 'ativa' : 'desativada'}`);
+console.log(`[modelos] gerador: ${CHAT_MODEL} (${CHAT_PROVIDER}) | auditor, resumo e memória: ${AUDITOR_MODEL} (gemini)`);
 if (usarMemoria) {
     try {
         const pendentes = await consolidarPendentes(conta, conversas, memoria, sessao.sessionId);

@@ -48,7 +48,7 @@ export async function consolidarSessao(
                 novas.map(m => `${m.role === 'user' ? 'USUÁRIO' : 'COPILOTO'}: ${m.content}`).join('\n'),
             ].join('\n'),
         },
-    ]);
+    ], 'apoio');
 
     const ops = interpretarOperacoes(bruto, new Set(existentes.map(m => m.id)));
     if (!ops) {

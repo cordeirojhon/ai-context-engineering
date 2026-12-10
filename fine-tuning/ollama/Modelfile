@@ -5,6 +5,9 @@ FROM ./btax-qwen-ft-q8_0.gguf
 
 # Template ChatML, idêntico ao chat template do Qwen2.5 usado no treino (tokenizer_config do adaptador):
 #   <|im_start|>{papel}\n{conteúdo}<|im_end|>\n ... <|im_start|>assistant\n
+# Observação: o Ollama 0.40 prefere o chat template embutido no GGUF ("ollama show" informa
+# "template source: gguf_chat_template"), que é o mesmo template do Qwen2.5. O TEMPLATE abaixo fica
+# como garantia para versões que não leem o template do GGUF; os dois produzem o mesmo ChatML.
 TEMPLATE """{{- range $i, $_ := .Messages }}
 {{- $last := eq (len (slice $.Messages $i)) 1 -}}
 <|im_start|>{{ .Role }}

@@ -23,7 +23,9 @@ const env = {
     ...process.env,
     LLM_MODE: gravar ? 'record' : 'replay',
     LLM_FIXTURES: FIXTURES,
+    CHAT_PROVIDER: 'gemini',
     CHAT_MODEL: 'gemini-3.1-flash-lite',
+    AUDITOR_MODEL: 'gemini-3.1-flash-lite',
     EMBEDDING_MODEL: 'gemini-embedding-001',
     TEMPERATURE: '0',
 };
