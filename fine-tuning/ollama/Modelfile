@@ -1,0 +1,31 @@
+# Btax — Qwen2.5-1.5B-Instruct + LoRA da D4, fundido e convertido para GGUF Q8_0
+# Gerado por fine-tuning/converter_para_ollama.ipynb. Coloque o .gguf nesta pasta e rode:
+#   ollama create btax-qwen-ft -f Modelfile
+FROM ./btax-qwen-ft-q8_0.gguf
+
+# Template ChatML, idêntico ao chat template do Qwen2.5 usado no treino (tokenizer_config do adaptador):
+#   <|im_start|>{papel}\n{conteúdo}<|im_end|>\n ... <|im_start|>assistant\n
+# Observação: o Ollama 0.40 prefere o chat template embutido no GGUF ("ollama show" informa
+# "template source: gguf_chat_template"), que é o mesmo template do Qwen2.5. O TEMPLATE abaixo fica
+# como garantia para versões que não leem o template do GGUF; os dois produzem o mesmo ChatML.
+TEMPLATE """{{- range $i, $_ := .Messages }}
+{{- $last := eq (len (slice $.Messages $i)) 1 -}}
+<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ if and $last (ne .Role "assistant") }}<|im_start|>assistant
+{{ end }}
+{{- end }}"""
+
+# System do treino (célula [2] da D4). Vale quando a requisição não traz system próprio,
+# como no "ollama run". Quando o copiloto envia o seu (regras + instruções), este é substituído.
+SYSTEM """Você é o assistente virtual da Btax, plataforma B2B SaaS de inteligência tributária. Responda de forma clara, objetiva e consultiva sobre os módulos da plataforma, explique como parâmetros cadastrais e de importação influenciam os dados sem inventar regras fiscais não informadas e guie o usuário passo a passo quando solicitado."""
+
+# Geração como na avaliação da D4: greedy (do_sample=False), sem penalidade de repetição.
+PARAMETER temperature 0
+PARAMETER repeat_penalty 1.0
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|endoftext|>"
+# O treino usou sequências de até 512 tokens; o contexto maior é para o prompt do copiloto com RAG
+# (regras + documentos), que fica fora da distribuição do treino (ver fine-tuning/README.md).
+PARAMETER num_ctx 8192
+PARAMETER num_predict 512

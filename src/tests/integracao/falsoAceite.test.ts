@@ -15,7 +15,9 @@ import { existsSync } from 'node:fs';
 // As chamadas ao modelo vêm de tests/fixtures/llm.json (LLM_MODE=replay), com o mesmo ambiente da gravação.
 process.env.LLM_MODE = 'replay';
 process.env.LLM_FIXTURES ??= 'tests/fixtures/llm.json';
+process.env.CHAT_PROVIDER = 'gemini';
 process.env.CHAT_MODEL = 'gemini-3.1-flash-lite';
+process.env.AUDITOR_MODEL = 'gemini-3.1-flash-lite';
 process.env.EMBEDDING_MODEL = 'gemini-embedding-001';
 process.env.TEMPERATURE = '0';
 

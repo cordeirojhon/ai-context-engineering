@@ -17,3 +17,6 @@ outputs/*.txt
 outputs/parcial/
 .tmp-teste-*/
 .cache/
+
+# modelos GGUF (gerados no Colab por fine-tuning/converter_para_ollama.ipynb; ~1,6 GB)
+*.gguf

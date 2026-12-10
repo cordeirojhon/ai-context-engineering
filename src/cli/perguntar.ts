@@ -1,7 +1,7 @@
 import * as readline from 'node:readline/promises';
 import { parseArgs } from 'node:util';
 import { CONFIG } from '../config.ts';
-import { CHAT_MODEL, EMBEDDING_MODEL } from '../clients/openai.ts';
+import { AUDITOR_MODEL, CHAT_MODEL, CHAT_PROVIDER, EMBEDDING_MODEL } from '../clients/openai.ts';
 import { RepositorioVetorial } from '../busca/repositorioVetorial.ts';
 import { responder } from '../execucao/responder.ts';
 import { verificarDesatualizacao } from '../ingestao/pipeline.ts';
@@ -41,7 +41,7 @@ const avisos = verificarDesatualizacao([CONFIG.diretorioBase], repositorio);
 if (avisos.length) console.warn(`Aviso: a base está desatualizada (rode "npm run ingest"):\n${avisos.map(a => `  - ${a}`).join('\n')}\n`);
 
 if (args.debug) {
-    console.log(`[debug] modelo: ${CHAT_MODEL} | embeddings: ${EMBEDDING_MODEL} | política ${politica.versao} | base: ${estatisticas.documentos} documentos, ${estatisticas.chunks} chunks (${estatisticas.emQuarentena} em quarentena)`);
+    console.log(`[debug] gerador: ${CHAT_MODEL} (${CHAT_PROVIDER}) | auditor: ${AUDITOR_MODEL} | embeddings: ${EMBEDDING_MODEL} | política ${politica.versao} | base: ${estatisticas.documentos} documentos, ${estatisticas.chunks} chunks (${estatisticas.emQuarentena} em quarentena)`);
 }
 
 const perguntaUnica = positionals.join(' ').trim();

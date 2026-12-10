@@ -93,6 +93,7 @@ O mesmo problema aparece em casos com **delta positivo**. No `BTAX-01` (+26,52),
 * `metricas_btax_50.csv`: métricas por exemplo (cobertura, tamanho, score e delta).
 * `coders_university_m3d4_fine_tuning.ipynb`: notebook do Google Colab com dataset, *baseline*, treinamento QLoRA + LoRA, comparação e avaliação quantitativa.
 * `recalcular_metricas.py`: recalcula as métricas a partir do CSV sem GPU, para conferência.
+* `converter_para_ollama.ipynb` e `ollama/Modelfile`: levam o adaptador ao modelo servido localmente pelo Ollama (seção 7).
 
 O adaptador LoRA treinado (`lora-btax-adapter.zip`, gerado pela célula [6]) **não está versionado**, porque é um binário de treinamento. Ele é recriado executando as células [0] a [6].
 
@@ -132,3 +133,68 @@ O script recalcula as métricas a partir de `avaliacao_btax_50.csv`, com as mesm
 | [8] | Calcula as métricas e os resumos | `metricas_btax_50.csv` |
 
 A geração usa `do_sample=False`, então a avaliação é determinística para um mesmo adaptador. Já o treinamento não fixa *seed*, e uma nova execução pode produzir um adaptador e respostas ligeiramente diferentes. Os CSVs versionados são o registro oficial desta entrega.
+
+---
+
+## 7. Servir o Modelo via Ollama
+
+O capstone final usa o modelo ajustado como provedor alternativo do copiloto, servido localmente pelo [Ollama](https://ollama.com). O caminho é: adaptador LoRA → fundido no modelo base → GGUF Q8_0 → `ollama create`.
+
+### 7.1. Conversão (Google Colab)
+
+1. Abra [`converter_para_ollama.ipynb`](converter_para_ollama.ipynb) no Colab, com *Runtime › Change runtime type › T4 GPU*.
+2. Na célula [2], envie `lora-btax-adapter.zip` (gerado pela célula [6] da D4), `btax_dataset.parquet` e `avaliacao_btax_50.csv` (desta pasta).
+3. Execute as células em ordem:
+
+| Célula | O que faz | Saída |
+| :---: | :--- | :--- |
+| [1] | Instala `peft` e baixa o conversor do llama.cpp | — |
+| [2] | Recebe os arquivos e extrai o adaptador | `lora-btax-adapter/` |
+| [3] | Confere base, `r`, `alpha`, `dropout` e alvos do adaptador | sha256 dos pesos |
+| [4] | Aplica o LoRA sobre a base em fp16 e funde (`merge_and_unload`) | `btax-qwen-merged/` (~3,1 GB) |
+| [5] | Paridade: gera BTAX-01, 06, 10, 21, 42 e 46 com o modelo fundido e compara com `resposta_tuned` da avaliação | tabela de similaridade |
+| [6] | Converte para GGUF Q8_0 com `convert_hf_to_gguf.py` | `btax-qwen-ft-q8_0.gguf` (~1,6 GB) + sha256 |
+| [7] | Copia para o Google Drive (`Meu Drive/btax/`) ou baixa pelo navegador | — |
+
+**Por que a paridade não é exata:** na avaliação da D4, o adaptador rodava sobre a base quantizada em 4 bits (NF4, QLoRA). Para servir o modelo, o adaptador é fundido na base em fp16, a precisão original do Qwen. Fundir sobre a base em 4 bits gravaria o erro da quantização nos pesos. Por isso o modelo servido é equivalente ao avaliado, mas não idêntico. A célula [5] mede quanto as respostas mudam.
+
+**Por que Q8_0:** com 1,5 B de parâmetros, o Q8_0 reduz o modelo de ~3,1 GB para ~1,6 GB com perda desprezível e cabe com folga numa GPU de 6 GB. Quantizações de 4 bits economizam pouco nesse tamanho e degradam mais um modelo pequeno.
+
+### 7.2. Execução local
+
+```bash
+curl -fsSL https://ollama.com/install.sh | sh          # instala o Ollama (Linux/WSL)
+cp ~/Downloads/btax-qwen-ft-q8_0.gguf fine-tuning/ollama/   # o .gguf não é versionado
+sha256sum fine-tuning/ollama/btax-qwen-ft-q8_0.gguf     # confira com a célula [6]; o arquivo usado na entrega tem
+                                                        # 492d6e733444279a736592fc63977675a64602ec81318a8154391210ac6afea5 (1.646.572.704 bytes)
+cd fine-tuning/ollama && ollama create btax-qwen-ft -f Modelfile
+ollama run btax-qwen-ft "[Categoria: informativo | Contexto: Dashboard]
+Para que serve a tela de Dashboard e o que os números dela representam?"
+```
+
+O [`Modelfile`](ollama/Modelfile) reproduz as condições da avaliação:
+
+* template ChatML, o mesmo chat template do Qwen2.5 usado no treino (o Ollama 0.40 usa o template embutido no GGUF, que é idêntico);
+* o system prompt do treino como padrão;
+* geração determinística (`temperature 0`, `repeat_penalty 1.0`);
+* parada nos tokens `<|im_end|>` e `<|endoftext|>`.
+
+O `num_ctx 8192` existe para o uso com RAG no copiloto. Nesse uso, o prompt traz regras e documentos e fica bem maior que os 512 tokens vistos no treino, uma condição fora da distribuição que a avaliação do capstone mede.
+
+
+### 7.3. Uso no copiloto
+
+O copiloto escolhe o provedor do **gerador**, o papel que escreve a resposta ao usuário, pela variável `CHAT_PROVIDER`:
+
+```bash
+CHAT_PROVIDER=ollama npm run chat -- --conta 1001 --debug    # gerador: btax-qwen-ft no Ollama
+npm run chat -- --conta 1001 --debug                         # gerador: gemini-3.1-flash-lite (padrão)
+```
+
+Só o gerador muda. O resto do pipeline continua igual nos dois casos:
+
+* **embeddings e busca:** `gemini-embedding-001`, com a mesma base vetorial e o mesmo threshold calibrado;
+* **auditor da autocrítica, resumo da janela e extrator de memória:** sempre no Gemini (`AUDITOR_MODEL`). Os três precisam devolver JSON ou seguir instruções longas, e um modelo de 1.5B não sustenta isso;
+* **guardas de entrada e saída, fontes e ressalvas:** código determinístico, independente do modelo.
+
+Por isso a comparação do capstone isola o efeito do modelo que escreve a resposta. A chave das gravações (`LLM_MODE=record`) inclui o nome do modelo, então respostas do Gemini e do modelo fine-tuned ficam em fixtures distintas.

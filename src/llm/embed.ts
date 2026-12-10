@@ -1,4 +1,4 @@
-import { openai, EMBEDDING_MODEL } from '../clients/openai.ts';
+import { clienteEmbeddings, EMBEDDING_MODEL } from '../clients/openai.ts';
 import { comCacheEmbedding, LLM_MODE } from './cache.ts';
 import { rateLimitEmbeddings } from './rateLimit.ts';
 import { withRetry } from './withRetry.ts';
@@ -34,7 +34,7 @@ export async function embedMany(textos: string[], tamanhoLote = 50): Promise<num
 async function chamarApi(lote: string[]): Promise<number[][]> {
     return withRetry(async () => {
         await rateLimitEmbeddings(lote.length);
-        const response = await openai().embeddings.create({ model: EMBEDDING_MODEL, input: lote });
+        const response = await clienteEmbeddings().embeddings.create({ model: EMBEDDING_MODEL, input: lote });
         return response.data.sort((a, b) => a.index - b.index).map(d => d.embedding);
     });
 }
