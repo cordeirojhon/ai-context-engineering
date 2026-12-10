@@ -6,9 +6,12 @@ mas usando só a biblioteca padrão — não precisa de GPU, Colab nem pandas.
 Uso:
     python3 fine-tuning/recalcular_metricas.py            # imprime o resumo
     python3 fine-tuning/recalcular_metricas.py --conferir # compara com metricas_btax_50.csv
+    python3 fine-tuning/recalcular_metricas.py --arquivo fine-tuning/avaliacao_btax_50_ollama.csv
+        # mesma fórmula sobre outro CSV no mesmo formato (ex.: respostas do modelo servido no Ollama)
 """
 
 import csv
+import difflib
 import re
 import sys
 from pathlib import Path
@@ -78,7 +81,11 @@ def calcular(linhas):
 
 
 def main() -> int:
-    with open(PASTA / "avaliacao_btax_50.csv", encoding="utf-8") as f:
+    arquivo = PASTA / "avaliacao_btax_50.csv"
+    if "--arquivo" in sys.argv:
+        arquivo = Path(sys.argv[sys.argv.index("--arquivo") + 1])
+    print(f"Arquivo: {arquivo.name}")
+    with open(arquivo, encoding="utf-8") as f:
         linhas = list(csv.DictReader(f))
     m = calcular(linhas)
 
@@ -93,6 +100,12 @@ def main() -> int:
               f"delta={mean(x['delta_score'] for x in g):+.2f}")
     sem_ganho = [x["id"] for x in m if x["delta_score"] <= 0]
     print(f"Sem ganho (delta <= 0): {', '.join(sem_ganho)}")
+
+    # Paridade com a D4: presente quando o CSV traz a resposta avaliada na D4 (resposta_tuned_d4).
+    if linhas and "resposta_tuned_d4" in linhas[0]:
+        sims = [difflib.SequenceMatcher(None, r["resposta_tuned"], r["resposta_tuned_d4"]).ratio() for r in linhas]
+        identicas = sum(r["resposta_tuned"] == r["resposta_tuned_d4"] for r in linhas)
+        print(f"Paridade com a D4  similaridade média={mean(sims):.2f}  idênticas={identicas}/{len(linhas)}")
 
     if "--conferir" in sys.argv:
         with open(PASTA / "metricas_btax_50.csv", encoding="utf-8") as f:

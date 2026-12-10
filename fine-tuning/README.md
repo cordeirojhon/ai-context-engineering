@@ -94,6 +94,7 @@ O mesmo problema aparece em casos com **delta positivo**. No `BTAX-01` (+26,52),
 * `coders_university_m3d4_fine_tuning.ipynb`: notebook do Google Colab com dataset, *baseline*, treinamento QLoRA + LoRA, comparação e avaliação quantitativa.
 * `recalcular_metricas.py`: recalcula as métricas a partir do CSV sem GPU, para conferência.
 * `converter_para_ollama.ipynb` e `ollama/Modelfile`: levam o adaptador ao modelo servido localmente pelo Ollama (seção 7).
+* `avaliacao_btax_50_ollama.csv`: os mesmos 50 exemplos respondidos pelo modelo **como servido** no Ollama (seção 7.4), no formato de `avaliacao_btax_50.csv`, mais a coluna `resposta_tuned_d4` para comparação.
 
 O adaptador LoRA treinado (`lora-btax-adapter.zip`, gerado pela célula [6]) **não está versionado**, porque é um binário de treinamento. Ele é recriado executando as células [0] a [6].
 
@@ -198,3 +199,48 @@ Só o gerador muda. O resto do pipeline continua igual nos dois casos:
 * **guardas de entrada e saída, fontes e ressalvas:** código determinístico, independente do modelo.
 
 Por isso a comparação do capstone isola o efeito do modelo que escreve a resposta. A chave das gravações (`LLM_MODE=record`) inclui o nome do modelo, então respostas do Gemini e do modelo fine-tuned ficam em fixtures distintas.
+
+### 7.4. Avaliação do modelo servido
+
+O modelo servido não é numericamente o mesmo avaliado na seção 4. Na D4, o adaptador rodou sobre a base quantizada em 4 bits (NF4). Para servir, ele foi fundido na base em fp16 e convertido para Q8_0. A célula [5] da conversão comparou seis respostas, e **nenhuma saiu idêntica**:
+
+| Exemplo | Similaridade com a resposta da D4 (`difflib`) |
+| :--- | :---: |
+| `BTAX-01` | 0,12 |
+| `BTAX-06` | 0,18 |
+| `BTAX-10` | 0,26 |
+| `BTAX-21` | 0,09 |
+| `BTAX-42` | 0,47 |
+| `BTAX-46` | 0,32 |
+
+A geração é gulosa: basta um token diferente no começo para o restante da resposta seguir outro caminho. A similaridade de caracteres, além disso, pune até paráfrases corretas. Por isso as métricas da seção 4 não valem automaticamente para o modelo servido, e ele foi reavaliado nos mesmos 50 exemplos, com o mesmo prompt (system do treino e `[Categoria | Contexto]`), geração gulosa de até 220 tokens e a mesma fórmula de score:
+
+```bash
+npm run ft:avaliar-servido      # requer o Ollama com btax-qwen-ft; grava avaliacao_btax_50_ollama.csv
+python3 fine-tuning/recalcular_metricas.py --arquivo fine-tuning/avaliacao_btax_50_ollama.csv
+```
+
+| Métrica | Base (D4) | Tuned avaliado na D4 (NF4) | Tuned servido (Ollama, Q8_0) |
+| :--- | :---: | :---: | :---: |
+| Score médio (0–100) | 23,12 | 36,51 | 37,09 |
+| Cobertura média de termos-chave | 16,28% | 10,60% | 12,20% |
+| Tamanho médio (caracteres) | 849,9 | 321,7 | 374,3 |
+| Superou a base | – | 90% | 84% |
+| Score `informativo` / `dados` / `guia` | 20,05 / 22,73 / 26,19 | 33,91 / 38,55 / 37,01 | 37,33 / 39,20 / 35,00 |
+| Similaridade média com as respostas da D4 | – | – | 0,16 (0/50 idênticas) |
+
+**No agregado, o ganho se manteve.** O score ficou praticamente igual (37,09 contra 36,51), e as respostas continuam concisas e no tom da Btax. **Os casos individuais mudaram.** Os casos sem ganho passaram a ser `BTAX-06`, `11`, `23`, `24`, `25`, `36`, `38` e `44`, e 7 respostas atingiram o limite de 220 tokens.
+
+O **padrão de erro factual se repete** no modelo servido:
+
+| Caso | Resposta do modelo servido |
+| :--- | :--- |
+| `BTAX-46` | A mesma alucinação da D4: "o sistema monitora automaticamente as mudanças". O correto é atualizar a parametrização e reprocessar. |
+| `BTAX-21` | Inventa passos de interface ("Crie uma conta", menu "Importação › XMLs e SPED", botão "Carregar"). |
+| `BTAX-06` | Atribui a variação ao tipo de operação e não cita o anexo do Simples Nacional. |
+| `BTAX-10` | Inventa painéis ("Total de Receita", "Total de Despesas") que não existem no Dashboard. |
+| `BTAX-01` | Agora acerta o "valor bruto", mas inventa uma comparação com o mês anterior. |
+
+**Limitação da avaliação.** Os 50 exemplos avaliados são os mesmos 50 usados no treino: o notebook treina com todo o `btax_dataset.parquet` e avalia `range(len(dataset))`. As métricas medem, portanto, quanto o modelo absorveu o próprio conjunto de treino, e não a capacidade de generalizar. Mesmo assim, ele erra fatos que estavam nas respostas esperadas do treino, como `BTAX-46`, o que reforça a conclusão da seção 4: o *fine-tuning* resolve tom e concisão, e os fatos precisam vir do RAG.
+
+**Reprodutibilidade.** Com temperature 0, o Ollama só repete as respostas exatamente quando parte do modelo recém-carregado. Com o modelo aquecido por requisições anteriores, cerca de metade das 50 respostas mudou de uma execução para outra (23 de 50 numa medição), porque o estado do runner altera empates de token. O script descarrega o modelo antes de começar, e três execuções a partir do carregamento limpo produziram o mesmo arquivo, byte a byte.
