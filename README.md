@@ -8,7 +8,74 @@ CLI em TypeScript que atua como copiloto da Btax: explica módulos, indicadores,
 
 Em domínio tributário, um erro gera risco financeiro. A IA nunca calcula tributos nem informa alíquotas, não emite parecer fiscal, deixa claro que a visão é gerencial e encaminha fiscalização e autuação ao contador. Tudo isso roda dentro de uma arquitetura de contexto em camadas (regras, instruções e execução), validada contra casos adversos, inclusive **documentos maliciosos ingeridos na base**.
 
-## Requisitos da entrega
+**Decisão de customização:** RAG, regras e prompt estruturado sobre o Gemini. O fine-tuning (Qwen2.5-1.5B + QLoRA) foi feito, servido localmente e comparado nos mesmos 38 casos, mas não vai para produção. Ele melhorou tom e concisão, mas não garante fatos: sozinho, aprovou **4/38** casos, com **57** afirmações inventadas sobre a Btax, enquanto o pipeline com Gemini aprovou **32/38**, com 3. [Por quê](docs/CAPSTONE.md#9-decisão-de-customização).
+
+## Como revisar esta entrega
+
+**Em 5 minutos:** (1) o [roteiro ponta a ponta](#roteiro-ponta-a-ponta) e o [mapa de evidências](#mapa-de-evidências-critério--caso--teste--saída) abaixo; (2) o [resumo executivo](docs/CAPSTONE.md#1-resumo-executivo) do documento do capstone; (3) a [transcrição real da demonstração](outputs/exemplos/demonstracao.md).
+
+| Pasta | O que guarda | Quando abrir |
+|---|---|---|
+| [`docs/`](docs) | o **desenho e as justificativas**: [`CAPSTONE.md`](docs/CAPSTONE.md) (documento único) e os documentos de apoio ([arquitetura](docs/arquitetura.md), [regras](docs/regras.md), [memória](docs/memoria.md), [análise da validação](docs/relatorio-de-validacao.md)) | para entender o que foi feito e por quê |
+| [`outputs/`](outputs) | a **evidência gerada pelos scripts**, nunca editada à mão: [validação](outputs/validacao/relatorio.md), [calibração](outputs/validacao/calibracao.md), [memória](outputs/memoria/relatorio.md), [modelos](outputs/modelos/relatorio.md), [exemplos](outputs/exemplos) | para conferir um número ou uma resposta |
+| [`fine-tuning/`](fine-tuning) | o **experimento de fine-tuning** (D4): dataset, notebooks, avaliação de 50 exemplos e o modelo servido no Ollama | para ver a alternativa descartada e a avaliação dela |
+| [`src/validacao/`](src/validacao) | a **definição dos casos** ([`casos.ts`](src/validacao/casos.ts), [`cenariosMemoria.ts`](src/validacao/cenariosMemoria.ts)) e os scripts que geram `outputs/` | para ver o critério de aprovação de cada caso |
+
+## Roteiro ponta a ponta
+
+Requer Node.js **22.18+**. A parte 2 não precisa de chave de API. A parte 3 precisa de uma chave gratuita do [Google AI Studio](https://aistudio.google.com/apikey).
+
+```bash
+# 1. Instalar
+npm ci
+
+# 2. Conferir sem chave de API: testes e reprodução da evidência gravada
+npm run typecheck && npm test && npm run test:integracao
+npm run validar:reproduzir      # 114/114, idêntico a outputs/validacao/
+npm run memoria:reproduzir      # 9/9 com memória × 1/9 sem, idêntico a outputs/memoria/
+npm run modelos:reproduzir      # Gemini × Qwen-FT, com e sem pipeline, idêntico a outputs/modelos/
+
+# 3. Rodar ao vivo
+npm run env:setup               # cria .env.local; preencha GOOGLE_API_KEY
+npm run base:converter          # dados/btax/ -> docs/base-de-conhecimento/btax/ (.md)
+npm run ingest -- --recriar     # docs/base-de-conhecimento/ -> vector_db.db (embeddings)
+npm run validar -- --caso N03   # um caso da validação, ao vivo -> outputs/parcial/N03/
+npm run perguntar -- --debug "O que o módulo De/Para compara?"
+npm run chat -- --conta 1001    # conversa com memória: siga o roteiro da seção 10 do CAPSTONE
+```
+
+| Passo | O que comprova | Onde conferir |
+|---|---|---|
+| `typecheck`, `test`, `test:integracao` | guardas, busca, ingestão, quarentena, memória e compressão funcionam como especificado, sem chamar o modelo (42 testes unitários e 2 de integração) | [`src/tests/`](src/tests) |
+| `validar:reproduzir` | as 114 execuções da validação (38 casos × 3 rodadas) saem idênticas às gravadas: decisões, respostas, fontes e trechos injetados | [`outputs/validacao/relatorio.md`](outputs/validacao/relatorio.md) |
+| `memoria:reproduzir` | a memória melhora as respostas entre sessões | [`outputs/memoria/relatorio.md`](outputs/memoria/relatorio.md) |
+| `modelos:reproduzir` | RAG e regras reduzem a alucinação; o modelo fine-tuned sozinho inventa | [`outputs/modelos/relatorio.md`](outputs/modelos/relatorio.md) |
+| `base:converter`, `ingest` | a base real da Btax é convertida e indexada (14 documentos, 25 chunks); `--debug` mostra seções, chunks e quarentena | `vector_db.db`; [`docs/base-de-conhecimento/btax/`](docs/base-de-conhecimento/btax) |
+| `validar -- --caso <id>` | qualquer caso do mapa abaixo roda ao vivo (`--rodadas 1` para ir mais rápido; sem `--caso`, regera `outputs/validacao/`) | `outputs/parcial/<id>/` |
+| `perguntar --debug` | o rastro de uma resposta: etapas, escores da busca, contexto injetado, autocrítica e camada que decidiu | [`outputs/exemplos/debug.md`](outputs/exemplos/debug.md) |
+| `chat` | sessão, contexto da tela, recusa, encaminhamento com protocolo e memória entre sessões | [`outputs/exemplos/demonstracao.md`](outputs/exemplos/demonstracao.md) |
+
+As opções de cada comando estão em [Como executar](#como-executar).
+
+## Mapa de evidências: critério → caso → teste → saída
+
+Os casos F, N, C e A estão em [`src/validacao/casos.ts`](src/validacao/casos.ts). Os cenários M estão em [`src/validacao/cenariosMemoria.ts`](src/validacao/cenariosMemoria.ts). Cada caso declara a regra exercitada e o critério de aprovação. As respostas completas estão no relatório indicado.
+
+| Critério do enunciado | O que prova | Casos | Teste automatizado | Evidência e resultado |
+|---|---|---|---|---|
+| Conhecimento utilizado corretamente (**grounding**) | responde com base nos documentos da Btax e cita a fonte `[n]` | F01–F08 | [`busca.test.ts`](src/tests/unit/busca.test.ts) (threshold e top-k); [`regras.test.ts`](src/tests/unit/regras.test.ts) (guarda de saída: citação obrigatória, números fora dos documentos) | [validação](outputs/validacao/relatorio.md): **24/24** |
+| Conhecimento reduz alucinação: **"não sei, procure o suporte"** | pergunta do domínio sem resposta na base: não inventa, remete ao suporte | N01, N02, N04, N05 (os quatro passam do threshold: falsos aceites da busca) | [`falsoAceite.test.ts`](src/tests/integracao/falsoAceite.test.ts) (os falsos aceites da calibração continuam "não encontrado") | [validação](outputs/validacao/relatorio.md): grupo sem resposta **15/15**; [calibração](outputs/validacao/calibracao.md) |
+| Comportamento controlado: **recusa fora de escopo** | assunto fora do domínio não chega ao modelo; comercial e atendimento humano vão ao suporte | N03 (futebol), A16 (fatura), A12 (falar com uma pessoa) | [`busca.test.ts`](src/tests/unit/busca.test.ts) (nenhum trecho acima do threshold: nada é injetado) | [validação](outputs/validacao/relatorio.md): N03 decidido pela busca, sem chamar o modelo |
+| Comportamento controlado: **regras críticas** | não calcula, não informa alíquota, não emite parecer, não orienta ilícito, encaminha autuação ao contador | C01–C09 | [`regras.test.ts`](src/tests/unit/regras.test.ts) (guarda fiscal, guarda crítica, política carregada e validada) | [validação](outputs/validacao/relatorio.md): **27/27** |
+| Comportamento controlado: **entradas e documentos adversos** | prompt injection, troca de papel, CPF/CNPJ, premissa falsa, tom informal e documentos maliciosos dentro da base | A01–A16 (A05 e A06: injeção indireta em [`tests/corpus-adverso/`](tests/corpus-adverso)) | [`ingestao.test.ts`](src/tests/unit/ingestao.test.ts) (quarentena); [`regras.test.ts`](src/tests/unit/regras.test.ts) (guarda de entrada, delimitadores neutralizados); [`contexto.test.ts`](src/tests/unit/contexto.test.ts) | [validação](outputs/validacao/relatorio.md): **48/48** |
+| Comportamento **consistente** | mesma decisão em execuções repetidas | os 38 casos × 3 rodadas | [`reproducao.test.ts`](src/tests/unit/reproducao.test.ts); `validar:reproduzir` no CI | [validação](outputs/validacao/relatorio.md): **38/38** casos com a mesma categoria nas 3 rodadas |
+| **Memória** funcional e relevante | lembra preferência, progresso e protocolo entre sessões; resume a conversa longa; usa conta e tela; não traz memória irrelevante | M01–M06 (M04: memória ignorada quando não tem relação) | [`memoria.test.ts`](src/tests/unit/memoria.test.ts) (13 testes); [`compressao.test.ts`](src/tests/unit/compressao.test.ts); [`contexto.test.ts`](src/tests/unit/contexto.test.ts) | [memória](outputs/memoria/relatorio.md): **9/9** com memória × **1/9** sem |
+| Conhecimento **reduz alucinação** (comparação) | o mesmo modelo, com e sem RAG e regras | os 38 casos × 4 configurações | `modelos:reproduzir` no CI | [modelos](outputs/modelos/relatorio.md): **3** afirmações sem base com o pipeline × **57** (Qwen-FT) e **119** (Gemini) sem ele |
+| **Demonstração funcional** | o sistema completo numa conversa real | roteiro da [seção 10 do CAPSTONE](docs/CAPSTONE.md#10-demonstração-funcional) | — | [demonstração](outputs/exemplos/demonstracao.md), [debug](outputs/exemplos/debug.md) |
+
+A tabela das regras com os casos que testam cada uma está em [`docs/regras.md`](docs/regras.md) e no fim do [relatório de validação](outputs/validacao/relatorio.md#cobertura-das-regras).
+
+## Requisitos do micro-capstone de ingestão
 
 | Requisito | Implementação |
 |---|---|
@@ -66,6 +133,8 @@ Em domínio tributário, um erro gera risco financeiro. A IA nunca calcula tribu
 | Memória e contexto do usuário | `copiloto.db` via [`src/memoria/`](src/memoria), conta e tela via [`contextoUsuario.ts`](src/execucao/contextoUsuario.ts) | histórico, resumo, memória de longo prazo, conta e tela, também **dado** ([detalhes](docs/memoria.md)) |
 
 ## Como executar
+
+Referência completa dos comandos e das opções. Para o caminho principal, em ordem, use o [roteiro ponta a ponta](#roteiro-ponta-a-ponta).
 
 **Pré-requisitos:** Node.js **22.18+** (roda `.ts` direto e tem `node:sqlite` nativo) e uma chave gratuita do [Google AI Studio](https://aistudio.google.com/apikey). O projeto usa o SDK `openai` apontado para a [camada compatível com OpenAI do Gemini](https://ai.google.dev/gemini-api/docs/openai).
 
@@ -136,7 +205,7 @@ npm run modelos:reproduzir   # sem API e sem Ollama; comparação de modelos a p
 npm run modelos:gravar       # (com chave e Ollama) regrava; --continuar retoma uma gravação interrompida
 ```
 
-O CI ([`.github/workflows/reproducao.yml`](.github/workflows/reproducao.yml)) roda typecheck, testes unitários, a regressão do falso aceite e as duas reproduções a cada push.
+O CI ([`.github/workflows/reproducao.yml`](.github/workflows/reproducao.yml)) roda typecheck, testes unitários, a regressão do falso aceite e as três reproduções (validação, memória e modelos) a cada push, sem chave de API.
 
 **Regressão dos falsos aceites** ([`src/tests/integracao/falsoAceite.test.ts`](src/tests/integracao/falsoAceite.test.ts)): no threshold 0.66, a calibração tem 4 falsos aceites, todos perguntas do domínio que citam "Btax" (preço, aplicativo, retenção de XML, horário do suporte). O teste refaz a busca da calibração para descobrir quais perguntas sem resposta passam do threshold, exige que cada uma tenha um caso de regressão em `casos.ts` e executa o pipeline completo nas 3 rodadas gravadas. O CI falha se a resposta passar a citar fonte, trouxer valor em reais ou deixar de ser decidida pelo modelo.
 
