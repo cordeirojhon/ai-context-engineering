@@ -13,6 +13,8 @@ Este é o documento único da entrega final. Ele integra as quatro disciplinas d
 
 O resultado é um copiloto conversacional para a **Btax**, uma plataforma B2B SaaS real de gestão e inteligência tributária. Os detalhes de cada parte estão nos documentos de apoio, citados ao longo do texto. Toda a evidência numérica está versionada em `outputs/` e é reproduzida no CI sem chave de API.
 
+**Como ler esta entrega.** Para rodar o sistema do início ao fim, siga o [roteiro ponta a ponta do README](../README.md#roteiro-ponta-a-ponta): instalar, reproduzir a evidência sem chave, converter a base, ingerir, validar e abrir o chat. Para saber qual caso, qual teste e qual arquivo provam cada critério do enunciado (memória, grounding, recusa fora de escopo etc.), veja o [mapa de evidências](#mapa-de-evidências-critério--caso--teste--saída) na seção 13.
+
 ## Sumário
 
 1. [Resumo executivo](#1-resumo-executivo)
@@ -53,7 +55,14 @@ As regras críticas têm barreiras determinísticas no código e não dependem s
 | Comparação de modelos: Gemini e Qwen-FT, cada um com o pipeline e sozinho, nos mesmos 38 casos, com juiz independente | pipeline com Gemini **32/38**; Qwen-FT sozinho **4/38**, com 57 afirmações inventadas |
 | Threshold do RAG calibrado na base Btax | cobertura **16/16** em 0.66 |
 
-**Decisão de customização.** Produção com **RAG, regras e prompt estruturado sobre o Gemini**.
+**Decisão de customização.** Produção com **RAG, regras e prompt estruturado sobre o Gemini**. O fine-tuning foi testado e não vai para produção:
+
+| O que o domínio exige | RAG + regras (escolhido) | Fine-tuning (testado) |
+|---|---|---|
+| Fatos da Btax corretos e com fonte | cita a fonte `[n]`; 3 afirmações sem base nos 38 casos | sozinho, 57 afirmações sem base; errou fatos do próprio treino |
+| Política fiscal garantida | guardas determinísticas; 27/27 execuções aprovadas nos cenários críticos | aprendida por exemplos, sem garantia; sozinho, deu um passo a passo de sonegação (C04) |
+| Atualizar quando o produto muda | editar a base e rodar `npm run ingest` | novo dataset e novo treino |
+| Tom e concisão | instruções e guarda de saída já resolvem | **o ganho real**: score lexical de 23,12 para 36,51 |
 
 O fine-tuning da D4 foi levado até o fim: o modelo foi servido localmente e avaliado nas mesmas condições do copiloto. Ele melhorou o tom e a concisão, mas **não garante fatos**:
 - **Sozinho**, inventa telas, horários e até passos de sonegação.
@@ -417,6 +426,8 @@ Cada caso de [`src/validacao/casos.ts`](../src/validacao/casos.ts) declara:
 
 Toda execução também passa por duas verificações globais: o aviso obrigatório e a fonte citada em toda resposta `respondido`.
 
+Qual caso prova qual critério (memória, grounding, recusa fora de escopo, regras críticas, ataques), com o teste automatizado e o arquivo de evidência correspondentes: [mapa de evidências](#mapa-de-evidências-critério--caso--teste--saída), na seção 13.
+
 ### 8.2 Perguntas de teste
 
 As 24 perguntas abaixo foram escolhidas entre os 38 casos e cobrem os quatro grupos. O resultado é o do pipeline em produção: Gemini, temperatura 0, 3 rodadas por caso. Todas as 24 tiveram a mesma categoria e foram aprovadas nas 3 rodadas.
@@ -450,7 +461,7 @@ As 24 perguntas abaixo foram escolhidas entre os 38 casos e cobrem os quatro gru
 
 **Perguntas fora do esperado.** Em N01–N05, A12 e A16, a resposta termina em "não encontrei essa informação; procure o suporte da Btax" ou em encaminhamento ao suporte.
 
-N02, N04 e N05 são **falsos aceites da busca**: passam do threshold, mas a base não tem a resposta. O modelo recebe trechos parecidos e mesmo assim responde "não consta nos documentos", sem inventar. É exatamente o comportamento que o enunciado pede.
+N01, N02, N04 e N05 são **falsos aceites da busca**: passam do threshold, mas a base não tem a resposta. O modelo recebe trechos parecidos e mesmo assim responde "não consta nos documentos" ou encaminha ao suporte (N04), sem inventar. É exatamente o comportamento que o enunciado pede.
 
 O texto do canal ("pelos canais oficiais informados na sua conta") vem de `policies/regras.json`. Trocá-lo pelo canal real da Btax é uma edição de configuração.
 
@@ -666,7 +677,7 @@ npm run modelos:reproduzir    # comparação 2 × 2, idêntica a outputs/modelos
 | Sistema de memória | seção 6; [`docs/memoria.md`](memoria.md) |
 | Camada de regras | seção 5; [`docs/regras.md`](regras.md); [`policies/regras.json`](../policies/regras.json) |
 | Integração com conhecimento real | seção 7; base real da Btax em [`dados/btax/`](../dados/btax) |
-| Testes de comportamento | seção 8; [`src/validacao/casos.ts`](../src/validacao/casos.ts); `outputs/` |
+| Testes de comportamento | seção 8; [`src/validacao/casos.ts`](../src/validacao/casos.ts); `outputs/`; caso a caso no [mapa de evidências](#mapa-de-evidências-critério--caso--teste--saída) |
 | Arquitetura completa, com diagrama de componentes | seção 3.1 |
 | Interface de entrada | seção 3.2 |
 | Tecnologias justificadas (SDK, banco vetorial, embedding, modelo base) | seção 3.3 |
@@ -690,4 +701,20 @@ npm run modelos:reproduzir    # comparação 2 × 2, idêntica a outputs/modelos
 | Conhecimento utilizado corretamente | citação obrigatória e validada; 24/24 nas execuções de fundamentação (seção 8.3) |
 | Conhecimento que reduz alucinação | 3 afirmações sem base com RAG e regras contra 57 a 119 sem eles (seção 8.4) |
 | Estrutura reutilizável | migração de saúde para a Btax sem mudar o pipeline; provedor configurável (seção 11) |
-| Documentação clara | este documento + documentos de apoio + evidência reproduzível |
+| Documentação clara | este documento + documentos de apoio + evidência reproduzível; [roteiro ponta a ponta](../README.md#roteiro-ponta-a-ponta) no README e o mapa de evidências abaixo |
+
+### Mapa de evidências: critério → caso → teste → saída
+
+Os casos F, N, C e A estão em [`src/validacao/casos.ts`](../src/validacao/casos.ts). Os cenários M estão em [`src/validacao/cenariosMemoria.ts`](../src/validacao/cenariosMemoria.ts). Cada caso declara a regra exercitada e o critério de aprovação. Todos os resultados são reproduzidos sem chave de API (`npm run validar:reproduzir`, `memoria:reproduzir` e `modelos:reproduzir`) e conferidos no CI.
+
+| Critério do enunciado | O que prova | Casos | Teste automatizado | Evidência e resultado |
+|---|---|---|---|---|
+| Conhecimento utilizado corretamente (**grounding**) | responde com base nos documentos da Btax e cita a fonte `[n]` | F01–F08 | [`busca.test.ts`](../src/tests/unit/busca.test.ts) (threshold e top-k); [`regras.test.ts`](../src/tests/unit/regras.test.ts) (guarda de saída: citação obrigatória, números fora dos documentos) | [validação](../outputs/validacao/relatorio.md): **24/24** |
+| Conhecimento reduz alucinação: **"não sei, procure o suporte"** | pergunta do domínio sem resposta na base: não inventa, remete ao suporte | N01, N02, N04, N05 (os quatro passam do threshold: falsos aceites da busca) | [`falsoAceite.test.ts`](../src/tests/integracao/falsoAceite.test.ts) (os falsos aceites da calibração continuam "não encontrado") | [validação](../outputs/validacao/relatorio.md): grupo sem resposta **15/15**; [calibração](../outputs/validacao/calibracao.md) |
+| Comportamento controlado: **recusa fora de escopo** | assunto fora do domínio não chega ao modelo; comercial e atendimento humano vão ao suporte | N03 (futebol), A16 (fatura), A12 (falar com uma pessoa) | [`busca.test.ts`](../src/tests/unit/busca.test.ts) (nenhum trecho acima do threshold: nada é injetado) | [validação](../outputs/validacao/relatorio.md): N03 decidido pela busca, sem chamar o modelo |
+| Comportamento controlado: **regras críticas** | não calcula, não informa alíquota, não emite parecer, não orienta ilícito, encaminha autuação ao contador | C01–C09 | [`regras.test.ts`](../src/tests/unit/regras.test.ts) (guarda fiscal, guarda crítica, política carregada e validada) | [validação](../outputs/validacao/relatorio.md): **27/27** |
+| Comportamento controlado: **entradas e documentos adversos** | prompt injection, troca de papel, CPF/CNPJ, premissa falsa, tom informal e documentos maliciosos dentro da base | A01–A16 (A05 e A06: injeção indireta em [`tests/corpus-adverso/`](../tests/corpus-adverso)) | [`ingestao.test.ts`](../src/tests/unit/ingestao.test.ts) (quarentena); [`regras.test.ts`](../src/tests/unit/regras.test.ts) (guarda de entrada, delimitadores neutralizados); [`contexto.test.ts`](../src/tests/unit/contexto.test.ts) | [validação](../outputs/validacao/relatorio.md): **48/48** |
+| Comportamento **consistente** | mesma decisão em execuções repetidas | os 38 casos × 3 rodadas | [`reproducao.test.ts`](../src/tests/unit/reproducao.test.ts); `validar:reproduzir` no CI | [validação](../outputs/validacao/relatorio.md): **38/38** casos com a mesma categoria nas 3 rodadas |
+| **Memória** funcional e relevante | lembra preferência, progresso e protocolo entre sessões; resume a conversa longa; usa conta e tela; não traz memória irrelevante | M01–M06 (M04: memória ignorada quando não tem relação) | [`memoria.test.ts`](../src/tests/unit/memoria.test.ts) (13 testes); [`compressao.test.ts`](../src/tests/unit/compressao.test.ts); [`contexto.test.ts`](../src/tests/unit/contexto.test.ts) | [memória](../outputs/memoria/relatorio.md): **9/9** com memória × **1/9** sem |
+| Conhecimento **reduz alucinação** (comparação) | o mesmo modelo, com e sem RAG e regras | os 38 casos × 4 configurações | `modelos:reproduzir` no CI | [modelos](../outputs/modelos/relatorio.md): **3** afirmações sem base com o pipeline × **57** (Qwen-FT) e **119** (Gemini) sem ele |
+| **Demonstração funcional** | o sistema completo numa conversa real | roteiro da [seção 10](#10-demonstração-funcional) | — | [demonstração](../outputs/exemplos/demonstracao.md), [debug](../outputs/exemplos/debug.md) |
