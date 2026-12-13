@@ -146,7 +146,7 @@ export async function responder(opcoes: OpcoesResposta): Promise<Resposta> {
         v => v.valida ? `ok (citações: ${[...v.citacoes.map(n => `[${n}]`), ...v.citacoesMemoria.map(c => `[${c}]`)].join('') || 'nenhuma'})` : v.erros.join('; '));
     const extra = { candidatos, contexto, rascunho: gerado.rascunho, critica: gerado.critica, ajustes, ...rastroSessao };
     if (!saida.valida) {
-        return fim('encaminhado', 'guarda-saida', fallbackSeguro(politica), { ...extra, errosSaida: saida.erros });
+        return fim('encaminhado', 'guarda-saida', fallbackSeguro(politica), { ...extra, errosSaida: saida.erros, descartada: gerado.final });
     }
 
     // 8. Fontes citadas (somente as que a resposta usou)
