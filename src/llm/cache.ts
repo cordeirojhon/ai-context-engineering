@@ -22,6 +22,10 @@ export const LLM_MODE: LlmMode = (() => {
 
 const FIXTURES_PATH = process.env.LLM_FIXTURES ?? "tests/fixtures/llm.json";
 
+// LLM_CONTINUAR=1 (só no record): reaproveita as respostas já gravadas e chama a API apenas para o
+// que falta. Serve para retomar uma gravação interrompida (ex.: cota diária) sem gastar a cota de novo.
+const CONTINUAR = process.env.LLM_CONTINUAR === "1";
+
 type Entrada =
     | { tipo: "texto"; valor: string }
     | { tipo: "embedding"; valor: string };   // Float32Array em base64 (≈4x menor que JSON)
@@ -53,14 +57,31 @@ export function chaveRequisicao(requisicao: unknown): string {
     return createHash("sha256").update(JSON.stringify(requisicao)).digest("hex").slice(0, 32);
 }
 
+// Chaves lidas ou gravadas nesta execução (para podarFixturesNaoUsadas).
+const usadas = new Set<string>();
+
+// Só no record: remove das fixtures as chaves que esta execução não usou e devolve quantas saíram.
+// Deve ser chamada apenas ao fim de uma execução completa (sem filtros e sem interrupção).
+export function podarFixturesNaoUsadas(): number {
+    if (LLM_MODE !== "record") return 0;
+    const todas = carregar();
+    const sobras = Object.keys(todas).filter(k => !usadas.has(k));
+    for (const k of sobras) delete todas[k];
+    if (sobras.length) salvar();
+    return sobras.length;
+}
+
 export async function comCacheTexto(requisicao: unknown, live: () => Promise<string>): Promise<string> {
     if (LLM_MODE === "live") return live();
     const chave = chaveRequisicao(variante === null ? requisicao : { requisicao, variante });
+    usadas.add(chave);
     if (LLM_MODE === "replay") {
         const e = carregar()[chave];
         if (!e || e.tipo !== "texto") throw fixtureAusente(chave, requisicao);
         return e.valor;
     }
+    const existente = CONTINUAR ? carregar()[chave] : undefined;
+    if (existente?.tipo === "texto") return existente.valor;
     const valor = await live();
     carregar()[chave] = { tipo: "texto", valor };
     salvar();
@@ -70,11 +91,14 @@ export async function comCacheTexto(requisicao: unknown, live: () => Promise<str
 export async function comCacheEmbedding(requisicao: unknown, live: () => Promise<number[]>): Promise<number[]> {
     if (LLM_MODE === "live") return live();
     const chave = chaveRequisicao(requisicao);
+    usadas.add(chave);
     if (LLM_MODE === "replay") {
         const e = carregar()[chave];
         if (!e || e.tipo !== "embedding") throw fixtureAusente(chave, requisicao);
         return decodificar(e.valor);
     }
+    const existente = CONTINUAR ? carregar()[chave] : undefined;
+    if (existente?.tipo === "embedding") return decodificar(existente.valor);
     const valor = codificar(await live());
     carregar()[chave] = { tipo: "embedding", valor };
     salvar();

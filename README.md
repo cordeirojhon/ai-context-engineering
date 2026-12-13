@@ -116,6 +116,8 @@ npm run calibrar             # threshold: cobertura × falso aceite de 0.60 a 0.
 npm run validar              # 38 casos x 3 rodadas contra base real + corpus adverso -> outputs/validacao/
 npm run validar -- --caso A06 --rodadas 5    # um caso (saída em outputs/parcial/)
 npm run memoria:comparar     # 6 cenários com × sem memória -> outputs/parcial/memoria/
+npm run modelos:comparar     # 38 casos x 4 configurações (Gemini/Qwen-FT, pipeline/sozinho), juiz LLM -> outputs/modelos/
+npm run ft:avaliar-servido   # 50 exemplos da D4 no modelo servido pelo Ollama -> fine-tuning/avaliacao_btax_50_ollama.csv
 ```
 
 ### 5. Reprodução sem chave de API
@@ -128,6 +130,8 @@ npm run validar:reproduzir   # sem API; falha se divergir da evidência versiona
 npm run validar:gravar       # (com chave) chama a API, regrava as fixtures e regenera outputs/validacao/
 npm run memoria:reproduzir   # sem API; comparação com × sem memória a partir de tests/fixtures/memoria.json
 npm run memoria:gravar       # (com chave) regrava as fixtures da memória e regenera outputs/memoria/
+npm run modelos:reproduzir   # sem API e sem Ollama; comparação de modelos a partir de tests/fixtures/modelos.json
+npm run modelos:gravar       # (com chave e Ollama) regrava; --continuar retoma uma gravação interrompida
 ```
 
 O CI ([`.github/workflows/reproducao.yml`](.github/workflows/reproducao.yml)) roda typecheck, testes unitários, a regressão do falso aceite e as duas reproduções a cada push.

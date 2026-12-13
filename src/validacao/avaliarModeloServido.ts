@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { asyncBufferFromFile, parquetReadObjects } from 'hyparquet';
+import { SYSTEM_PROMPT_TREINO as SYSTEM_PROMPT } from '../instrucoes/promptTreinoD4.ts';
 
 // Reavalia o modelo fine-tuned COMO ELE É SERVIDO (Ollama, GGUF Q8_0, LoRA fundido na base fp16)
 // nos mesmos 50 exemplos e nas mesmas condições da avaliação da D4:
@@ -20,13 +21,6 @@ const { values: args } = parseArgs({
         saida: { type: 'string', default: 'fine-tuning/avaliacao_btax_50_ollama.csv' },
     },
 });
-
-// Idêntico à célula [2] do notebook da D4.
-const SYSTEM_PROMPT =
-    'Você é o assistente virtual da Btax, plataforma B2B SaaS de inteligência tributária. ' +
-    'Responda de forma clara, objetiva e consultiva sobre os módulos da plataforma, ' +
-    'explique como parâmetros cadastrais e de importação influenciam os dados sem inventar ' +
-    'regras fiscais não informadas e guie o usuário passo a passo quando solicitado.';
 
 type Exemplo = { id: string; categoria: string; contexto_plataforma: string; pergunta: string; resposta_esperada: string };
 
