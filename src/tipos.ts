@@ -107,6 +107,7 @@ export type Resposta = {
     rascunho?: string;
     critica?: ResultadoCritica;
     errosSaida?: string[];
+    descartada?: string;        // resposta do modelo que a guarda de saída descartou (para o --debug e a auditoria)
     ajustes?: string[];         // correções de formato feitas pelo código (ex.: código de regra usado como citação)
     etapas: Etapa[];
     // Só no chat com sessão

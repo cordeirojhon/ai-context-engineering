@@ -12,12 +12,15 @@ import OpenAi from "openai";
 //   apoio    auditor da autocrítica, resumo da janela de conversa e extrator de memória. Os três
 //            precisam devolver JSON ou seguir instruções longas com precisão, o que um modelo de
 //            1.5B não sustenta, então ficam sempre no Gemini, qualquer que seja o gerador.
+//   juiz     avaliador da comparação de modelos (npm run modelos:comparar). Fica fora do copiloto e é
+//            um modelo de outra geração, diferente dos dois comparados, para reduzir o viés de autoavaliação.
+//            (O gemini-3.5-flash, mais forte, tem só 20 requisições/dia no plano gratuito; a comparação faz 152.)
 // Os embeddings também ficam sempre no Gemini: a base vetorial e o threshold foram calibrados com
 // gemini-embedding-001, e trocar o modelo de embedding exigiria reingerir e recalibrar.
 //
 // Os clientes são criados sob demanda: no modo LLM_MODE=replay a API nunca é chamada e a chave
 // não é necessária (ex.: CI).
-export type Papel = "gerador" | "apoio";
+export type Papel = "gerador" | "apoio" | "juiz";
 export type NomeProvedor = "gemini" | "ollama";
 
 type Provedor = { nome: NomeProvedor; baseURL: string; modelo: string };
@@ -33,12 +36,24 @@ export const CHAT_PROVIDER: NomeProvedor = (() => {
   return nome;
 })();
 
-export const PROVEDORES: Record<Papel, Provedor> = {
-  gerador: CHAT_PROVIDER === "ollama"
+function provedorDoGerador(nome: NomeProvedor): Provedor {
+  return nome === "ollama"
     ? { nome: "ollama", baseURL: process.env.OLLAMA_BASE_URL || "http://localhost:11434/v1", modelo: process.env.OLLAMA_MODEL || "btax-qwen-ft" }
-    : { nome: "gemini", baseURL: GEMINI_BASE_URL, modelo: process.env.CHAT_MODEL || GEMINI_CHAT },
+    : { nome: "gemini", baseURL: GEMINI_BASE_URL, modelo: process.env.CHAT_MODEL || GEMINI_CHAT };
+}
+
+export const PROVEDORES: Record<Papel, Provedor> = {
+  gerador: provedorDoGerador(CHAT_PROVIDER),
   apoio: { nome: "gemini", baseURL: GEMINI_BASE_URL, modelo: process.env.AUDITOR_MODEL || GEMINI_CHAT },
+  juiz: { nome: "gemini", baseURL: GEMINI_BASE_URL, modelo: process.env.JUIZ_MODEL || "gemini-3.5-flash-lite" },
 };
+
+// Troca o gerador em tempo de execução. Usado só pela comparação de modelos, que roda o mesmo
+// pipeline com o Gemini e com o modelo fine-tuned no mesmo processo. Devolve o modelo ativo.
+export function usarGerador(nome: NomeProvedor): string {
+  PROVEDORES.gerador = provedorDoGerador(nome);
+  return PROVEDORES.gerador.modelo;
+}
 
 export const CHAT_MODEL = PROVEDORES.gerador.modelo;
 export const AUDITOR_MODEL = PROVEDORES.apoio.modelo;

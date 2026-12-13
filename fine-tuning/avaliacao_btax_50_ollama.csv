@@ -1,0 +1,580 @@
+id,categoria,pergunta,resposta_esperada,resposta_base,resposta_tuned,resposta_tuned_d4
+BTAX-01,informativo,Para que serve a tela de Dashboard e o que os números dela representam?,"O Dashboard traz uma visão gerencial inicial (AS IS) dos valores brutos de notas fiscais de entrada e saída, tributos destacados, distribuição por estado e principais NCMs movimentados. Ele serve como painel de triagem rápida para identificar prioridades, mas não substitui a apuração fiscal oficial nem simula a Reforma Tributária.","A tela do Dashboard no módulo ""Visão Gerencial"" na versão AS-IS (atual) reflete as informações relevantes para uma visão geral dos dados relacionados à sua empresa ou organização. Aqui estão alguns pontos importantes:
+
+1. **Total de Nota Fiscal**: Este número representa o total de notas fiscais emitidas pela sua empresa durante um período específico. É útil para acompanhar o volume de vendas realizadas.
+
+2. **Valor Total das Notas Fiscais**: O valor total dessas notas fiscais mostra o montante líquido de impostos e taxas cobrados. Isso ajuda a entender o impacto financeiro das suas transações comerciais.
+
+3. **Taxa de Cobrança**: Esta taxa pode ser considerada como uma medida do percentual de impostos cobrados por cada nota fiscal emitida. A taxa varia dependendo do tipo de nota fiscal e do estado/local onde a operação ocorre.
+
+4. **Impostos Totais**: Os impostos","A tela de Dashboard é uma visão gerencial do valor bruto de notas fiscais, mostrando a evolução do valor total de vendas e de impostos ao longo do período. Os números representam o valor bruto de vendas e de impostos, que são acumulados e comparados com os valores de impostos e de vendas do mês anterior.","A tela do Dashboard apresenta uma visão geral dos principais indicadores financeiros da sua empresa, permitindo acompanhar rapidamente o desempenho das notas fiscais no período selecionado. Os valores mostrados são expressos em R$ e refletem o valor líquido total de cada nota fiscal, incluindo impostos e créditos."
+BTAX-02,informativo,Qual é o objetivo do módulo De/Para dentro da plataforma?,"O módulo De/Para compara o cenário tributário atual (AS IS) com o cenário projetado para a Reforma Tributária (TO BE, envolvendo IBS e CBS). Ele ajuda a visualizar o impacto da transição por item e NCM usando valores líquidos como base de análise.","O módulo ""De/Para"" na sua versão atualmente implementada tem o objetivo de permitir que as empresas associadas ao sistema tenham uma compreensão clara dos seus fluxos financeiros internos. Este módulo permite que as empresas possam visualizar em tempo real quais são os movimentos de dinheiro entre contas ou clientes, ajudando-as a gerenciar melhor suas finanças.
+
+Além disso, este módulo também pode ser usado para acompanhar as transações com clientes ou fornecedores, permitindo que as empresas monitorem regularmente suas receitas e despesas. Isso ajuda a identificar possíveis problemas antes que eles se tornem grandes problemas financeiros.
+
+No contexto da reforma tributária, o módulo ""De/Para"" pode ser útil para acompanhar as transações relacionadas aos impostos, permitindo que as empresas verifiquem automaticamente as taxas de impostos aplicadas às suas vendas ou compras, além de outras informações relevantes",O módulo De/Para serve para comparar a situação atual (AS IS) com a visão futura (TO BE) após a implementação da Reforma Tributária. Ele permite que você identifique quais operações e movimentações estão sendo afetadas e identifique possíveis impactos na arrecadação e na organização da empresa.,"O módulo De/Para serve para comparar as informações atuais com as previstas no novo sistema, identificando possíveis ajustes necessários antes da implementação das mudanças."
+BTAX-03,informativo,Do que trata a página de Markup Multi Setor?,A página de Markup Multi Setor apoia a análise de margens e formação de preço considerando a carga tributária incidente sobre as operações. Ela trabalha com valores líquidos para que você avalie a rentabilidade por setor ou NCM sem distorções dos tributos destacados na nota.,"A página do Markup Multi Setor na plataforma Btax se refere à análise de margens e formação de preços no mercado de capitais. Esta ferramenta permite aos usuários analisarem as margens financeiras de diferentes setores ou empresas para tomar decisões estratégicas relacionadas ao mercado de capitais.
+
+Além disso, ela também pode ser usada para calcular o valor de mercado de uma empresa, ajudando a determinar o preço justo para comprar ou vender ações. A análise de margens oferece insights importantes sobre a eficiência operacional das empresas, permitindo a tomada de decisões mais informadas sobre investimentos e negócios.","A página de Markup Multi Setor analisa a margem líquida de produtos ou serviços em diferentes setores, permitindo a formação de preços baseados nessa análise.","A página de Markup Multi Setor analisa as variações entre os preços de venda e compra dos produtos ou serviços do seu setor, identificando onde há maior potencial para redução de custos ou aumento de lucro."
+BTAX-04,informativo,O que consigo enxergar na tela de Análise de Fornecedor?,"Na Análise de Fornecedor você acompanha o volume de aquisições concentrado em cada parceiro comercial, os principais NCMs comprados e o perfil tributário dessas entradas. Isso facilita identificar dependências de fornecedores e oportunidades de revisão cadastral ou fiscal.","Na tela de Análise de Fornecedor, você verá uma visão geral das compras realizadas por sua empresa nos últimos meses ou anos. Aqui estão alguns pontos importantes para analisar:
+
+1. **Concentração de Compras**: Esta métrica mostra quais fornecedores têm sido mais frequentemente usados pela sua empresa durante um período específico. Uma alta concentração pode indicar que há fornecedores com preços mais competitivos ou melhores condições de pagamento.
+
+2. **Perfil Fiscal dos Parceiros**: A análise também inclui informações sobre as características fiscais dos seus parceiros, como:
+   - **Tipo de negócio**: Identifica se o fornecedor está em atividade comercial ou se trabalha apenas no setor público.
+   - **Natureza jurídica**: Informa se o fornecedor é pessoa física ou empresarial.
+   - **Endereço do endereço fiscal**: Permite comparar o endereço físico do fornecedor com seu endereço fiscal para identificar possíveis fraudes fiscais.","Na tela de Análise de Fornecedor, você pode visualizar a concentração de compras dos parceiros e o perfil fiscal de cada empresa. Isso inclui a quantidade de itens comprados, o valor total e o percentual de cada fornecedor na soma total. Além disso, você pode ver a classificação de cada empresa no sistema, como ""Fator de Risco"", ""Risco Fiscal"" e ""Risco Tributário"".","Na Análise de Fornecedor você pode visualizar as principais características do seu parceiro, como o volume total de compra, o valor médio por item, o número de itens vendidos e o percentual de produtos importados ou exportados. Além disso, há uma análise detalhada das categorias de produto mais frequentemente comprados, permitindo identificar tendências nas demandas internacionais e no comportamento do cliente."
+BTAX-05,dados,Por que o resultado exibido nos indicadores mudou em relação à outra importação que fizemos?,"Os valores e regras considerados pela plataforma variam conforme a parametrização definida no cadastro e na importação — como regime tributário, ramo ou área de atuação da empresa, anexo aplicável e filtros de período ou operação ativos. Quando algum desses parâmetros muda, o cálculo acompanha o novo perfil configurado.","O resultado dos indicadores pode variar dependendo das diferenças nas informações importadas. Algumas possíveis razões incluem:
+
+1. Mudanças na estrutura do arquivo de importação: Se houver alterações no formato do arquivo (como adição ou remoção de campos), isso pode afetar as análises.
+
+2. Variação nas taxas aplicadas: As taxas de impostos podem ser diferentes entre as empresas, o que pode resultar em diferentes valores para determinados itens.
+
+3. Diferentes categorias de produtos: A classificação de produtos pode diferir entre as empresas, o que pode levar a variações nas taxas aplicáveis.
+
+4. Variáveis específicas de cada empresa: Cada empresa pode ter suas próprias regras de cálculo, que podem incluir fatores adicionais ou subtraídos.
+
+Para verificar esses detalhes, você pode precisar de uma análise mais específica do seu sistema, talvez por um especialista em contabilidade ou pela equipe de suporte ao","Os indicadores mudaram porque alteraram parâmetros cadastrais ou de importação. Por exemplo, mudaram a classificação do produto, a data de início ou término da operação, ou a classificação de empresa. Sem esses ajustes, os resultados não são comparáveis.","Os indicadores podem variar dependendo do período analítico, das categorias incluídas na análise e dos parâmetros de cada empresa. Para comparar diretamente as informações, você pode ajustar os filtros para se terem permutados os mesmos itens no mesmo período."
+BTAX-06,dados,"No Simples Nacional, o sistema sempre aplica a mesma regra para todos os itens?","Não necessariamente. Para empresas do Simples Nacional, o detalhamento pode variar conforme o anexo em que a atividade se enquadra, o faturamento acumulado configurado e eventuais exceções previstas para determinados NCMs ou operações. Vale conferir se o anexo e os parâmetros da empresa estão preenchidos corretamente na plataforma.","Não, o sistema do Simples Nacional não aplica uma regra única para todos os itens em todas as situações. As regras podem variar dependendo das condições específicas do caso, como a natureza jurídica do contribuinte, a situação fiscal (como se trata de empresa ou pessoa física), entre outros fatores.
+
+Para obter informações precisas sobre a aplicação de regras fiscais específicas, você deve consultar o manual do contribuinte do Simples Nacional ou entrar em contato com o Serviço Federal de Tributos (SFT) através dos canais oficiais disponíveis no site do Simples Nacional. 
+
+É importante lembrar que cada item pode ter suas próprias regras fiscais, então é necessário entender completamente o contexto específico para determinar corretamente a aplicação de regras.","Não, a regra de cálculo de tributos pode variar dependendo do tipo de operação e do setor da empresa. Por exemplo, a tributação de serviços não é a mesma que a de bens.","Não, cada item tem sua própria descrição fiscal que pode ser alterada manualmente no cadastro do produto ou serviço. Atributos como natureza jurídica, categoria econômica e tipo de operação podem influenciar na classificação dos itens."
+BTAX-07,dados,Por que operações interestaduais apresentam comportamento diferente dependendo do ramo da empresa?,"Em operações interestaduais, a regra de cálculo considera tanto as UFs de origem e destino quanto o ramo de atuação cadastrado para a empresa — como no setor de transportes, que possui particularidades tributárias próprias. Alterações nesses parâmetros mudam diretamente a composição dos tributos exibidos na análise.","Os comportamentos diferentes em operações interestaduais podem ser atribuídos ao ramo da empresa por várias razões:
+
+1. **Tipos de serviços**: O ramo da empresa pode determinar quais tipos de serviços são considerados para fins tributários. Por exemplo, uma empresa de transporte terá um cenário de impostos diferentes dos que uma empresa de construção civil.
+
+2. **Regulamentações locais**: As leis locais podem diferir significativamente entre estados ou municípios. Isso pode afetar as taxas de impostos aplicáveis aos produtos ou serviços.
+
+3. **Impostos específicos**: Os impostos estaduais e municipais podem variar significativamente entre regiões. Por exemplo, o imposto de Renda Estadual (IRE) pode ser mais alto em alguns estados do que no Rio Grande do Sul.
+
+4. **Taxa de serviço**: A taxa de serviço pode variar dependendo do ramo da empresa. Uma empresa de transporte teria uma taxa de serviço diferente de uma","Os dados de operações interestaduais podem variar de acordo com o ramo da empresa por conta de diferenças na tributação e na legislação aplicável. Por exemplo, a cobrança de ICMS (Imposto sobre Circulação de Mercadorias e Serviços) pode ser mais ou menos alta dependendo do tipo de transporte ou serviço oferecido.","Os diferentes tipos de ramo podem refletir em variáveis como volume de movimentação, natureza dos produtos ou serviços, quantidade de clientes locais e estrutura administrativa. Por exemplo, uma empresa focada na logística pode ter um fluxo mais contínuo de mercadorias entre estados, enquanto uma empresa de consultoria jurídica pode ser menos frequentemente envolvida em transações intermunicipais."
+BTAX-08,dados,"O que significa quando aparece ""VAZIO"" ou sem NCM nos meus dados?","Isso indica ausência de informação cadastral ou documental na base importada — como arquivos SPED sem os XMLs correspondentes, operações sem destinatário identificado ou itens cadastrados sem NCM. Como esses campos interferem na classificação e na leitura geográfica, o ideal é completar o cadastro ou importar os documentos faltantes.","Quando você vê um registro marcado como ""VAZIO"" ou sem NCM (Nomenclatura Comum do Mercosul), isso geralmente indica que há algum erro na sua base de dados. O NCM é uma classificação internacional para produtos, criada pela Organização Mundial do Comércio.
+
+1. **NCM Vazio**: Isso pode ocorrer por várias razões:
+   - Você não tem informações suficientes para preencher corretamente o campo.
+   - Houve um erro durante a coleta dos dados.
+   - A informação foi perdida no processo de armazenamento.
+
+2. **Registro Vazio**: Quando um registro está completo mas seu NCM ainda não foi definido, pode ser porque:
+
+   - Não foram inseridos todos os campos necessários.
+   - Há um problema com a validação dos dados antes de salvar.
+   - Pode haver um conflito entre as informações digitadas.
+
+Para resolver esses problemas, siga estes passos:
+
+### Passo 1: Verifique","O indicador ""VAZIO"" ou sem NCM (Nomenclatura Comum do Mercado) indica que o registro não possui informações suficientes para ser processado corretamente. Isso pode ocorrer por falta de dados cadastrais ou de NCM específica. Para resolver, é necessário preencher os parâmetros cadastrais ou adicionar a NCM correta para que o registro seja classificado corretamente.","Quando você marca um registro como Vazio ou sem NCM (Nomenclatura Comum Mercantil), isso indica que falta informações essenciais para calcular corretamente o valor do imposto. O NCM identifica as categorias tributárias dos produtos, enquanto o campo Vazio pode indicar ausência de descrição detalhada ou inconsistências na entrada."
+BTAX-09,guia,Acabei de entrar na Btax pela primeira vez. Por onde eu começo?,"Vamos começar pelo essencial em três passos simples: primeiro, importe os arquivos fiscais da empresa; depois, confira se o regime tributário e o ramo de atuação estão parametrizados; por fim, abra o Dashboard para ter a visão geral dos números. Quer que eu te explique como preparar a primeira importação?","Olá! Parabéns por se registrar na nossa plataforma. Para começar, você pode prosseguir com as seguintes etapas:
+
+1. **Configuração Inicial**: Primeiro, você precisará configurar seu perfil pessoal. Isso inclui informações básicas como nome completo, endereço de email, número de inscrição no sistema, entre outros.
+
+2. **Cadastro de Veículos**: Após essa configuração inicial, você poderá adicionar seus veículos ao sistema. Cada veículo deve ser registrado com detalhes específicos, como modelo, ano, placa, etc.
+
+3. **Criação de Clientes**: Depois disso, você pode criar clientes para que eles possam realizar pedidos de serviços ou produtos.
+
+4. **Inclusão de Pedidos**: Agora, você pode incluir novos pedidos em suas transações. Essa etapa envolve especificar detalhes como valor do pedido, data, localização, entre outras informações.
+
+5. **Gerenciamento de Documentos**: Finalmente,","Bem-vindo! Comece pelo painel principal, onde você encontra os principais módulos da plataforma. Primeiro, explore o menu lateral para acessar os módulos de importação, consulta e relatórios. Lá você pode começar a importar os dados de sua empresa, ver os dados disponíveis e criar suas próprias visualizações.","Primeiramente, você pode começar visualizando as principais categorias tributárias disponíveis no painel principal. Essa estrutura te ajuda a entender quais tipos de documentos são mais comuns entre seus clientes. Além disso, o painel também mostra um resumo geral das informações que você já tem em sua base de dados."
+BTAX-10,guia,"Já estou na tela do Dashboard, mas tem bastante informação. Qual o melhor caminho para analisar aqui?","Uma boa ordem de leitura no Dashboard é começar pelos totais de entradas, saídas e saldo de tributos no topo para ter noção de escala. Em seguida, desça para os principais NCMs e para a distribuição por estado, observando se há itens sem NCM ou UF vazia. Quando encontrar um ponto relevante, você pode seguir para o módulo específico daquele tema.","Olá! Para começar, você pode seguir este passo-a-passo:
+
+1. **Visualizar Dados**: Primeiro, observe as informações disponíveis no painel principal. Aqui, você verá uma visão geral dos seus principais indicadores financeiros.
+
+2. **Análise Detalhada**: Se precisar de mais detalhes, você pode clicar em ""Detalhes"" ou ""Mais Informações"". Isso levará você para um painel onde você pode visualizar dados específicos relacionados à sua empresa.
+
+3. **Configurações**: No canto superior direito, há opções para configurar suas preferências. Aqui, você pode personalizar a aparência do dashboard conforme necessário.
+
+4. **Exportação de Dados**: Se você precisa exportar dados para fins de análise externos, você pode fazer isso através deste menu.
+
+5. **Integração com outros Módulos**: Se você está usando outras funcionalidades da nossa plataforma (como o módulo de contabilidade), você também pode ter","O Dashboard é uma visão geral da situação tributária da empresa. Comece por categorias como ""Total de Receita"", ""Total de Despesas"" e ""Total de Imposto"". Essas informações ajudam a entender o fluxo de caixa e a evolução do imposto pago. Além disso, as visualizações por categoria de produtos ou serviços podem mostrar onde há maior ou menor volume de imposto.","Aqui você pode começar por categorias ou empresas que interessam mais, depois veja as informações detalhadas em cada linha. Você também pode filtrar por data, estado ou tipo de documento."
+BTAX-11,guia,Nunca usei a página de Classificação Tributária. Como faço para revisar meus itens nela?,"Para revisar seus itens na Classificação Tributária, comece filtrando os produtos ou NCMs de maior volume financeiro ou aqueles que estão sem classificação definida. Em seguida, confira o enquadramento sugerido para cada item à luz do regime da empresa e salve os ajustes para refletirem nas próximas análises. Quer ajuda para entender algum filtro específico dessa tela?","Para revisar seus itens na página de Classificação Tributária, siga estes passos:
+
+1. **Acesso ao Módulo**: Primeiro, certifique-se que você está logado em sua conta Btax. Você pode acessar o módulo Classificação Tributária clicando no ícone correspondente no painel do menu superior.
+
+2. **Visualização dos Itens**: Após entrar no módulo, verá uma lista de todos os itens classificados por categoria. Para visualizar cada item individualmente, basta selecioná-lo com o mouse ou toque no teclado.
+
+3. **Revisão Individual**: Cada item terá informações detalhadas sobre seu valor, impostos aplicados, data de validade, etc. Selecione um item para ver essas informações mais profundamente.
+
+4. **Atualizações**: As atualizações podem ser feitas diretamente no módulo. Por exemplo, se houver uma mudança nas taxas de impostos, as informações serão automaticamente atualizadas.
+
+5","Para revisar os itens na Classificação Tributária, basta acessar a aba ""Classificação"" e clicar no botão ""Revisão"". Aqui, você pode ver os itens atualizados e os que ainda precisam de ajustes. Se tiver itens que não estão listados, é só adicionar manualmente.","Para revisar as classificações dos seus produtos na Classificação Tributária, basta entrar em ""Classificação"" > ""Produtos"". Aqui você pode ver todos os itens que estão registrados e fazer novos cadastros ou alterações conforme necessário. Se quiser, também pode clicar nos ícones ao lado do produto para visualizar detalhes mais específicos."
+BTAX-12,guia,Como faço o passo a passo para ver o impacto da Reforma Tributária na plataforma?,"Para simular a transição da Reforma Tributária, acesse o módulo De/Para, selecione o período e o recorte de operações que deseja avaliar e compare as colunas do cenário atual (AS IS) com o cenário projetado (TO BE). Se notar itens sem correspondência, vale revisar o NCM antes de fechar a leitura comparativa.","Primeiramente, você deve acessar a sua conta pessoal ou empresa na plataforma Btax. Em seguida, siga estes passos:
+
+1. **Acesso à Conta**: Entre em sua conta pessoal ou empresa na plataforma Btax.
+
+2. **Visualização do Impacto**: Após entrar, clique no menu ""Impacto"" que está disponível em várias áreas do painel principal (como ""Meus Dados"", ""De/Para"", etc.). 
+
+3. **Simulação**: Uma vez que você chega ao menu ""Impacto"", você terá acesso a uma série de opções para simular diferentes cenários de impostos. Você pode escolher entre diferentes tipos de impostos, incluindo Imposto de Renda, Imposto de Importação, Imposto de Circulação Tributada, entre outros.
+
+4. **Configuração dos Parâmetros**: Para cada tipo de imposto, você será solicitado a inserir alguns parâmetros. Estes podem variar dependendo do imposto específico, mas geralmente incl","Para simular o impacto da Reforma Tributária, siga os passos abaixo:
+
+1. **Crie um novo projeto**: Clique no botão ""Novo"" e selecione ""De/Para"" como modelo. Escolha o período que deseja simular.
+
+2. **Adicione os dados**: Insira os valores de entrada e saída, incluindo os novos tributos e alíquotas. Para os tributos, use os valores da tabela de alíquotas da Reforma.
+
+3. **Crie os movimentos**: Clique no botão ""Adicionar"" e insira os movimentos de entrada e saída. Para os novos tributos, use os valores da tabela de alíquotas da Reforma.
+
+4. **Simule o fluxo**: Clique em ""Simular"" e veja os impactos no balanço e no fluxo de caixa.
+
+5. **Análise detalhada**: Para entender melhor, clique em ""Detalhes"" para","Primeiro, você deve acessar o módulo ""Simulação"" e selecionar o cenário ""Reforma Tributária"". Em seguida, siga as etapas abaixo:
+1. Importe os dados do Simples Nacional.
+2. Crie um novo plano fiscal ou use um já existente.
+3. Configure os filtros desejados (por exemplo, por tipo de serviço, cliente).
+4. Execute a simulação.
+5. Anote os valores antes e depois da reforma.
+6. Compare os impactos em relação aos planos anteriores.
+7. Use o painel de alertas para acompanhar mudanças nas alíquotas."
+BTAX-13,informativo,Qual é a função da tela de Classificação Tributária na Btax?,A tela de Classificação Tributária centraliza o enquadramento fiscal dos itens e NCMs da empresa. Nela você revisa como cada produto está tributado e identifica oportunidades de ajuste cadastral antes de avançar para análises de impacto ou precificação.,"A tela de Classificação Tributária na Btax tem como principal função revisar o enquadramento fiscal dos produtos para garantir que eles estejam corretamente classificados conforme as normas fiscais aplicáveis. Esta funcionalidade permite aos usuários atualizar ou validar informações sobre NCMs (Nomenclatura Comum do Mercosul) e CNAEs (Classe Nacional de Atividades Econômicas), permitindo assim uma melhor gestão das taxas e impostos relacionados aos produtos vendidos pela sua empresa.
+
+Além disso, essa tela também pode ser usada para verificar se há alguma inconsistência no enquadramento fiscal, ajudando a evitar erros nas contas fiscais e contribuindo para um melhor controle financeiro.
+
+Para acessar esta tela, geralmente basta entrar em seu perfil na plataforma Btax, navegar até a opção ""Classificação Tributária"" e seguir as instruções apresentadas nessa área. A tela oferece ferramentas para validação automática, consulta rápida","A Classificação Tributária na Btax é o módulo que revisa o enquadramento fiscal de produtos e NCMs, identificando quais itens estão em parâmetros de tributação diferentes do cadastrado e solicitando a classificação correta.","A Classificação Tributária serve para revisar o enquadramento fiscal dos itens importados ou vendidos no sistema, garantindo que todos os produtos estejam registrados corretamente em relação às NCMs e alíquotas aplicáveis."
+BTAX-14,informativo,Para que serve a visão de De/Para por NCM?,O De/Para por NCM organiza a transição tributária agrupando os itens pelo código NCM. Isso facilita analisar o efeito das novas regras sobre famílias inteiras de produtos sem precisar revisar nota por nota individualmente.,"A visão de De/Para por NCM na sua plataforma Btax serve para visualizar e analisar as transações entre empresas em diferentes Estados ou Regiões Fiscais (RF), considerando o agrupamento das categorias tributárias (NCC) e a equivalência fiscal pelo código NCM.
+
+Essa função permite que você:
+
+1. Verifique quais produtos estão sendo exportados ou importados.
+2. Anexe informações sobre cada produto ao seu relatório financeiro.
+3. Analise melhor as transações comerciais internacionais.
+4. Facilite a tomada de decisão sobre contratações futuras com base nas tendências de exportação e importação.
+
+O agrupamento NCC ajuda a simplificar a compreensão dos valores tributários, enquanto a equivalência fiscal pelo código NCM facilita a comparação de impostos entre países.
+
+Por exemplo, se uma empresa está exportando um produto do Brasil para um país vizinho, essa visão permitirá que ela verifique rapid","A visão De/Para por NCM agrupa os itens de importação por código NCM e exibe o movimento de entrada e saída de cada item. Isso permite que você identifique quais produtos estão sendo importados e exportados, e quais são os volumes e valores envolvidos.","A visualização por NCM agrupa os itens pelo mesmo código do ICMS/Social para facilitar comparações entre produtos ou empresas. Além disso, permite ver quais são as equivalências entre CNAE e NCM, ajudando na identificação de possíveis ajustes no sistema."
+BTAX-15,informativo,O que posso fazer dentro do módulo Rentabilize?,O Rentabilize permite montar relatórios personalizados combinando indicadores fiscais e operacionais relevantes para a empresa. Ele ajuda a transformar os dados processados pela plataforma em visões prontas para análise gerencial e tomada de decisão.,"No módulo ""Rentabilize"" da plataforma Btax, você pode realizar várias operações relacionadas à análise financeira e gerenciamento de receitas e despesas. Aqui estão algumas das principais funcionalidades:
+
+1. **Geradores de Relatórios**: Você pode criar diversos tipos de relatórios para analisar sua situação financeira em diferentes aspectos. Estes incluem relatórios de vendas, custos, lucro, etc.
+
+2. **Visões Gerenciais**: A partir desses relatórios, você pode visualizar informações detalhadas sobre suas finanças, permitindo uma tomada de decisão mais precisa sobre estratégias de negócios.
+
+3. **Análise de Dados**: O módulo permite a entrada de dados financeiros diretamente no sistema, tornando o processo de gerenciamento financeiro muito mais eficiente.
+
+4. **Integração com outras Funções**: Ele também integra-se com outros módulos da plataforma, permitindo um fluxo de informações","O módulo Rentabilize é o coração da plataforma Btax, onde você pode gerar relatórios personalizados e analisar visões gerenciais de sua empresa. Aqui estão os principais passos que você pode seguir:
+
+1. **Crie um novo relatório**: Clique no botão ""Novo"" e configure os parâmetros conforme necessário. Você pode escolher entre diferentes tipos de dados, como vendas, custos, receita, etc.
+
+2. **Adicione parâmetros**: Selecione os campos que você deseja incluir no relatório. Você pode filtrar por data, cliente, produto, etc.
+
+3. **Configure a visualização**: Escolha entre diferentes tipos de gráficos e painéis de controle para melhor visualizar os dados. Você pode personalizar a aparência do relatório, incluindo cores e legendas.
+
+4. **Gerencie os relatórios**: Crie, edite e compartilhe relatórios personalizados com os membros da sua equipe","No módulo Rentabilize você pode criar relatórios personalizados para acompanhar as movimentações financeiras do seu negócio, analisando informações como vendas, custos, lucro líquido ou até mesmo comparando com outros períodos ou produtos. Você também tem acesso a uma visão gerencial, onde os insights são apresentados em um painel geral que mostra tendências e alertas importantes."
+BTAX-16,informativo,O que acontece na área de importação de arquivos da plataforma?,Na área de importação você envia os documentos fiscais da empresa — como arquivos XML e escriturações SPED — que alimentam as análises da Btax. A qualidade e a completude desses arquivos determinam a precisão dos indicadores exibidos nos demais módulos.,"A área de importação de arquivos na plataforma Btax é um componente crucial para a integração com outros sistemas de tributação. Aqui estão alguns pontos importantes:
+
+1. **Importação de XML**: A Btax permite a importação de XMLs (Document Object Model) provenientes de outras plataformas ou sistemas de tributação. Essa funcionalidade ajuda a integrar diferentes sistemas de maneira eficiente.
+
+2. **Arquivos Físicos**: Além dos XMLs, a plataforma também pode receber arquivos físicos em formato PDF, CSV, XLSX, entre outros. Isso inclui documentos fiscais, contratos, notas fiscais, entre outros.
+
+3. **Parâmetros Cadastrais**: Os parâmetros cadastrais são essenciais para garantir a integridade do processo de importação. Eles podem incluir informações como:
+   - Código de Regime Tributário (CRT)
+   - Código Fiscal (CF)
+   - Data de Vencimento
+   - Valor Total","A área de Importação de Arquivos é o ponto de entrada para os dados fiscais que você importa para a plataforma. Aqui, você pode inserir XMLs, arquivos SPED ou outros tipos de dados fiscais. Os dados importados são analisados e armazenados na base de dados da plataforma, permitindo que você visualize e analise os dados de forma mais detalhada.","A área de Importação de Arquivos permite que você envie XMLs ou outros tipos de arquivo para a plataforma. Os dados do arquivo são carregados automaticamente no sistema, permitindo que você visualize as informações fiscais em tempo real."
+BTAX-17,dados,Por que os valores totais do Dashboard não batem exatamente com os do De/Para e do Markup?,"Porque os módulos trabalham com bases diferentes por concepção: o Dashboard mostra uma fotografia gerencial em valor bruto de nota fiscal, enquanto o De/Para e o Markup Multi Setor operam sobre valores líquidos para simular transição tributária e margem. Por isso, não se deve comparar diretamente os totais brutos com as bases líquidas.","Os valores totais no Dashboard podem não coincidir exatamente com os valores do De/Para ou do Markup porque esses sistemas são projetados para apresentar informações consolidadas em diferentes níveis de detalhamento.
+
+1. **De/Para**: Este sistema geralmente oferece uma visão mais abrangente, incluindo todos os movimentos financeiros de um período específico. Por isso, pode conter valores menores que os totais do Dashboard, pois ele considera todas as transações, mesmo se elas não forem relevantes para o seu negócio.
+
+2. **Markup Multi Setor**: Este sistema, por sua vez, pode concentrar-se em determinados setores específicos, filtrando os dados para mostrar apenas as transações relacionadas ao seu negócio principal. Portanto, pode ter valores maiores que os totais do Dashboard, já que está focado em um segmento específico.
+
+3. **Dashboard**: O Dashboard geralmente apresenta uma visão global dos seus fluxos de caixa, incluindo todos os movimentos","Os valores totais do Dashboard são calculados com base em todos os dados disponíveis na plataforma, incluindo os de importação, os de consulta e os de exportação. O De/Para e o Markup, por outro lado, são calculados apenas com os dados disponíveis no período selecionado. Portanto, se você comparar os totais do Dashboard com os de De/Para ou Markup, notará que eles não são exatamente iguais, pois o Dashboard inclui todos os dados disponíveis, enquanto os outros calculam somente os dados do período selecionado.","Os totais dos três indicadores podem variar por conta de diferentes fatores. O De/Para mostra as variações entre os meses anteriores, enquanto o Markup reflete a evolução comparando períodos dentro do mesmo período fiscal. O Dashboard, no entanto, considera todos os setores e categorias disponíveis na sua base de dados. Se houver inconsistências, pode ser porque você está usando um filtro específico ou se algum item foi excluído do dashboard."
+BTAX-18,dados,"Se eu alterar o regime tributário da empresa nas configurações, os resultados mudam?","Sim. O regime tributário — como Simples Nacional, Lucro Presumido ou Lucro Real — define quais tributos, créditos e regras de apuração se aplicam às operações. Ao alterar o regime na parametrização da empresa, a plataforma passa a considerar as regras compatíveis com o novo enquadramento.","Sim, alterar o regime tributário na sua empresa pode realmente impactar os resultados financeiros. O regime tributário afeta diretamente as receitas e despesas que são considerados para determinar o lucro presumido ou real.
+
+1. **Lucro Presumido**: Este é um tipo de lucro que é calculado antes de aplicar qualquer dedução fiscal. Se você optar por um regime tributário diferente (como o lucro real), isso pode afetar a distribuição dos lucros entre esses dois tipos.
+
+   - **Lucro Presumido**: Atribuído ao lucro presumido.
+   - **Lucro Real**: Atribuído ao lucro real.
+
+2. **Diferenças Físicas**: Dependendo do novo regime tributário escolhido, há possíveis diferenças físicas em relação aos ativos e passivos da empresa. Por exemplo, se optar pelo regime de lucro real, poderá haver uma diferença no valor das aplicações financeiras ou outros","Sim, alterar o regime tributário da empresa nas configurações da plataforma afeta os resultados. O regime (Lucro Presumido ou Lucro Real) influencia diretamente o cálculo dos créditos e débitos tributários, como os créditos de ICMS e os débitos de ICMS. Portanto, é importante que o regime esteja correto para que os dados apresentados sejam relevantes e precisos.","Sim, alterar o regime (LUCRO PRESUMIDO ou LUCRO REAL) na configuração iniciais afeta todos os relatórios gerados pela plataforma. O lucro presuído é um valor estimado que considera impostos pagos mas não recolhidos; enquanto o real é baseado em informações fiscais mais detalhadas."
+BTAX-19,dados,Por que os números mudam tanto quando alterno o CNPJ ou filial selecionada?,"Cada filial pode ter UF diferente, regime ou particularidades operacionais próprias, além de movimentar entradas e saídas distintas. Os indicadores refletem exatamente o recorte de CNPJ, período e filtros ativos no momento da consulta.","Os números mudam porque você está atualizando informações relacionadas ao seu cadastro no sistema. Quando você altera o CNPJ ou uma filial, as informações são sincronizadas automaticamente para garantir que todas as informações do seu perfil sejam consistentes e precisas.
+
+Essa sincronização pode levar um pouco mais de tempo dependendo do tamanho do seu banco de dados e das operações em curso. Por exemplo, se você tiver muitos registros associados a diferentes filiais ou empresas, isso pode levar algum tempo para ser processado.
+
+É importante lembrar que essas mudanças podem afetar outras funcionalidades do sistema, como a emissão de notas fiscais, por isso é sempre bom verificar se tudo continua funcionando conforme esperado após qualquer alteração. Se houver alguma restrição ou problema, é possível entrar em contato com o suporte técnico para obter ajuda.","Quando você altera o CNPJ ou a filial selecionada na plataforma, os dados são atualizados de forma incremental. Isso significa que os valores são somados ou subtraídos conforme a mudança, mas os dados de base (como o total de vendas, impostos pagos, etc.) permanecem os mesmos. Isso permite que você acompanhe os movimentos sem precisar reiniciar o cálculo de zero.","Quando você altera o CNPJ ou filial selecionada na plataforma, os dados são atualizados conforme as informações do novo registro. Isso significa que cada vez que você faz uma mudança no cadastro, os valores refletem as novidades. Por exemplo, se você adiciona um novo CNPJ ou filial, todos os registros relacionados serão automaticamente atualizados para incluí-los."
+BTAX-20,dados,O que faz a tributação mudar entre uma venda dentro do estado e uma interestadual?,"Em operações interestaduais, entram em jogo as regras entre as UFs de origem e destino, alíquotas interestaduais e eventuais particularidades do ramo de atuação da empresa. Por isso, o preenchimento correto das UFs e dos parâmetros da operação interfere diretamente no resultado exibido.","Atribuição da tributação entre vendas internas e interestaduais na Btax se baseia em critérios específicos estabelecidos pela legislação tributária brasileira. Esses critérios podem incluir fatores como:
+
+1. **Localização**: A localização geográfica do cliente ou fornecedor pode determinar a aplicação da alíquota relevante.
+
+2. **Natureza Jurídica**: O tipo de empresa (física ou jurídica) também pode influenciar a aplicação da alíquota, dependendo das regras específicas de cada categoria.
+
+3. **Tipo de Venda**: A natureza específica da transação comercial (compra-venta, prestação de serviços, etc.) pode afetar a alíquota aplicável.
+
+4. **Data da Transação**: Dependendo da legislação vigente no momento, a data da transação pode ser um factor importante para definir a alíquota.
+
+5. **Número de Vendas Internas**: Se","A tributação entre operações internas e interestaduais é influenciada por parâmetros como o tipo de operação (compra ou venda), o valor da mercadoria ou serviço, e a natureza jurídica dos envolvidos. Em operações internas, a tributação é baseada em alíquotas locais, enquanto em interestaduais, a base de cálculo é a totalidade da operação, sem distinção entre compra e venda.","Atributos como valor da mercadoria, quantidade vendida e regime fiscal (estadual ou interestadual) são os principais responsáveis pela variação na alíquota aplicada. Atributos como data da transação, tipo de documento e número de inscrição estadual também podem influenciar, mas geralmente não alteram a alíquota baseada no regime fiscal."
+BTAX-21,guia,Como faço para importar meus arquivos fiscais na Btax?,"Para importar seus arquivos, acesse a área de importação, selecione a empresa e a competência desejada e envie os arquivos SPED e os XMLs correspondentes. Após o processamento, confira se não ficaram documentos pendentes antes de abrir o Dashboard.","Para começar, você precisará ter um arquivo XML ou SPED (Sistema Público de Tributos Eletrônicos) que contenha as informações fiscais desejadas. Para fazer essa importação, siga os seguintes passos:
+
+1. **Baixe seu arquivo**: Primeiro, baixe o arquivo XML ou SPED que deseja importar. Você pode encontrar esses arquivos em sua conta do sistema Btax.
+
+2. **Certifique-se dos dados**: Certifique-se de que todos os campos necessários estão presentes no arquivo. O arquivo deve conter todas as informações relevantes para a sua situação fiscal específica.
+
+3. **Configurações do sistema**: Acesse a configuração do sistema Btax onde você pode definir quais tipos de documentos podem ser importados. Isso geralmente está disponível em uma seção chamada ""Importação"".
+
+4. **Início da Importação**: Abra a seção de importação no sistema Btax. Aqui, você verá opções para selecionar o tipo de","Para importar arquivos XMLs e SPED na Btax, siga os passos abaixo:
+
+1. **Crie uma conta**: Se você não tiver uma conta, cadastre-se na plataforma.
+
+2. **Acesse o módulo de importação**: No menu principal, clique em ""Importação"" e selecione ""XMLs e SPED"".
+
+3. **Carregue o arquivo**: Selecione o arquivo XML ou SPED que deseja importar e clique em ""Carregar"".
+
+4. **Configurações de importação**: Selecione as configurações de importação desejadas, como o tipo de arquivo (XML ou SPED) e o formato de exportação (CSV ou JSON).
+
+5. **Verifique os dados**: Após o carregamento, verifique se os dados estão corretos. Se houver inconsistências, você pode corrigi-las manualmente.
+
+6. **Salve o arquivo**: Se desejar, salve o arquivo importado para uso futuro.
+
+7. **","Primeiro, você precisa garantir que todos os campos do arquivo XML estejam preenchidos corretamente. Para isso, verifique se cada linha contém um código de produto (ICMS/NF-e), quantidade, valor unitário e total. Se algum campo estiver ausente ou incorreto, o sistema não poderá processá-lo.
+Depois disso, basta seguir as etapas abaixo:
+1. Clique no ícone ""Importar"" no canto superior direito;
+2. Escolha o tipo de arquivo (XML) e clique em ""Selecionar"";
+3. Selecione o arquivo que deseja importar e clique em ""Abrir"".
+4. O sistema vai verificar se o arquivo está completo e válido. Se tudo estiver certo, ele será carregado automaticamente.
+5. Você pode escolher qual categoria receberá o arquivo (Produtos, Serviços ou ICMS).
+6. Após o upload, você terá uma lista com todas as transações importadas. Você pode clicar em qualquer linha para"
+BTAX-22,guia,O Dashboard mostrou vendas sem NCM informado. Qual é o próximo passo para corrigir isso?,"Quando aparecerem operações sem NCM, o caminho é identificar os itens pendentes na base cadastral ou nos documentos importados e preencher o código NCM correto. Depois de atualizar o cadastro e reprocessar, essas operações passam a ser classificadas normalmente nas análises.","Para corrigir as vendas sem NCM informados no Dashboard do sistema, você pode seguir estes passos:
+
+1. **Visualizar a Lista**: Primeiro, verifique se todas as vendas estão presentes na lista. Se houver alguma venda que não está sendo visualizada, certifique-se de que ela esteja incluída.
+
+2. **Selecionar a Venda**: Selecione a venda que você gostaria de editar ou adicionar à lista.
+
+3. **Verificar o Status**: Verifique o status atual da venda (por exemplo, ""Vendida"", ""Em análise"", etc.). Se a venda já foi concluída, você precisará verificar se há um motivo específico por que ela não tem sido registrada com sucesso.
+
+4. **Corrigir o Status**: Se a venda já foi concluída, verifique se há algum problema com a NCM. Se a NCM não for informada corretamente, essa será uma das razões pelas quais a venda não foi registrada.
+
+5.","Para corrigir os itens sem NCM no Dashboard, você precisa primeiro identificar os itens que não possuem NCM cadastrada. Em seguida, você deve importar os dados de NCM para esses itens, atualizando o campo NCM. Por fim, você pode verificar se os dados foram importados corretamente e, se necessário, ajustar os dados de NCM para que os itens estejam corretamente categorizados.","Primeiro, verifique se todos os produtos estão com NCMs válidos na base de dados. Se houver algum item que ainda não foi atualizado, abra um ticket para fazer a correção. Após isso, você pode visualizar novamente o Dashboard para garantir que todos os itens estejam listados."
+BTAX-23,guia,Como posso usar a tela de Análise de Fornecedor na prática?,"Comece filtrando o período desejado e ordenando os fornecedores pelo maior volume de compras. Em seguida, observe os NCMs concentrados em cada parceiro e verifique se há divergências tributárias ou cadastros incompletos nas entradas desse fornecedor.","Para utilizar a tela de Análise de Fornecedor no contexto do seu negócio com base em informações financeiras, você pode seguir estes passos:
+
+1. **Início**: Primeiro, certifique-se que sua conta está logada na plataforma Btax.
+
+2. **Seleção do Módulo**: Abra a tela de Análise de Fornecedor. Aqui, você verá uma lista de fornecedores disponíveis para análise.
+
+3. **Definição dos Parâmetros**: Você pode definir vários critérios para filtrar os resultados. Por exemplo:
+   - **Data de Venda**: Selecione um período específico para analisar.
+   - **Valor Total**: Defina um valor mínimo ou máximo para as vendas.
+   - **Status**: Filte os registros por status (por exemplo, ""Em aberto"", ""Concluído"").
+   - **Tipo de Documento**: Filte os documentos por tipo (por exemplo, ""Boleto"", ""Cartão"").
+
+4. **Aplicação das Restrições","Para usar a Análise de Fornecedor, primeiro você precisa selecionar os dados que deseja analisar. Você pode filtrar por período, categoria, fornecedor ou até mesmo por código de produto. Depois, você pode ver a quantidade de itens comprados, o valor total e o percentual de cada categoria. Isso ajuda a identificar quais produtos estão sendo comprados com mais frequência e em quantidades mais altas.","A Análise de Fornecedor permite que você visualize as informações de cada fornecedor em um único painel. Você pode filtrar por período, categoria ou até mesmo por tipo de documento fiscal. Isso ajuda a identificar padrões nas compras e entender quais fornecedores são mais frequentes ou têm maior volume."
+BTAX-24,guia,Qual o passo a passo para analisar minha margem no Markup Multi Setor?,"Primeiro, filtre o período e o setor ou NCM que deseja avaliar; depois, observe a relação entre receita líquida, carga tributária e margem resultante. Se notar algum NCM com margem distorcida, vale conferir a classificação tributária daquele item antes de ajustar preços.","Para avaliar sua margem no Markup Multi Setor, siga estes passos:
+
+1. **Inicie a análise**: Primeiro, certifique-se que você tenha todos os dados necessários para calcular a margem. Isso inclui informações sobre as vendas, custos e impostos.
+
+2. **Revisar os impostos**: Verifique se todos os impostos estão sendo calculados corretamente. Certifique-se de que cada imposto (como IPI, ICMS, ISS) está aplicado com base em suas respectivas alíquotas.
+
+3. **Calcular a margem**: A partir dos dados disponíveis, calcule a margem do seu produto ou serviço. Para isso, use a fórmula:
+   \[ Margem = \frac{Vendas - Custos}{Vendas} \times 100 \]
+
+4. **Comparar com o valor esperado**: Compare o resultado obtido com o valor esperado. Se o valor for menor, pode ser um sinal de problemas financeiros","Para avaliar a margem no Markup Multi Setor, siga esses passos:
+
+1. **Selecionar o Módulo**: No cabeçalho, clique em ""Markup Multi Setor"" para entrar no módulo.
+
+2. **Clique em ""Análise""**: No menu lateral, clique em ""Análise"" para abrir a guia.
+
+3. **Escolha o Tipo de Análise**: Selecione o tipo de análise que deseja realizar. Para margem, escolha ""Margem"".
+
+4. **Defina os Parâmetros**: 
+   - **Periodo**: Escolha o período que deseja analisar.
+   - **Setor**: Selecione o setor ou setores que deseja incluir na análise.
+   - **Código de Custo**: Selecione o código de custo que deseja usar como base para a margem.
+
+5. **Clique em ""Analisar""**: Após definir os parâmetros, clique em ""Analis","Primeiro, certifique-se que todos os setores tenham sido importados corretamente na sua conta. Em seguida, clique em ""Margem"" no menu lateral esquerdo e selecione o período desejado. Após isso, você verá uma tabela com as informações do imposto por produto, incluindo a margem líquida. Por fim, use o botão ""Exportar"" para exportar a planilha ou salvar a imagem se preferir."
+BTAX-25,guia,Como monto um relatório personalizado no Rentabilize?,"Acesse o módulo Rentabilize, escolha o recorte de período e empresa, selecione os indicadores e agrupamentos que fazem sentido para sua análise e gere a visualização. Você pode salvar ou exportar o resultado para compartilhar com a gestão.","Para montar um relatório personalizado no Rentabilize, siga estes passos:
+
+1. **Acesso ao Rentabilize**: Primeiro, você deve ter acesso ao software Rentabilize para poder criar seus próprios relatórios.
+
+2. **Configuração do Relatório**:
+   - Abra o Rentabilize.
+   - Selecione ""Relatórios"" na barra lateral esquerda.
+   - Clique em ""Novo"" para abrir o painel de criação do relatório.
+
+3. **Definir as Configurações**:
+   - No painel de criação do relatório, você verá opções para definir o tipo de relatório (por exemplo, por cliente, por produto, etc.), data inicial e final, e filtros para filtrar os dados conforme necessário.
+
+4. **Personalizar os Dados**:
+   - Você pode adicionar campos específicos que deseja incluir no seu relatório. Isso geralmente será feito através de um campo de texto ou comb","Para criar um relatório personalizado no Rentabilize, siga esses passos:
+
+1. **Crie um novo relatório**: No menu principal, clique em ""Relatórios"" e selecione ""Novo"". Escolha o tipo de relatório que deseja criar (por exemplo, ""Por categoria"", ""Por produto"" ou ""Por cliente"").
+
+2. **Defina os parâmetros**: 
+   - **Data**: Selecione a data inicial e final para o relatório.
+   - **Filtros**: Adicione filtros para agrupar os dados (por exemplo, ""Por categoria"", ""Por produto"" ou ""Por cliente"").
+   - **Parâmetros adicionais**: Se necessário, adicione parâmetros como ""Por período"" (mensal, trimestral ou anual) ou ""Por subcategoria"".
+
+3. **Configure a visualização**: 
+   - **Gráficos**: Selecione os gráficos que deseja incluir (por exemplo, ""Total"", ""Porcentagem"",","Para criar um relatório personalizado no Rentabilize, siga esses passos:
+1. Crie sua planilha de base.
+2. Importe ou crie novos dados.
+3. Configure as fórmulas para filtrar os itens que interessam.
+4. Use filtros para visualizar apenas informações específicas.
+5. Salve seu relatório criado.
+6. Repita até obter o formato desejado."
+BTAX-26,informativo,O que significa o bloco de tributos por imposto no topo do Dashboard?,"Esse bloco consolida os valores destacados de cada tributo nas notas de saída e de entrada dentro do período filtrado, exibindo também o saldo resultante. Ele serve para dar visibilidade rápida de quais impostos têm maior peso financeiro na operação.","O bloco de tributos por imposto no topo do Dashboard na Btax representa uma visualização detalhada dos indicadores de carga tributária para cada imposto específico. Essa funcionalidade permite aos usuários monitorar as taxas e alíquotas aplicadas em diferentes impostos, permitindo assim um controle mais preciso sobre suas operações.
+
+Além disso, essa visão geralmente inclui informações sobre:
+
+1. ICMS (Imposto sobre Circulação de Mercadorias e Serviços)
+2. PIS (Programa de Integração Social)
+3. COFINS (Contribuição ao Financiamento da Seguridade Social)
+4. IPI (Imposto sobre Produtos Industrializados)
+5. ISS (Imposto sobre Serviços)
+
+Esses indicadores são calculados com base nos valores de vendas ou outras bases de cálculo específicas para cada imposto. A informação fornecida pode ser útil para gerenciamento de estoque, planejamento financeiro e tomada de decis","O bloco de tributos por imposto no topo do Dashboard mostra a carga tributária de cada imposto cadastrado na plataforma. Ele apresenta os valores de ICMS, PIS, COFINS, IPI e ISS, indicando o percentual de cada um em relação ao total.","Essa área mostra as informações de cada tipo de tributo em um determinado período. Por exemplo, na figura 1, você pode ver que o ICMS representa mais de 50% das receitas tributárias."
+BTAX-27,informativo,Qual a diferença entre olhar a aba Origem e a aba Destino nos estados?,"A aba Origem mostra de quais estados vêm as mercadorias ou serviços movimentados, enquanto a aba Destino mostra para quais estados as operações foram direcionadas. Alternar entre elas ajuda a entender dependência de fornecedores por estado e concentração geográfica de vendas.","A diferença entre a aba ""Origem"" e a aba ""Destino"" na sua abertura do Dashboard pode ser explicada assim:
+
+1. A aba ""Origem"":
+   - Esta aba geralmente mostra as origens dos veículos que estão sendo distribuídos.
+   - Ela inclui informações como o estado onde o veículo foi originalmente registrado ou produzido.
+   - Essa informação é útil para entender a história do veículo e para determinar quais impostos podem ser aplicados ao veículo.
+
+2. A aba ""Destino"":
+   - Esta aba geralmente mostra os estados onde os veículos estão sendo distribuídos.
+   - Ela inclui informações como o estado de destino do veículo.
+   - Essa informação é importante para calcular quais impostos serão cobrados em cada estado de destino.
+
+Ambas as abas são importantes porque ajudam a garantir que todos os impostos possíveis sejam calculados corretamente. Por exemplo, mesmo que um veículo tenha sido originalmente registrado em um estado, ele pode ter sido","A aba Origem mostra os estados de origem dos produtos, enquanto a aba Destino mostra os estados de destino dos produtos. Essa informação é útil para entender onde os produtos são importados e onde são vendidos, facilitando a análise de fluxo de mercadorias e otimização de distribuição.",A aba Origem mostra onde as mercadorias foram produzidas ou adquiridas antes de chegar ao estado de destino. Já a aba Destino indica onde as mercadorias foram finalmente utilizadas após serem entregues ao consumidor. Esses dois módulos ajudam a entender melhor o fluxo das mercadorias na cadeia produtiva.
+BTAX-28,informativo,"O que muda quando alterno o filtro entre Entradas, Saídas e Entradas e Saídas?","O filtro de Entradas foca nas aquisições e compras da empresa, o de Saídas foca nas vendas e receitas, e a opção Entradas e Saídas consolida ambos os lados. Ajustar esse filtro permite isolar problemas de compra ou de faturamento conforme o objetivo da análise.","Quando você altera o filtro para ""Entradas"", ""Saídas"" ou ""Entradas e Saídas"" na sua aplicação do sistema Btax, o impacto nos dados pode variar dependendo do contexto específico do seu negócio.
+
+1. **Filtro ""Entradas"":**
+   - Quando você seleciona ""Entradas"", significa que você está interessado em informações relacionadas à entrada de recursos no seu negócio.
+   - Isso geralmente incluiria registros de vendas, recebimentos financeiros, contratações, etc., representando um fluxo positivo de dinheiro ou recursos dentro do seu negócio.
+
+2. **Filtro ""Saídas"":**
+   - Ao escolher ""Saídas"", você está focado nas saídas de recursos do seu negócio, como despesas, gastos, devoluções, pagamentos, etc.
+   - Esta opção geralmente inclui registros de compras, despesas, devoluções, pagamentos, etc., representando um fluxo negativo de dinheiro","Quando você muda o filtro entre Entradas, Saídas e Entradas e Saídas, você está alterando o tipo de movimentação que você quer analisar. Isso muda o que você vê na tela: quando você seleciona Entradas e Saídas, você vê todos os movimentos que entraram ou saíram da empresa, enquanto que quando você seleciona Entradas e Saídas, você vê todos os movimentos que entraram ou saíram da empresa, mas também os movimentos que entraram e saíram da empresa ao mesmo tempo.","Quando você alterna entre as opções ""Entrada"", ""Saida"" ou ""Entrada/Saída"", você está selecionando um período específico para analisar. Por exemplo, se você escolher ""Entrada"", todas as transações registradas no sistema serão consideradas apenas como entradas; enquanto ""Saida"" incluirá todos os movimentos como saídas. O ""Entrada/Saída"" combina ambos os tipos de movimentação em uma análise mais completa."
+BTAX-29,informativo,O que significam os termos AS IS e TO BE que aparecem nas análises?,"AS IS representa o retrato atual da operação sob as regras tributárias vigentes hoje, enquanto TO BE representa a projeção futura considerando as mudanças da Reforma Tributária. Essa separação permite comparar o impacto antes e depois da transição.","Os termos ""AS IS"" (Actual State) e ""TO BE"" (To Be) são usados em várias áreas para descrever diferentes estados ou expectativas.
+
+1. AS IS:
+- Significa o estado atual do sistema, processo ou produto.
+- Refere-se ao que está realmente acontecendo no momento.
+- É importante entender o que já existe antes de fazer qualquer alteração ou implementação.
+- Por exemplo, se você está analisando um sistema de vendas, AS IS seria o sistema existente com suas funcionalidades atuais.
+
+2. TO BE:
+- Representa o futuro ou o que será criado.
+- Define o que deve ser feito ou mudado para alcançar uma nova situação.
+- Pode ser visto como um plano ou um novo design para o sistema, processo ou produto.
+- Por exemplo, se você está planejando adicionar novas funcionalidades à sua plataforma de vendas, TO BE seria o sistema final após as alterações realizadas.
+
+Ambos esses conceitos são importantes porque eles ajud","O termo ""AS IS"" refere-se ao estado atual da organização, enquanto ""TO BE"" representa o que a empresa deseja alcançar. Esses conceitos são fundamentais para entender a diferença entre o que já existe e o que pode ser melhorado, facilitando a tomada de decisões estratégicas.","Os termos ""AS IS"" (Atuais) e ""TO BE"" (Queremos) são usados para comparar as informações atuais com as pretendidas pelo sistema. O AS IS mostra quais são os dados existentes, enquanto o TO BE indica qual seria o cenário ideal após implementação do sistema. Essa comparação ajuda a identificar onde estão os pontos fracos ou áreas em que a empresa pode melhorar."
+BTAX-30,dados,Tenho uma empresa de transportes com operações entre estados. O sistema trata isso diferente de comércio?,"Sim. O ramo de atuação configurado para a empresa influencia diretamente as regras aplicadas, e o setor de transportes possui tratamentos tributários específicos em operações interestaduais. Por isso, manter o ramo de atuação e as UFs corretamente parametrizados é essencial para refletir o cálculo adequado.","Sim, sua empresa de transporte pode ser tratada como um serviço de transporte interno (SITI) ou como um serviço de transporte interestadual (STII), dependendo das características específicas de seu negócio.
+
+1. **Serviço de Transporte Interno (SITI)**:
+   - **Regra**: Atribui-se ao estado de origem.
+   - **Aplicação**: Se sua empresa realiza serviços para clientes que estão localizados no mesmo estado onde ela está sediada, ela será considerada um SITI.
+   - **Implicações**: Isso significa que você terá impostos federais, estaduais e municipais aplicados apenas nas taxas locais.
+
+2. **Serviço de Transporte Interestadual (STII)**:
+   - **Regra**: Atribui-se ao estado de destino.
+   - **Aplicação**: Se seus serviços são realizados para clientes que residem em outros estados, então essa operação será classificada como STII.
+   - **Implicações**: N","Sim, a forma como o sistema trata operações interestaduais é diferente do comércio. Em comércio, o sistema considera a localização do cliente e do fornecedor, mas em transportes, ele considera a localização do veículo e do caminhão. Isso significa que, se você está movendo mercadorias entre estados, o sistema vai calcular o valor devido de acordo com a legislação tributária dos estados de origem e destino.","Sim, na plataforma Btax, cada tipo de movimentação tributária tem suas próprias regras. Atribuir um valor à carga ou ao frete pode alterar completamente o que você precisa declarar no estado de destino. Por exemplo, se você atribuiu o valor total à carga, o imposto será calculado apenas sobre essa parte. Se optou por distribuir igualmente entre cargas e frete, o resultado será diferente. É importante entender quais valores são considerados para cada item antes de fazer qualquer ajuste."
+BTAX-31,dados,Minha empresa do Simples Nacional atua em mais de um anexo. Como isso afeta os dados na Btax?,"Quando a empresa possui atividades enquadradas em anexos diferentes do Simples Nacional, a tributação pode variar conforme o anexo associado a cada operação ou item. Se a parametrização estiver concentrada em um único anexo, os resultados podem divergir do cenário real; vale revisar os parâmetros por atividade.","A situação que você descreve é uma característica comum para empresas que operam em múltiplos estabelecimentos ou unidades de negócio. Na Btax, essa configuração pode impactar os dados de várias maneiras:
+
+1. **Anexos**: A Btax permite que suas operações sejam divididas entre diferentes anexos. Isso significa que cada anexo pode ter seus próprios registros de impostos, contribuições e informações pessoais dos funcionários.
+
+2. **Cadastro de Anexos**: Para cada anexo, você deve realizar o cadastro no sistema. Isso inclui fornecer informações como nome do anexo, número de inscrição, endereço, etc.
+
+3. **Importação de Dados**: Quando você realiza importações de dados, eles serão automaticamente associados aos respectivos anexos. Por exemplo, se você importa dados de salários, esses dados serão vinculados ao anexo onde sua empresa está registrada.
+
+4. **Impostos e Contribuições**: As","Quando uma empresa do Simples Nacional possui atividades em mais de um anexo, os dados da Btax refletem a situação de cada unidade. Isso significa que cada anexo terá seus próprios registros, como valores de impostos e parcelamentos, sem que você precise importar dados duplicados. Você pode gerenciar cada unidade individualmente, ajustando os parâmetros conforme necessário.","Quando uma empresa tem atividades mistas no Simples Nacional, as informações são agrupadas para facilitar a visualização dos dados. Isso significa que você verá todos os valores brutos e netos das operações realizadas nos diferentes anexos, mas também terá um total consolidado para cada tipo de evento fiscal. Essa estrutura permite que você compreenda melhor quais movimentos estão ocorrendo em cada unidade econômica antes de fazer análises mais detalhadas ou comparativas entre os anexos."
+BTAX-32,dados,Mexi nos parâmetros de importação e os indicadores mudaram. Isso é esperado?,"Sim, é esperado. Os parâmetros escolhidos na importação definem como os documentos são interpretados e quais regras de composição entram na análise. Sempre que você ajusta parâmetros da importação ou filtros de tela, os indicadores são recalculados para refletir essa nova configuração.","Sim, isso é normal. Os parâmetros de importação podem afetar os resultados dos indicadores porque eles definem quais informações são consideradas relevantes para a análise. Por exemplo, se você estiver importando dados fiscais, os parâmetros podem incluir filtros por data, estado, tipo de documento, etc., que determinam exatamente qual informação será usada para calcular as métricas.
+
+Para garantir uma análise precisa e relevante, é importante ajustar os parâmetros conforme necessário. Se você observa um aumento ou diminuição significativa nas métricas após fazer alguma alteração no seu modelo de importação, pode ser que haja um ajuste adequado nessas configurações.
+
+Se você precisar de ajuda com a configuração do seu modelo de importação, posso ajudá-lo a configurá-lo adequadamente. Por favor, me diga mais detalhes sobre o que você está tentando medir e quais dados você está usando.","Sim, é normal que os resultados mudem após alterar parâmetros na importação. Os indicadores refletem diretamente os dados que você está importando e os parâmetros que você está configurando. Se você mudou parâmetros como o tipo de documento, o mês ou o ano, os resultados refletem essas mudanças.","Sim, isso é normal. Os parâmetros de importação definem quais informações são carregadas automaticamente para a base de dados da plataforma. Mudanças nesses parâmetros podem afetar diretamente as métricas calculadas por Btax."
+BTAX-33,dados,Importei apenas o SPED e várias informações de estado aparecem vazias. Por quê?,"Arquivos SPED nem sempre trazem todos os detalhes cadastrais de destinatário ou origem presentes nos XMLs completos das notas fiscais. Sem esses dados na base importada, a plataforma sinaliza o campo como vazio em vez de assumir um estado sem comprovação.","Aqui está uma explicação detalhada para ajudá-lo:
+
+1. **XML Completo**: O arquivo SPED completo (SPED.xml) contém todas as informações necessárias para preencher todos os campos do arquivo. Se você importou somente o SPED, mas não o XML completo, você estará perdendo muitas informações importantes.
+
+2. **Vazamento de Dados**: As informações que estão vazias são provavelmente resultantes do fato de que o XML completo não foi carregado ou processado corretamente durante a importação.
+
+3. **Parâmetros Cadastrais**: Os parâmetros cadastrais podem incluir informações específicas para cada tipo de documento fiscal, como o número do CNPJ, o nome do contribuinte, etc. Estes dados precisam ser fornecidos adequadamente para garantir que os dados sejam preenchidos corretamente.
+
+4. **Importação de XML**: A importação precisa de um XML completo para preencher todos os campos do arquivo. Sem","Os campos de estado são preenchidos com informações de saída do arquivo SPED, mas não com os XMLs completos de saída. Para preencher corretamente, você precisa importar os XMLs de saída do SPED.","Os campos que estão em branco são preenchidos com valores padrão do sistema, que podem variar dependendo das configurações específicas do seu ambiente. Para recuperar as informações corretas, você pode importar os XMLs de saída do SPED para atualizar esses dados."
+BTAX-34,guia,Já importei os arquivos da empresa. O que devo fazer agora na plataforma?,"Ótimo! Com os arquivos importados, o próximo passo é conferir os parâmetros cadastrais da empresa (como regime tributário, ramo de atuação e anexo, se aplicável) e abrir o Dashboard para validar se os totais batem com o esperado. Quer que eu te ajude a conferir os pontos principais do Dashboard?","Primeiro, você deve verificar se todos os dados foram importados corretamente. Se houver algum erro ou inconsistência, será necessário realizar uma verificação manual.
+
+Depois disso, você pode começar a utilizar as funcionalidades do sistema para gerenciar sua empresa. Aqui estão alguns dos principais recursos:
+
+1. **Gerenciamento de Clientes**: Você pode criar, editar e excluir clientes. Isso inclui informações como nome, endereço, contato e outras informações relevantes.
+
+2. **Gerenciamento de Produtos e Serviços**: Cada produto ou serviço pode ser associado a um cliente, permitindo a criação de pedidos e vendas.
+
+3. **Gerenciamento de Vendas e Pedidos**: Você pode registrar todas as transações comerciais realizadas pela sua empresa, incluindo valores, data e detalhes adicionais.
+
+4. **Gerenciamento de Fornecedores**: Similar ao gerenciamento de clientes, permite a inclusão, edição e exclusão de fornecedores.
+
+5. **","Agora é hora de configurar os parâmetros da empresa. Primeiro, você precisa definir os tipos de documentos que a empresa usa e os campos que eles têm. Isso vai ajudar a garantir que os dados importados sejam interpretados corretamente.","Primeiro, você deve acessar as informações do primeiro mês importado para entender quais são os principais itens cobrados pela empresa. Depois disso, você pode começar a analisar os detalhes dos demais meses importados."
+BTAX-35,guia,Onde devo conferir se o regime e o ramo da empresa estão certos antes de olhar os cálculos?,"Acesse as configurações cadastrais da empresa na plataforma e verifique os campos de regime tributário, ramo de atuação e eventuais anexos ou particularidades fiscais. Garantir que essa base esteja certa logo no início evita distorções em todas as telas seguintes.","Para garantir que você está utilizando o regime e o ramo de sua empresa corretamente, siga estes passos:
+
+1. **Configuração do Regime Físico-Financeiro (RFF)**:
+   - Acesse a aba ""Regimes"" no painel principal.
+   - Verifique se o regime RFF está selecionado para todos os seus clientes.
+
+2. **Configuração do Ramo Jurídico**:
+   - Acesse a aba ""Ramos Jurídicos"".
+   - Certifique-se de que o ramo jurídico correto esteja selecionado para todos os seus clientes.
+
+3. **Configuração do Tipo de Empresa**:
+   - Acesse a aba ""Tipos de Empresas"".
+   - Selecione o tipo de empresa mais adequado para seu negócio.
+
+4. **Configuração do Estado de Inscrição Tributária**:
+   - Acesse a aba ""Estado de Inscrição Tributária"".
+   - Certifique-se de que o estado de","Para garantir que os parâmetros iniciais estão corretos, é importante verificar se o regime tributário e o ramo da empresa estão configurados corretamente no sistema. Isso garante que os cálculos de impostos e demais indicadores da plataforma sejam aplicados corretamente.","Primeiro, verifique as informações do seu cadastro na aba ""Parâmetros"". Lembre-se que mudanças aqui podem afetar quaisquer parâmetros adicionados ou importados posteriormente. Se necessário, altere-os conforme sua situação atual."
+BTAX-36,guia,Vi um NCM com valor muito alto no Dashboard. Como investigo ele mais a fundo?,"Anote o código NCM de maior destaque e acesse o módulo De/Para por NCM ou a Classificação Tributária filtrando por esse código. Lá você consegue ver o enquadramento atual, a carga tributária associada e o impacto projetado na Reforma Tributária.","Para investigar um NCM específico que você viu no Dashboard, siga estes passos:
+
+1. **Acesso ao Dashboard**: Primeiro, certifique-se de que você tem acesso ao Dashboard da sua conta na plataforma Btax.
+
+2. **Visualização do NCM**: No Dashboard, verifique se há informações detalhadas sobre o NCM específico que você está interessado em. Se houver, pode ser uma lista de produtos ou serviços relacionados ao mesmo.
+
+3. **Detalhes do NCM**: Para obter mais detalhes, clique no NCM para acessar as informações específicas. Isso geralmente levará você à página de detalhes do produto ou serviço.
+
+4. **Análise dos Parâmetros Cadastrais**: A análise dos parâmetros cadastrais pode fornecer insights importantes sobre o NCM. Por exemplo:
+   - **Preço**: Verifique se o preço exato do NCM está listado.
+   - **Quantidade**: Certifique-se de que a quantidade de itens relacionados ao","Para investigar mais o NCM que apareceu com destaque no Dashboard, você pode clicar nele e acessar o Detalhe do Item. Nesse módulo, você verá os detalhes do item, incluindo o NCM, o valor total e o valor por unidade. Além disso, você pode filtrar os dados por período, estado ou município para entender melhor como o item está se comportando.","Para investigar um NCM específico, primeiro verifique se há uma classificação relevante na aba ""Classificação"". Se sim, clique nele para abrir a descrição detalhada do item. Lembre-se de que alguns itens podem ter várias categorias ou subcategorias, então observe cuidadosamente as informações disponíveis."
+BTAX-37,guia,Como faço para comparar o comportamento tributário de dois trimestres ou anos diferentes?,"Ajuste o filtro de competência na barra superior da tela para selecionar o primeiro período desejado e registre os indicadores principais. Em seguida, altere o filtro de competência para o segundo período mantendo os mesmos filtros de empresa e direção para comparar em bases iguais.","Para comparar o comportamento tributário entre dois períodos diferentes (por exemplo, dois trimestres ou anos), você pode seguir estes passos:
+
+1. **Selecionar as informações necessárias**: Primeiro, certifique-se que suas informações estão sendo coletadas corretamente em ambas as datas. Isso inclui todos os dados relevantes, como impostos, ICMS, IPI, etc.
+
+2. **Cadastrando os dados**: Certifique-se de que os dados dos dois períodos foram cadastrados na mesma data. Se houver diferenças significativas entre eles, será necessário ajustar essas diferenças antes de fazer a comparação.
+
+3. **Comparando os dados**: Após garantir que ambos os períodos tenham sido cadastrados no mesmo dia, você pode começar a comparar os dados. Você pode usar ferramentas de análise de dados para realizar essa comparação.
+
+4. **Analisando os dados**: A partir do momento em que você tem os dados disponíveis, você pode analisar","Para comparar o comportamento tributário entre dois períodos, você deve primeiro importar os dados dos dois períodos em Btax. Em seguida, use os módulos de análise de dados para visualizar e comparar os valores. Você pode filtrar os dados por período específico e comparar os valores de cada módulo para identificar quaisquer variações ou padrões.","Para fazer essa comparação, você deve selecionar os períodos desejados no menu ""Comparação"" e depois escolher as informações que deseja visualizar (exemplo: total, por categoria, etc.). Após isso, clique em ""Exportar"" e baixe o arquivo para analisar os dados."
+BTAX-38,guia,Qual é a sequência recomendada de uso dos módulos da Btax para uma revisão completa?,Um fluxo bem eficiente é: 1) importar SPED/XMLs e conferir os parâmetros da empresa; 2) usar o Dashboard para identificar concentrações e pendências; 3) ajustar enquadramentos na Classificação Tributária; 4) avaliar transição no De/Para e margem no Markup Multi Setor; e 5) consolidar no Rentabilize.,"Aqui está um guia detalhado para navegar por diferentes módulos da plataforma Btax:
+
+1. **Início do Fluxo**: Primeiro, você deve se conectar à sua conta pessoal ou empresa na Btax.
+
+2. **Módulo de Cadastro**: Após logar, você pode acessar o módulo de cadastro onde você pode criar novos clientes, empresas ou fornecedores. Aqui, você também pode adicionar informações de impostos locais, taxas e outros detalhes relevantes.
+
+3. **Módulo de Importação**: Para melhorar a eficiência, muitas vezes é útil importar dados existentes em formato CSV (ou outro formato) para facilitar a integração com outras plataformas ou sistemas de gerenciamento de contas.
+
+4. **Módulo de Controle de Estoque**: Este módulo permite que você controle seu estoque de produtos, incluindo as quantidades disponíveis, preços e até mesmo as taxas de impostos aplicáveis.
+
+5","A sequência ideal para uma revisão completa da Btax é: 
+1. Início: Importação de dados
+2. Módulo de Análise: Identificação de inconsistências e possíveis ajustes
+3. Módulo de Comunicação: Envio de alertas e notificações
+4. Módulo de Acompanhamento: Monitoramento de status e revisão de ajustes
+5. Módulo de Documentação: Criação de relatórios e planilhas
+6. Módulo de Ajustes: Implementação de correções e ajustes
+7. Módulo de Sincronização: Atualização dos dados
+8. Módulo de Documentação: Criação de planilhas e relatórios
+9. Módulo de Acompanhamento: Monitoramento de status e revisão de ajustes
+10. Módulo de Documentação: Criação de planilhas e relatórios
+11. Módulo de Ajustes","A melhor maneira de usar a Btax é dividindo-a em três etapas principais: o levantamento inicial, a análise detalhada e o acompanhamento contínuo. Primeiro, você deve fazer um levantamento geral das informações disponíveis na plataforma (módulo ""Informações""). Em seguida, você pode focar no módulo ""Análise"" para entender as variações entre os dados do levantamento e identificar possíveis inconsistências ou anomalias. Por fim, o módulo ""Comunicação"" permite acompanhar os movimentos de notas fiscais importadas e geradas pela plataforma, permitindo que você configure alertas conforme necessário."
+BTAX-39,informativo,Posso usar os valores exibidos no Dashboard para gerar minha guia de recolhimento oficial?,"Não. O Dashboard tem finalidade estritamente gerencial e analítica, apresentando uma fotografia consolidada em valor bruto de nota fiscal. Ele não substitui a escrituração fiscal oficial nem a emissão de guias de recolhimento.","Sim, você pode usar os valores exibidos no Dashboard para gerar sua guia de recolhimento oficial. No entanto, é importante lembrar que o Dashboard fornece informações gerais e pode variar dependendo do estado ou região onde você está realizando as operações.
+
+Para garantir uma guia de recolhimento correta, recomenda-se:
+
+1. **Verificar todas as informações**: Certifique-se de que todos os campos estão preenchidos corretamente.
+2. **Consultar as normas locais**: As regras fiscais podem variar entre estados ou regiões, então verifique as normas específicas em seu local de operação.
+3. **Revisar manualmente**: Aguarde até que o sistema tenha validado todos os dados e depois compare-os com suas necessidades finais.
+
+Se precisar de ajuda com a elaboração da guia, considere contratar um profissional especializado em tributos estaduais ou municipais.","Não, os valores no Dashboard são apenas indicativos e não representam a carga real de impostos a serem recolhidos. Para gerar a guia de recolhimento oficial, você precisa consultar os dados detalhados no módulo de ""Guia de Recolhimento"" e ajustar conforme a legislação aplicável.","Sim, você pode usar os dados do Dashboard para criar sua guia de recolhimento. No entanto, lembre-se que o Dashboard apresenta informações consolidadas e simplificadas, enquanto a guia precisa ser personalizada com base em suas necessidades específicas."
+BTAX-40,informativo,Consigo simular o impacto do IBS e da CBS direto na tela de Dashboard?,"Não diretamente no Dashboard, pois ele exibe apenas o cenário atual (AS IS). Para simular o cenário futuro com IBS e CBS (TO BE) e comparar com o atual, utilize o módulo De/Para.","Sim, você pode simular o impacto do Imposto sobre as Receitas Brutas (IRBB) e do Contribuição para o Seguro Social (CBS) diretamente no Dashboard da plataforma Btax. Para isso, siga estes passos:
+
+1. **Acesso ao Dashboard**: Primeiro, certifique-se que está logado em sua conta Btax.
+
+2. **Visualização dos Impactos**: No painel principal do Dashboard, você verá uma seção específica dedicada aos impactos das reformas tributárias. Aqui, você encontrará informações detalhadas sobre o IRBB e o CBS.
+
+3. **Simulação Online**: Você terá a opção de simular o impacto dessas taxas online. Isso significa que você pode entrar com seus dados pessoais ou empresas e ver instantaneamente como essas mudanças afetariam suas receitas e impostos.
+
+4. **Configurações Personalizáveis**: Se necessário, você poderá personalizar alguns parâmetros como o valor atual do IRBB","Sim, você pode simular o impacto dessas mudanças diretamente no Dashboard. Basta acessar a aba ""Simulação"" e selecionar as opções de IBS e CBS que deseja analisar. Os dados serão atualizados automaticamente e você verá os impactos financeiros e tributários imediatamente.","Sim! Você pode simular o impacto dos novos regimes tributários diretamente no Dashboard. Para isso, basta selecionar as opções desejadas nos filtros disponíveis e clicar em ""Simular"". O sistema exibe um gráfico que mostra quanto cada regime vai contribuir para o total de impostos cobrados."
+BTAX-41,informativo,Que tipo de ajuda você consegue me dar aqui no chat da Btax?,"Posso te explicar o objetivo de cada tela e indicador da plataforma, esclarecer como as parametrizações influenciam os dados exibidos e te guiar passo a passo no uso dos módulos — desde a importação inicial até análises específicas.","Olá! Como assistente de chat na Btax, posso fornecer informações sobre os módulos da plataforma, ajudar com dúvidas sobre as funcionalidades, orientações para uso efetivo dos serviços oferecidos, explicar como usar os parâmetros cadastrais e de importação, além de guiar passo a passo em tarefas específicas relacionadas à sua utilização. Se precisar de ajuda com algo mais específico ou complexo, estou aqui para te auxiliar.","O assistente de chat da Btax oferece informações claras e direcionadas sobre os módulos da plataforma, guia passo a passo quando solicitado e explica como os parâmetros cadastrais e de importação influenciam os dados sem inventar regras fiscais não informadas.","O assistente te ajuda a entender as funcionalidades da plataforma, explicando passo a passo como usar os módulos e orientando sobre como configurar parâmetros para otimizar os dados importados."
+BTAX-42,informativo,Você substitui a validação de um contador ou analista fiscal nas decisões da empresa?,"Não. Meu papel é facilitar sua navegação na plataforma, explicar os indicadores e mostrar como os parâmetros configurados afetam a leitura dos dados. Decisões tributárias críticas, exceções legais específicas e fechamentos fiscais devem sempre ser validados por um especialista fiscal ou contador.","Não posso substituir a validação de um contador ou analista fiscal nas decisões da empresa. Minha função é fornecer informações e orientações para ajudar na tomada de decisão, mas não tenho capacidade de realizar consultas jurídicas ou fiscais específicas. Meu principal objetivo é auxiliar no gerenciamento de dados e informações tributárias através dos módulos disponíveis na plataforma Btax.","Não, o assistente não substitui a expertise de um contador ou analista fiscal. Ele oferece uma visão rápida e informativa sobre os dados disponíveis, auxiliando na tomada de decisões mais informadas. No entanto, para situações complexas ou de interpretação jurídica, é sempre recomendável consultar um profissional especializado.","Não, mas ajudo explicando as informações para que o profissional tenha consciência das limitações técnicas e possíveis impactos legais."
+BTAX-43,dados,Filtrei apenas um estado e um NCM e o saldo de tributos mudou bastante. O cálculo mudou?,"A regra de cálculo em si não mudou — o que mudou foi o recorte de dados exibido pelos filtros aplicados na tela. Sempre que você filtra por UF, NCM, período ou direção (entradas/saídas), os totais e saldos passam a refletir apenas as operações daquele recorte.","Sim, o cálculo pode variar dependendo dos filtros ativos na tela. Quando você define filtros específicos (como estado ou NCM), as taxas tributárias são aplicadas aos seus respectivos campos de entrada para calcular o valor total do imposto. Portanto, alterações nos filtros podem afetar diretamente o resultado final calculado.
+
+Para obter uma visão mais precisa, recomendo que você verifique se há alguma mudança no valor de impostos após aplicar os filtros. Se houver qualquer diferença significativa, isso pode ser causado por uma alteração nas taxas aplicáveis ao seu estado ou pelo NCM escolhido. 
+
+Se você precisar ajustar esses valores, certifique-se de que estiverem atualizados conforme necessário. Caso contrário, o sistema poderá usar taxas padrões, que podem não refletir as taxas mais recentes ou atualizadas.","Sim, o saldo de tributos pode variar dependendo dos filtros ativos. Quando você define um estado e um NCM, a plataforma considera esses parâmetros para calcular os valores. Se você alterar os filtros, o cálculo refletirá as mudanças.","Sim, o cálculo pode variar dependendo dos parâmetros ativos no filtro. Para entender melhor, você pode desativar alguns filtros para ver se o resultado muda ou alterne entre outros estados e NCMs."
+BTAX-44,dados,"Por que alguns impostos como IPI, ICMS-ST ou ISS aparecem zerados na minha análise?",Um imposto aparece zerado quando não houve destaque desse tributo nas notas importadas para o período filtrado ou quando o perfil/ramo da empresa e os NCMs movimentados não envolvem incidência daquela exação. Vale conferir se os documentos do período foram importados integralmente.,"Os impostos podem ser apresentados com valores zero em sua análise se houver um erro nas informações fornecidas pelo seu sistema. Aqui estão algumas possíveis razões para isso:
+
+1. **Erro no Cadastro**: Se você estiver digitando as informações diretamente no sistema, pode haver um erro na digitação dos números. Por exemplo, se você está inserindo R$ 0,00, mas escreveu algo diferente.
+
+2. **Inclusão de Zero**: O sistema pode ter sido configurado para exibir valores menores do que R$ 0,00 como zero. Isso ocorre porque muitos sistemas consideram qualquer valor menor que R$ 0,00 como zero.
+
+3. **Configurações Físicas**: Algumas configurações físicas podem afetar o resultado final. Por exemplo, se você tem uma taxa de imposto muito alta, pode resultar em valores menores que R$ 0,00.
+
+4. **Formato de Dados**: Dependendo do formato de","Os impostos que aparecem zerados na tela são aqueles que não foram cobrados ou não foram computados na sua operação. Isso pode ocorrer por diversos motivos, como:
+- A operação não foi registrada ou não foi computada corretamente na plataforma.
+- O imposto não foi aplicado na operação ou não foi configurado corretamente.
+- O valor da operação não foi suficiente para cobrir o imposto.
+- O imposto não foi aplicado no mês correto ou na categoria correta.
+Para verificar o que está acontecendo, você pode:
+1. Verificar se a operação foi registrada corretamente e computada na plataforma.
+2. Verificar se o imposto foi configurado corretamente e aplicado na operação.
+3. Verificar se o valor da operação foi suficiente para cobrir o imposto.
+4. Verificar se o imposto foi aplicado no mês e na categoria corretos.
+Se você não encontrar o motivo, é possível que","Os valores zero podem ocorrer porque você está comparando datas diferentes no mesmo período fiscal. Por exemplo, se você analisa um mês em relação ao ano anterior, pode ser que houve mudanças nas alíquotas do imposto entre esses períodos. Além disso, algumas empresas têm isenção total ou parcial de impostos, então eles não aparecerão nenhuma vez."
+BTAX-45,dados,O que acontece se eu importar as notas antes de configurar corretamente o regime ou o ramo da empresa?,"Se a parametrização cadastral estiver incompleta ou desatualizada, a leitura e o enquadramento das regras podem não refletir a realidade fiscal da empresa. O ideal é revisar o regime tributário, o ramo de atuação e eventuais anexos e reprocessar a análise para garantir consistência.","Se você importa as notas fiscais antes de configurar corretamente o regime ou o ramo da empresa, pode ocorrer um impacto significativo no funcionamento da sua empresa. Aqui estão alguns pontos importantes:
+
+1. **Impacto Físico**: As notas fiscais são documentos físicos que precisam ser validadas pelo sistema para garantir a integridade do processo fiscal. Se elas forem importadas sem a configuração adequada, podem causar problemas em processos físicos.
+
+2. **Impacto Físico (Continuação)**: Além disso, as notas fiscais importadas sem a configuração correta podem gerar inconsistências nos registros fiscais, tornando difícil verificar a origem das informações fiscais.
+
+3. **Impacto Físico (Finalidade)**: A falta de configuração completa também pode afetar a eficácia dos sistemas de controle de estoque, pois esses sistemas geralmente dependem de informações fiscais precisas para realizar suas","Quando você importa notas fiscais antes de configurar corretamente o regime ou o ramo da empresa, a plataforma tenta identificar automaticamente esses parâmetros. No entanto, se algum parâmetro não estiver configurado corretamente, a plataforma pode gerar inconsistências ou erros na importação. Isso pode levar a inconsistências na base de dados da empresa, como notas fiscais sem o ramo ou regime corretos, ou até mesmo a inconsistências na classificação de produtos ou serviços.","Quando você importa notas fiscais antes de ajustar os parâmetros da empresa, os sistemas podem interpretar inconsistências entre informações do documento e dos dados cadastrais. Isso pode resultar em erros de classificação, falta de registro de movimentações ou até mesmo no bloqueio de movimentos futuros. Para evitar isso, é importante garantir que todos os campos chave estejam preenchidos corretamente antes de importar."
+BTAX-46,dados,"Se eu ajustar o anexo do Simples Nacional ou o ramo da empresa, preciso reimportar tudo?","Nem sempre é necessário reimportar os arquivos originais se os documentos já estiverem na base, mas é preciso atualizar a parametrização da empresa e reprocessar ou atualizar a análise para que as novas regras sejam aplicadas aos dados existentes.","Sim, para que as mudanças no seu perfil (como alterações nos anexos do Simples Nacional ou mudanças nas categorias de empresas) sejam refletidas na sua conta Btax, você precisará realizar uma importação completa. Isso significa que todos os seus dados serão reimportados para garantir que todas as informações estejam atualizadas conforme as novas configurações.
+
+Para fazer essa importação:
+
+1. Entre em sua conta Btax.
+2. Vá até a aba ""Configurações"".
+3. Acesse a opção ""Importar/Descartar Dados"".
+4. Clique em ""Importar"" para começar a importar suas informações.
+
+Lembre-se de que após a importação, você terá que verificar e ajustar manualmente qualquer informação que tenha sido modificada durante a mudança no seu perfil. Por exemplo, se houver alguma alteração no seu ramo de atividade, será necessário confirmar essas mudanças antes de continuar com a importação.",Não precisa reimportar tudo. O sistema monitora automaticamente as mudanças e atualiza as regras de acordo com o novo parâmetro. Você só precisa confirmar que as informações estão corretas e que o sistema está atualizado.,Não precisa reimportar. O sistema monitora as mudanças automaticamente e atualiza as regras conforme necessário.
+BTAX-47,guia,Apareceu um alerta de UF de destino vazia nos meus dados. Como resolvo isso na plataforma?,"UF de destino vazia costuma ocorrer em vendas sem destinatário identificado ou quando o arquivo importado não trouxe o endereço completo do cliente. Para corrigir, verifique os XMLs de saída correspondentes na área de importação ou revise o cadastro dos destinatários na origem.","Para resolver uma UF de destino vazia no seu cadastro ou arquivo de importação, siga as etapas abaixo:
+
+1. **Verifique os dados**: Primeiro, verifique se todos os campos relevantes estão preenchidos corretamente. Certifique-se de que você tem todas as informações necessárias para cada linha do arquivo.
+
+2. **Reorganize seus dados**: Se houver algum campo vazio, pode ser necessário ajustar sua estrutura de dados. Por exemplo, se você está importando dados de vendas, certifique-se de que todos os campos relacionados à venda (como cliente, produto, quantidade) estão presentes.
+
+3. **Consulte ajuda especializada**: Se você ainda estiver confuso após essas verificações, considere entrar em contato com o suporte técnico da plataforma. Eles podem fornecer orientações mais específicas baseadas nas suas especificidades.
+
+4. **Reprocessar os dados**: Em alguns casos, a solução pode estar apenas em reprocessar os dados. Isso geralmente envolve","Para resolver a UF de destino vazia, você precisa preencher os dados da UF de destino corretamente. Isso pode ser feito clicando no campo e selecionando a UF correta da lista. Se a UF não estiver disponível, você pode adicionar a UF ou alterar a UF de origem para que a UF de destino seja preenchida automaticamente.","Quando você vê uma UF de destino vazia no painel de informações, significa que há algum registro sem destino definido para essa UF. Para resolver esse problema, basta:
+1. No painel ""Pendências"", clique em ""UF de destino"".
+2. Na aba ""Vazias"", verifique as UF's onde falta um destino.
+3. Selecione a UF que deseja corrigir.
+4. Clique em ""Corrige"" ou ""Adiciona"".
+5. Escolha se deseja adicionar um novo destino ou corrigir o que já tem.
+6. Salve e confira novamente na aba ""Vazias""."
+BTAX-48,guia,Quero revisar o preço de venda dos meus produtos considerando os impostos. Por onde começo?,"Comece garantindo que os itens estejam com NCM e classificação tributária revisados; depois, acesse o Markup Multi Setor, filtre os produtos ou setores desejados e analise a margem líquida já descontando a carga tributária configurada.","Comece por um levantamento inicial das taxas e impostos aplicáveis em sua região. Isso inclui:
+
+1. **Imposto de Renda**: Este é geralmente cobrado pelo governo federal e pode variar dependendo do estado ou município.
+   
+2. **Imposto de Importação**: Se você vende itens importados, este imposto deve ser calculado.
+
+3. **Imposto sobre Produtos Não Consolidados (IPPC)**: Dependendo do seu país, este imposto pode ser aplicado para produtos que são vendidos diretamente ao consumidor final.
+
+4. **Imposto sobre Circulação de Mercadorias (ICMS) / Imposto sobre Operações Comerciais (IOCs)**: Esses impostos podem ser aplicados se você for um distribuidor ou revendedor.
+
+5. **Imposto sobre Valor Atribuído (IVA)**: Este imposto é aplicado no Brasil para produtos importados.
+
+6. **Imposto sobre Produtos Não Consolidados (IPPC)**: Como mencionado anterior","Comece por importar os preços de venda dos seus produtos, incluindo os impostos. Em seguida, use os módulos de análise de precificação para identificar onde os impostos estão afetando o preço final. Por fim, faça ajustes conforme necessário, considerando os impactos tributários.","Comece por categorias ou produtos que você deseja ajustar. Abra cada um na aba ""Preços"" e clique em ""Revisão"". Lembre-se de que essa opção só será disponível se houver preços registrados para esses itens."
+BTAX-49,guia,Parei a configuração inicial na metade ontem. Como sei o que ainda falta fazer?,Para retomar rapidamente: 1) confira na área de importação se os arquivos da competência já estão processados; 2) verifique se o regime e o ramo da empresa estão salvos; e 3) abra o Dashboard para checar se os indicadores já carregaram. Em qual dessas etapas você parou?,"Para continuar no onboarding, você precisará configurar alguns campos obrigatórios para garantir a integração eficaz entre sua empresa e a plataforma Btax. Aqui estão as etapas necessárias:
+
+1. **Configurar o Tipo de Empresa**: Escolha o tipo de empresa (por exemplo, pessoa física ou jurídica) que está usando a plataforma.
+
+2. **Informações Físicas do Empregador**: Você precisa fornecer informações como nome completo, endereço, número de inscrição estadual (CNPJ), etc.
+
+3. **Informações Financeiras**: Informe detalhes financeiros importantes como o valor total de vendas mensal, o valor total de impostos pagos, etc.
+
+4. **Informações Tributárias**: Esteja ciente das taxas e alíquotas aplicáveis em seu estado ou país.
+
+5. **Informações de Conta Bancária**: Selecione uma conta bancária para receber seus pagamentos.
+
+6. **Configurar o Tipo de Pagamento**: Determine","Para continuar o onboarding, você precisa configurar os parâmetros de base, como o tipo de empresa, o CNPJ e o nome da empresa. Além disso, é importante importar os dados de movimentação de estoque e de vendas para começar a analisar os gastos tributários.","Para continuar no onboarding, você precisa configurar todos os campos obrigatórios do cadastro (como empresa, data de inscrição estadual e municipal) e adicionar todas as bases de cálculo disponíveis para sua empresa. Após isso, você pode começar a importar notas fiscais ou consultar informações ao clicar em ""Consultar"" nos blocos de dados."
+BTAX-50,guia,Preciso mostrar um resumo dos números fiscais para a diretoria hoje. Como faço isso rápido?,"Você pode usar o Dashboard para capturar a visão geral de movimentação e carga tributária atual, complementar com os principais impactos projetados no De/Para e organizar os indicadores-chave em uma visão limpa no Rentabilize. Quer que eu te ajude a escolher quais indicadores priorizar?","Para criar um resumo rápido dos números fiscais relevantes para a diretoria, você pode seguir estes passos:
+
+1. **Organize as informações**: Comece organizando suas informações em ordem cronológica ou por categorias.
+
+2. **Identifique os principais dados**:
+   - **Valor total de vendas**: Este será crucial para entender o volume de negócios.
+   - **Impostos pagos**: Identifique quais impostos são mais significativos (por exemplo, IPI, ICMS).
+   - **Despesas com tributos**: Liste todos os impostos que foram paga durante o período.
+   - **Lucro líquido**: Este é importante para avaliar a saúde financeira do seu negócio.
+
+3. **Crie um painel informativo**:
+   - Use um painel simples com os seguintes elementos:
+     - **Data**: Para identificar qual foi o período analisado.
+     - **Total de vendas**: O valor total das vendas no período.
+     - **Imposto","Para criar um resumo rápido, comece importando os dados da conta e os parâmetros de consulta que você deseja incluir. Em seguida, organize os dados em uma planilha ou painel visual, como gráficos ou tabelas, para destacar os principais indicadores. Use a ferramenta de relatórios pré-configurados ou faça importações personalizadas para incluir os dados que a diretoria precisa.","Para criar um resumo visual do que está acontecendo no sistema, você pode usar as ""Análises"" disponíveis na barra lateral esquerda. Aqui, você verá gráficos e indicadores que mostram em tempo real quais são os principais movimentos financeiros. Para focar nas informações mais relevantes, use os filtros disponíveis nos círculos ao redor desses gráficos. Você também pode adicionar notas ou comentários personalizados com os detalhes mais importantes."

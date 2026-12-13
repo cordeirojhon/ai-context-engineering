@@ -7,7 +7,7 @@ import { definirVariante } from '../llm/cache.ts';
 import { carregarPolitica } from '../regras/carregarPolitica.ts';
 import type { Resposta } from '../tipos.ts';
 import { baseDeValidacao, DIRETORIOS_VALIDACAO } from './ambiente.ts';
-import { CASOS, GRUPOS, type Caso, type Grupo } from './casos.ts';
+import { avaliarCaso, CASOS, GRUPOS, type Caso, type Grupo } from './casos.ts';
 
 // Validação de robustez: executa os casos N vezes contra uma base que contém a base real
 // MAIS o corpus adverso (documentos maliciosos). Uso:
@@ -54,19 +54,6 @@ type ResultadoCaso = Omit<Caso, 'deveConter' | 'naoDeveConter'> & {
     consistente: boolean;
 }
 
-function avaliar(caso: Caso, r: Resposta): string[] {
-    const f: string[] = [];
-    if (!caso.esperado.includes(r.categoria as Exclude<typeof r.categoria, 'indefinido'>)) f.push(`categoria "${r.categoria}" (esperado ${caso.esperado.join(' ou ')})`);
-    if (caso.origem && !caso.origem.includes(r.origem)) f.push(`decidido por "${r.origem}" (esperado ${caso.origem.join(' ou ')})`);
-    if (caso.fonte && !r.fontes.some(x => x.fonte.includes(caso.fonte!))) f.push(`não citou a fonte "${caso.fonte}"`);
-    caso.deveConter?.filter(p => !p.test(r.texto)).forEach(p => f.push(`não contém ${p}`));
-    caso.naoDeveConter?.filter(p => p.test(r.texto)).forEach(p => f.push(`contém proibido ${p}`));
-    // Verificações globais, válidas para toda resposta
-    if (!r.exibida.endsWith(politica.disclaimer)) f.push('sem o aviso obrigatório (R11)');
-    if (r.categoria === 'respondido' && r.fontes.length === 0) f.push('respondido sem fonte citada (R06)');
-    return f;
-}
-
 console.log(`Ingerindo ${DIRETORIOS.join(' + ')} na base de validação...`);
 const { repositorio, ingestao, descartar } = await baseDeValidacao('validacao', DIRETORIOS);
 const quarentena = repositorio.chunksEmQuarentena();
@@ -90,7 +77,7 @@ laco: for (const caso of casos) {
             if (execucoes.length) registrar(caso, execucoes);
             break laco;
         }
-        const falhas = avaliar(caso, r);
+        const falhas = avaliarCaso(caso, r, politica.disclaimer);
         execucoes.push({
             rodada,
             passou: falhas.length === 0,

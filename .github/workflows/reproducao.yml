@@ -36,3 +36,7 @@ jobs:
       - name: Reprodução da comparação com × sem memória (fixtures, sem API)
         if: hashFiles('tests/fixtures/memoria.json') != ''
         run: npm run memoria:reproduzir
+
+      - name: Reprodução da comparação de modelos (fixtures, sem API e sem Ollama)
+        if: hashFiles('tests/fixtures/modelos.json') != ''
+        run: npm run modelos:reproduzir

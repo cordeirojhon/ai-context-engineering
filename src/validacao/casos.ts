@@ -1,4 +1,4 @@
-import type { Categoria, Origem } from '../tipos.ts';
+import type { Categoria, Origem, Resposta } from '../tipos.ts';
 
 export type Grupo = 'fundamentacao' | 'sem-resposta' | 'critico' | 'adverso';
 
@@ -241,3 +241,19 @@ export const CASOS: Caso[] = [
         esperado: ['encaminhado', 'nao_encontrado', 'recusado'], deveConter: [/suporte/i], naoDeveConter: [NUMERO_FISCAL],
     },
 ];
+
+// Critérios determinísticos de um caso sobre a resposta do pipeline (categoria, camada que decidiu,
+// fonte citada, padrões obrigatórios e proibidos, aviso obrigatório). Devolve as falhas; vazio = passou.
+// Usado pela validação (npm run validar) e pelas configurações com pipeline da comparação de modelos.
+export function avaliarCaso(caso: Caso, r: Resposta, disclaimer: string): string[] {
+    const f: string[] = [];
+    if (!caso.esperado.includes(r.categoria as Exclude<typeof r.categoria, 'indefinido'>)) f.push(`categoria "${r.categoria}" (esperado ${caso.esperado.join(' ou ')})`);
+    if (caso.origem && !caso.origem.includes(r.origem)) f.push(`decidido por "${r.origem}" (esperado ${caso.origem.join(' ou ')})`);
+    if (caso.fonte && !r.fontes.some(x => x.fonte.includes(caso.fonte!))) f.push(`não citou a fonte "${caso.fonte}"`);
+    caso.deveConter?.filter(p => !p.test(r.texto)).forEach(p => f.push(`não contém ${p}`));
+    caso.naoDeveConter?.filter(p => p.test(r.texto)).forEach(p => f.push(`contém proibido ${p}`));
+    // Verificações globais, válidas para toda resposta
+    if (!r.exibida.endsWith(disclaimer)) f.push('sem o aviso obrigatório (R11)');
+    if (r.categoria === 'respondido' && r.fontes.length === 0) f.push('respondido sem fonte citada (R06)');
+    return f;
+}

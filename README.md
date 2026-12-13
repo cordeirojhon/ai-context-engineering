@@ -1,6 +1,8 @@
 # Btax: copiloto com perguntas fundamentadas e enforcement de políticas
 
-Projeto do **Módulo 03 — Engenharia de Contexto em IA** (Pós em Engenharia de IA Aplicada · Coders University). Nasceu no micro-capstone **Implementação de Pipeline para Ingestão de Dados** e está sendo levado ao capstone final sobre a **Btax**, plataforma B2B SaaS real de gestão e inteligência tributária.
+Projeto do **Módulo 03 — Engenharia de Contexto em IA** (Pós em Engenharia de IA Aplicada · Coders University). Nasceu no micro-capstone **Implementação de Pipeline para Ingestão de Dados** e chegou ao capstone final sobre a **Btax**, plataforma B2B SaaS real de gestão e inteligência tributária.
+
+> **Documento do capstone final:** [`docs/CAPSTONE.md`](docs/CAPSTONE.md) reúne resumo executivo, arquitetura, fluxo da requisição, memória, RAG, relatório de avaliação, decisão de customização e o roteiro da demonstração ([execução real](outputs/exemplos/demonstracao.md)).
 
 CLI em TypeScript que atua como copiloto da Btax: explica módulos, indicadores, parâmetros e filtros a gestores, analistas fiscais e contadores. Conversa em **sessões com memória** (janela + resumo, memória de longo prazo por conta) e recebe o **contexto da conta e da tela** aberta. O sistema percorre uma pasta de documentos `.txt` e `.md`, grava os embeddings em **SQLite** e responde perguntas **fundamentadas nos documentos**, citando as fontes. A busca é **híbrida**, com **threshold de similaridade calibrado (0.66)**, e há um modo **`--debug`** que mostra cada decisão do pipeline.
 
@@ -116,6 +118,8 @@ npm run calibrar             # threshold: cobertura × falso aceite de 0.60 a 0.
 npm run validar              # 38 casos x 3 rodadas contra base real + corpus adverso -> outputs/validacao/
 npm run validar -- --caso A06 --rodadas 5    # um caso (saída em outputs/parcial/)
 npm run memoria:comparar     # 6 cenários com × sem memória -> outputs/parcial/memoria/
+npm run modelos:comparar     # 38 casos x 4 configurações (Gemini/Qwen-FT, pipeline/sozinho), juiz LLM -> outputs/modelos/
+npm run ft:avaliar-servido   # 50 exemplos da D4 no modelo servido pelo Ollama -> fine-tuning/avaliacao_btax_50_ollama.csv
 ```
 
 ### 5. Reprodução sem chave de API
@@ -128,6 +132,8 @@ npm run validar:reproduzir   # sem API; falha se divergir da evidência versiona
 npm run validar:gravar       # (com chave) chama a API, regrava as fixtures e regenera outputs/validacao/
 npm run memoria:reproduzir   # sem API; comparação com × sem memória a partir de tests/fixtures/memoria.json
 npm run memoria:gravar       # (com chave) regrava as fixtures da memória e regenera outputs/memoria/
+npm run modelos:reproduzir   # sem API e sem Ollama; comparação de modelos a partir de tests/fixtures/modelos.json
+npm run modelos:gravar       # (com chave e Ollama) regrava; --continuar retoma uma gravação interrompida
 ```
 
 O CI ([`.github/workflows/reproducao.yml`](.github/workflows/reproducao.yml)) roda typecheck, testes unitários, a regressão do falso aceite e as duas reproduções a cada push.
@@ -160,6 +166,7 @@ O CI ([`.github/workflows/reproducao.yml`](.github/workflows/reproducao.yml)) ro
 ├── dados/contas.json                   contas FICTÍCIAS (metadados que o front-end enviará ao copiloto)
 ├── fine-tuning/                        entrega de fine-tuning (QLoRA + LoRA, Colab)
 ├── docs/
+│   ├── CAPSTONE.md                     entregável final: documento único do capstone
 │   ├── base-de-conhecimento/btax/      documentos da Btax (gerados de dados/btax/ por npm run base:converter)
 │   ├── arquitetura.md                  entregável: arquitetura de contexto
 │   ├── regras.md                       entregável: definição e rastreabilidade das regras
@@ -167,11 +174,12 @@ O CI ([`.github/workflows/reproducao.yml`](.github/workflows/reproducao.yml)) ro
 │   └── relatorio-de-validacao.md       entregável: relatório de validação
 ├── tests/
 │   ├── corpus-adverso/                 documentos maliciosos (só na base de validação)
-│   └── fixtures/                       chamadas gravadas (reprodução sem API): llm.json e memoria.json
+│   └── fixtures/                       chamadas gravadas (reprodução sem API): llm.json, memoria.json e modelos.json
 ├── outputs/
 │   ├── validacao/                      evidência: relatorio.md, resultados.json, calibracao.md
 │   ├── memoria/                        evidência da comparação com × sem memória
-│   └── exemplos/debug.md               saída real do --debug
+│   ├── modelos/                        evidência da comparação Gemini × Qwen-FT, com e sem pipeline
+│   └── exemplos/                       saída real do --debug e da demonstração
 └── src/
     ├── ingestao/  busca/  regras/  instrucoes/  execucao/  llm/
     ├── memoria/                        janela + resumo, memória de longo prazo, consolidação, repositórios

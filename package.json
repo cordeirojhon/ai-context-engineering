@@ -17,7 +17,11 @@
     "memoria:reproduzir": "node --disable-warning=ExperimentalWarning src/validacao/reproduzirMemoria.ts",
     "test": "node --test --disable-warning=ExperimentalWarning \"src/tests/unit/*.test.ts\"",
     "typecheck": "tsc -p .",
-    "test:integracao": "node --test --disable-warning=ExperimentalWarning \"src/tests/integracao/*.test.ts\""
+    "test:integracao": "node --test --disable-warning=ExperimentalWarning \"src/tests/integracao/*.test.ts\"",
+    "ft:avaliar-servido": "node --disable-warning=ExperimentalWarning src/validacao/avaliarModeloServido.ts",
+    "modelos:comparar": "node --env-file-if-exists=.env.local --disable-warning=ExperimentalWarning src/validacao/compararModelos.ts",
+    "modelos:gravar": "node --env-file-if-exists=.env.local --disable-warning=ExperimentalWarning src/validacao/reproduzirModelos.ts --gravar",
+    "modelos:reproduzir": "node --disable-warning=ExperimentalWarning src/validacao/reproduzirModelos.ts"
   },
   "type": "module",
   "engines": {
@@ -28,6 +32,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
+    "hyparquet": "^1.35.0",
     "typescript": "^5.9.3"
   }
 }

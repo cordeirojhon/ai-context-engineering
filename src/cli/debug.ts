@@ -49,7 +49,10 @@ export function debugResposta(r: Resposta, p: ParametrosBusca) {
         if (!r.critica.aprovado && r.rascunho) r.rascunho.split('\n').forEach(l => linha(`  rascunho> ${l}`));
     }
     if (r.ajustes?.length) linha(`ajuste de formato: ${r.ajustes.join('; ')}`);
-    if (r.errosSaida?.length) linha(`guarda de saída descartou a resposta: ${r.errosSaida.join('; ')}`);
+    if (r.errosSaida?.length) {
+        linha(`guarda de saída descartou a resposta: ${r.errosSaida.join('; ')}`);
+        r.descartada?.split('\n').forEach(l => linha(`  descartada> ${l}`));
+    }
     linha(`categoria: ${r.categoria} | origem: ${r.origem}${r.regraAcionada ? ` | regra: ${r.regraAcionada}` : ''}`);
     console.log();
 }
